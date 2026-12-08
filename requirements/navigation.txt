@@ -1,0 +1,7 @@
+numpy
+scipy
+PyYAML
+pyserial
+Pillow
+onnxruntime
+# Raspberry Pi SPI receiver additionally needs spidev and lgpio.

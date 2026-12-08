@@ -1,0 +1,6 @@
+* -text
+*.sh text eol=lf
+*.pt binary
+*.onnx binary
+*.joblib binary
+*.npz binary

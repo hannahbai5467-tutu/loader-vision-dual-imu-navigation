@@ -1,0 +1,11 @@
+[Unit]
+Description=Loader dual IMU SPI receiver
+
+[Service]
+WorkingDirectory=%h/projects/loader-live-navigation-pi-20261121
+ExecStart=/usr/bin/python3 -m localization.receiver --gpiochip 0
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

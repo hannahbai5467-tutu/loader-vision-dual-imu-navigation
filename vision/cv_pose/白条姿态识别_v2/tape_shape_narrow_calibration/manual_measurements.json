@@ -1,0 +1,4374 @@
+[
+  {
+    "filename": "023_low_unload_WIN_20261110_08_55_59_Pro.jpg",
+    "corners": [
+      [
+        1316.2905600000001,
+        372.9996
+      ],
+      [
+        1330.70976,
+        372.9996
+      ],
+      [
+        1330.70976,
+        382.52951999999993
+      ],
+      [
+        1316.2905600000001,
+        382.52951999999993
+      ]
+    ],
+    "width_px": 14.4192,
+    "height_px": 9.52992,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261110_08_55_59_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 1.5130452301803161,
+    "box_minor_scale": 0.12689405066094056,
+    "box_major_scale": 0.19199643809079553,
+    "reference_width_px": 75.10139325179111,
+    "before_found": false,
+    "original_roi_found": false,
+    "before_candidate": null,
+    "after_found": false,
+    "after_candidate": null,
+    "candidate_pixels_before": 12,
+    "candidate_pixels_after": 11,
+    "positive_region_white_before": 0,
+    "positive_region_white_after": 0,
+    "rejected_components": 1
+  },
+  {
+    "filename": "027_low_unload_WIN_20261110_08_53_46_Pro.jpg",
+    "corners": [
+      [
+        893.78016,
+        637.3695599999999
+      ],
+      [
+        901.23936,
+        637.3695599999999
+      ],
+      [
+        901.23936,
+        647.42004
+      ],
+      [
+        893.78016,
+        647.42004
+      ]
+    ],
+    "width_px": 7.4592,
+    "height_px": 10.05048,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261110_08_53_46_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 1.3473938223938224,
+    "box_minor_scale": 0.09851800443558809,
+    "box_major_scale": 0.1327425505710786,
+    "reference_width_px": 75.7140792968141,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 13.14810562133789,
+      "minor_px": 8.050240516662598,
+      "aspect": 1.6332562479498096,
+      "minor_scale": 0.10632422122052186,
+      "major_scale": 0.17365469861681507,
+      "area_scale2": 0.013606339763907375,
+      "pixel_count": 78,
+      "center_xy": [
+        896.9359130859375,
+        641.8589477539062
+      ],
+      "corners": [
+        [
+          898.811767578125,
+          648.8469848632812
+        ],
+        [
+          891.929443359375,
+          647.3175659179688
+        ],
+        [
+          894.564697265625,
+          635.4588012695312
+        ],
+        [
+          901.447021484375,
+          636.9882202148438
+        ]
+      ],
+      "overlap_pixels": 73
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 13.14810562133789,
+      "minor_px": 8.050240516662598,
+      "aspect": 1.6332562479498096,
+      "minor_scale": 0.10632422122052186,
+      "major_scale": 0.17365469861681507,
+      "area_scale2": 0.013606339763907375,
+      "pixel_count": 78,
+      "center_xy": [
+        896.9359130859375,
+        641.8589477539062
+      ],
+      "corners": [
+        [
+          898.811767578125,
+          648.8469848632812
+        ],
+        [
+          891.929443359375,
+          647.3175659179688
+        ],
+        [
+          894.564697265625,
+          635.4588012695312
+        ],
+        [
+          901.447021484375,
+          636.9882202148438
+        ]
+      ],
+      "overlap_pixels": 73
+    },
+    "candidate_pixels_before": 78,
+    "candidate_pixels_after": 78,
+    "positive_region_white_before": 73,
+    "positive_region_white_after": 73,
+    "rejected_components": 0
+  },
+  {
+    "filename": "022_low_unload_WIN_20261106_22_26_02_Pro.jpg",
+    "corners": [
+      [
+        1276.8,
+        559.2699
+      ],
+      [
+        1293.6191999999999,
+        559.2699
+      ],
+      [
+        1293.6191999999999,
+        567.9001800000001
+      ],
+      [
+        1276.8,
+        567.9001800000001
+      ]
+    ],
+    "width_px": 16.819200000000002,
+    "height_px": 8.630279999999999,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261106_22_26_02_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 1.9488591331915075,
+    "box_minor_scale": 0.10251223782176451,
+    "box_major_scale": 0.19978191094284567,
+    "reference_width_px": 84.18780219201977,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 13.699625968933105,
+      "minor_px": 8.509344100952148,
+      "aspect": 1.6099508735814543,
+      "minor_scale": 0.10107573638213774,
+      "major_scale": 0.16272697008631143,
+      "area_scale2": 0.009453148031150745,
+      "pixel_count": 67,
+      "center_xy": [
+        1284.1790771484375,
+        564.432861328125
+      ],
+      "corners": [
+        [
+          1289.804931640625,
+          568.756103515625
+        ],
+        [
+          1277.182861328125,
+          567.3536376953125
+        ],
+        [
+          1278.01220703125,
+          559.8902587890625
+        ],
+        [
+          1290.63427734375,
+          561.292724609375
+        ]
+      ],
+      "overlap_pixels": 67
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 13.699625968933105,
+      "minor_px": 8.509344100952148,
+      "aspect": 1.6099508735814543,
+      "minor_scale": 0.10107573638213774,
+      "major_scale": 0.16272697008631143,
+      "area_scale2": 0.009453148031150745,
+      "pixel_count": 67,
+      "center_xy": [
+        1284.1790771484375,
+        564.432861328125
+      ],
+      "corners": [
+        [
+          1289.804931640625,
+          568.756103515625
+        ],
+        [
+          1277.182861328125,
+          567.3536376953125
+        ],
+        [
+          1278.01220703125,
+          559.8902587890625
+        ],
+        [
+          1290.63427734375,
+          561.292724609375
+        ]
+      ],
+      "overlap_pixels": 67
+    },
+    "candidate_pixels_before": 69,
+    "candidate_pixels_after": 67,
+    "positive_region_white_before": 67,
+    "positive_region_white_after": 67,
+    "rejected_components": 1
+  },
+  {
+    "filename": "017_low_unload_WIN_20261106_22_29_39_Pro.jpg",
+    "corners": [
+      [
+        1180.63008,
+        603.6600599999999
+      ],
+      [
+        1193.58048,
+        603.6600599999999
+      ],
+      [
+        1193.58048,
+        616.4504999999999
+      ],
+      [
+        1180.63008,
+        616.4504999999999
+      ]
+    ],
+    "width_px": 12.9504,
+    "height_px": 12.790439999999998,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261106_22_29_39_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 1.0125062155797613,
+    "box_minor_scale": 0.16643036654654794,
+    "box_major_scale": 0.16851178058959776,
+    "reference_width_px": 76.85160025422833,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 15.0,
+      "minor_px": 14.0,
+      "aspect": 1.0714285714285714,
+      "minor_scale": 0.18216927108462816,
+      "major_scale": 0.19518136187638732,
+      "area_scale2": 0.026921006576904362,
+      "pixel_count": 159,
+      "center_xy": [
+        1185.5975341796875,
+        610.1635131835938
+      ],
+      "corners": [
+        [
+          1192.0,
+          617.0
+        ],
+        [
+          1178.0,
+          617.0
+        ],
+        [
+          1178.0,
+          604.0
+        ],
+        [
+          1192.0,
+          604.0
+        ]
+      ],
+      "overlap_pixels": 139
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 15.0,
+      "minor_px": 14.0,
+      "aspect": 1.0714285714285714,
+      "minor_scale": 0.18216927108462816,
+      "major_scale": 0.19518136187638732,
+      "area_scale2": 0.026921006576904362,
+      "pixel_count": 159,
+      "center_xy": [
+        1185.5975341796875,
+        610.1635131835938
+      ],
+      "corners": [
+        [
+          1192.0,
+          617.0
+        ],
+        [
+          1178.0,
+          617.0
+        ],
+        [
+          1178.0,
+          604.0
+        ],
+        [
+          1192.0,
+          604.0
+        ]
+      ],
+      "overlap_pixels": 139
+    },
+    "candidate_pixels_before": 181,
+    "candidate_pixels_after": 166,
+    "positive_region_white_before": 139,
+    "positive_region_white_after": 139,
+    "rejected_components": 7
+  },
+  {
+    "filename": "031_low_unload_WIN_20261110_08_58_17_Pro.jpg",
+    "corners": [
+      [
+        1162.0790399999998,
+        673.4901600000001
+      ],
+      [
+        1177.2796799999999,
+        673.4901600000001
+      ],
+      [
+        1177.2796799999999,
+        685.8
+      ],
+      [
+        1162.0790399999998,
+        685.8
+      ]
+    ],
+    "width_px": 15.20064,
+    "height_px": 12.30984,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261110_08_58_17_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 1.2348365210270809,
+    "box_minor_scale": 0.16844945481944734,
+    "box_major_scale": 0.20800753875815478,
+    "reference_width_px": 73.07735138231412,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 9.049844741821289,
+      "minor_px": 4.130495071411133,
+      "aspect": 2.190983062650047,
+      "minor_scale": 0.05652223285709802,
+      "major_scale": 0.12383925485306375,
+      "area_scale2": 0.0029960867632978718,
+      "pixel_count": 16,
+      "center_xy": [
+        1169.5,
+        678.0
+      ],
+      "corners": [
+        [
+          1172.400146484375,
+          681.2000732421875
+        ],
+        [
+          1165.2001953125,
+          677.60009765625
+        ],
+        [
+          1166.60009765625,
+          674.800048828125
+        ],
+        [
+          1173.800048828125,
+          678.4000244140625
+        ]
+      ],
+      "overlap_pixels": 16
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 9.049844741821289,
+      "minor_px": 4.130495071411133,
+      "aspect": 2.190983062650047,
+      "minor_scale": 0.05652223285709802,
+      "major_scale": 0.12383925485306375,
+      "area_scale2": 0.0029960867632978718,
+      "pixel_count": 16,
+      "center_xy": [
+        1169.5,
+        678.0
+      ],
+      "corners": [
+        [
+          1172.400146484375,
+          681.2000732421875
+        ],
+        [
+          1165.2001953125,
+          677.60009765625
+        ],
+        [
+          1166.60009765625,
+          674.800048828125
+        ],
+        [
+          1173.800048828125,
+          678.4000244140625
+        ]
+      ],
+      "overlap_pixels": 16
+    },
+    "candidate_pixels_before": 46,
+    "candidate_pixels_after": 44,
+    "positive_region_white_before": 18,
+    "positive_region_white_after": 16,
+    "rejected_components": 1
+  },
+  {
+    "filename": "028_low_unload_WIN_20261106_22_23_51_Pro.jpg",
+    "corners": [
+      [
+        628.6204799999999,
+        295.56036
+      ],
+      [
+        649.02048,
+        295.56036
+      ],
+      [
+        649.02048,
+        311.19012000000004
+      ],
+      [
+        628.6204799999999,
+        311.19012000000004
+      ]
+    ],
+    "width_px": 20.400000000000002,
+    "height_px": 15.629760000000001,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261106_22_23_51_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 1.3052023831459985,
+    "box_minor_scale": 0.1840704326525024,
+    "box_major_scale": 0.24024916736476112,
+    "reference_width_px": 84.91184474753022,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 23.140239715576172,
+      "minor_px": 13.013001441955566,
+      "aspect": 1.7782400024155154,
+      "minor_scale": 0.1532530765365814,
+      "major_scale": 0.27252075119059566,
+      "area_scale2": 0.028571343854308352,
+      "pixel_count": 206,
+      "center_xy": [
+        637.5631103515625,
+        301.82525634765625
+      ],
+      "corners": [
+        [
+          637.0584716796875,
+          315.1268615722656
+        ],
+        [
+          627.7803955078125,
+          295.0244445800781
+        ],
+        [
+          638.687744140625,
+          289.9903259277344
+        ],
+        [
+          647.9658203125,
+          310.0927429199219
+        ]
+      ],
+      "overlap_pixels": 182
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 23.140239715576172,
+      "minor_px": 13.013001441955566,
+      "aspect": 1.7782400024155154,
+      "minor_scale": 0.1532530765365814,
+      "major_scale": 0.27252075119059566,
+      "area_scale2": 0.028571343854308352,
+      "pixel_count": 206,
+      "center_xy": [
+        637.5631103515625,
+        301.82525634765625
+      ],
+      "corners": [
+        [
+          637.0584716796875,
+          315.1268615722656
+        ],
+        [
+          627.7803955078125,
+          295.0244445800781
+        ],
+        [
+          638.687744140625,
+          289.9903259277344
+        ],
+        [
+          647.9658203125,
+          310.0927429199219
+        ]
+      ],
+      "overlap_pixels": 182
+    },
+    "candidate_pixels_before": 243,
+    "candidate_pixels_after": 223,
+    "positive_region_white_before": 182,
+    "positive_region_white_after": 182,
+    "rejected_components": 11
+  },
+  {
+    "filename": "026_low_unload_WIN_20261106_22_22_11_Pro.jpg",
+    "corners": [
+      [
+        1106.3395199999998,
+        228.17051999999998
+      ],
+      [
+        1114.15968,
+        228.17051999999998
+      ],
+      [
+        1114.15968,
+        248.15052
+      ],
+      [
+        1106.3395199999998,
+        248.15052
+      ]
+    ],
+    "width_px": 7.8201600000000004,
+    "height_px": 19.98,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261106_22_22_11_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 2.554934937392585,
+    "box_minor_scale": 0.10469209443090209,
+    "box_major_scale": 0.2674814897303155,
+    "reference_width_px": 74.69675759673898,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 15.0,
+      "minor_px": 7.0,
+      "aspect": 2.142857142857143,
+      "minor_scale": 0.09371223363924966,
+      "major_scale": 0.20081192922696356,
+      "area_scale2": 0.011111896520137828,
+      "pixel_count": 62,
+      "center_xy": [
+        1108.209716796875,
+        235.61289978027344
+      ],
+      "corners": [
+        [
+          1111.0,
+          243.0
+        ],
+        [
+          1105.0,
+          243.0
+        ],
+        [
+          1105.0,
+          229.0
+        ],
+        [
+          1111.0,
+          229.0
+        ]
+      ],
+      "overlap_pixels": 60
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 15.0,
+      "minor_px": 7.0,
+      "aspect": 2.142857142857143,
+      "minor_scale": 0.09371223363924966,
+      "major_scale": 0.20081192922696356,
+      "area_scale2": 0.011111896520137828,
+      "pixel_count": 62,
+      "center_xy": [
+        1108.209716796875,
+        235.61289978027344
+      ],
+      "corners": [
+        [
+          1111.0,
+          243.0
+        ],
+        [
+          1105.0,
+          243.0
+        ],
+        [
+          1105.0,
+          229.0
+        ],
+        [
+          1111.0,
+          229.0
+        ]
+      ],
+      "overlap_pixels": 60
+    },
+    "candidate_pixels_before": 89,
+    "candidate_pixels_after": 89,
+    "positive_region_white_before": 60,
+    "positive_region_white_after": 60,
+    "rejected_components": 0
+  },
+  {
+    "filename": "019_low_unload_WIN_20261110_08_53_14_Pro.jpg",
+    "corners": [
+      [
+        793.8403199999999,
+        565.99938
+      ],
+      [
+        803.4,
+        565.99938
+      ],
+      [
+        803.4,
+        578.9799
+      ],
+      [
+        793.8403199999999,
+        578.9799
+      ]
+    ],
+    "width_px": 9.55968,
+    "height_px": 12.98052,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261110_08_53_14_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 1.3578404298051818,
+    "box_minor_scale": 0.1317808392247654,
+    "box_major_scale": 0.17893735137304304,
+    "reference_width_px": 72.54226074319506,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 10.838699340820312,
+      "minor_px": 4.130495071411133,
+      "aspect": 2.624067854683919,
+      "minor_scale": 0.05693915559143365,
+      "major_scale": 0.1494122078603272,
+      "area_scale2": 0.0036105339156119963,
+      "pixel_count": 19,
+      "center_xy": [
+        798.73681640625,
+        569.8947143554688
+      ],
+      "corners": [
+        [
+          797.8001708984375,
+          575.4000854492188
+        ],
+        [
+          795.0001220703125,
+          574.0000610351562
+        ],
+        [
+          799.400146484375,
+          565.2000122070312
+        ],
+        [
+          802.2001953125,
+          566.6000366210938
+        ]
+      ],
+      "overlap_pixels": 19
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 10.838699340820312,
+      "minor_px": 4.130495071411133,
+      "aspect": 2.624067854683919,
+      "minor_scale": 0.05693915559143365,
+      "major_scale": 0.1494122078603272,
+      "area_scale2": 0.0036105339156119963,
+      "pixel_count": 19,
+      "center_xy": [
+        798.73681640625,
+        569.8947143554688
+      ],
+      "corners": [
+        [
+          797.8001708984375,
+          575.4000854492188
+        ],
+        [
+          795.0001220703125,
+          574.0000610351562
+        ],
+        [
+          799.400146484375,
+          565.2000122070312
+        ],
+        [
+          802.2001953125,
+          566.6000366210938
+        ]
+      ],
+      "overlap_pixels": 19
+    },
+    "candidate_pixels_before": 21,
+    "candidate_pixels_after": 19,
+    "positive_region_white_before": 21,
+    "positive_region_white_after": 19,
+    "rejected_components": 2
+  },
+  {
+    "filename": "030_low_unload_WIN_20261106_22_21_05_Pro.jpg",
+    "corners": [
+      [
+        1049.9500799999998,
+        581.05998
+      ],
+      [
+        1068.53952,
+        581.05998
+      ],
+      [
+        1068.53952,
+        595.6194599999999
+      ],
+      [
+        1049.9500799999998,
+        595.6194599999999
+      ]
+    ],
+    "width_px": 18.58944,
+    "height_px": 14.55948,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261106_22_21_05_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 1.2767928524919845,
+    "box_minor_scale": 0.19582379056698723,
+    "box_major_scale": 0.2500264161438166,
+    "reference_width_px": 74.3499038489887,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 24.18646812438965,
+      "minor_px": 17.530065536499023,
+      "aspect": 1.3797135027265843,
+      "minor_scale": 0.2357779180468633,
+      "major_scale": 0.3253059771740193,
+      "area_scale2": 0.036722751639319845,
+      "pixel_count": 203,
+      "center_xy": [
+        1058.216796875,
+        589.2659912109375
+      ],
+      "corners": [
+        [
+          1067.880126953125,
+          598.1600341796875
+        ],
+        [
+          1044.729248046875,
+          596.8739013671875
+        ],
+        [
+          1045.646240234375,
+          580.3692626953125
+        ],
+        [
+          1068.797119140625,
+          581.6553955078125
+        ]
+      ],
+      "overlap_pixels": 177
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 24.18646812438965,
+      "minor_px": 17.530065536499023,
+      "aspect": 1.3797135027265843,
+      "minor_scale": 0.2357779180468633,
+      "major_scale": 0.3253059771740193,
+      "area_scale2": 0.036722751639319845,
+      "pixel_count": 203,
+      "center_xy": [
+        1058.216796875,
+        589.2659912109375
+      ],
+      "corners": [
+        [
+          1067.880126953125,
+          598.1600341796875
+        ],
+        [
+          1044.729248046875,
+          596.8739013671875
+        ],
+        [
+          1045.646240234375,
+          580.3692626953125
+        ],
+        [
+          1068.797119140625,
+          581.6553955078125
+        ]
+      ],
+      "overlap_pixels": 177
+    },
+    "candidate_pixels_before": 223,
+    "candidate_pixels_after": 203,
+    "positive_region_white_before": 180,
+    "positive_region_white_after": 177,
+    "rejected_components": 13
+  },
+  {
+    "filename": "018_low_unload_WIN_20261106_22_23_33_Pro.jpg",
+    "corners": [
+      [
+        658.9497600000001,
+        107.51021999999999
+      ],
+      [
+        666.91008,
+        107.51021999999999
+      ],
+      [
+        666.91008,
+        125.70065999999998
+      ],
+      [
+        658.9497600000001,
+        125.70065999999998
+      ]
+    ],
+    "width_px": 7.960320000000001,
+    "height_px": 18.19044,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/val/low_unload/WIN_20261106_22_23_33_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "val",
+    "box_aspect": 2.285139290882778,
+    "box_minor_scale": 0.11634000357393369,
+    "box_major_scale": 0.2658531132682387,
+    "reference_width_px": 68.42289629930468,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 11.584633827209473,
+      "minor_px": 4.34251594543457,
+      "aspect": 2.6677239583630725,
+      "minor_scale": 0.0634658305962225,
+      "major_scale": 0.1693093168189549,
+      "area_scale2": 0.0044855570784503454,
+      "pixel_count": 21,
+      "center_xy": [
+        661.8571166992188,
+        117.47618865966797
+      ],
+      "corners": [
+        [
+          661.4136962890625,
+          122.96553039550781
+        ],
+        [
+          658.310302734375,
+          121.72415161132812
+        ],
+        [
+          662.2413330078125,
+          111.89656066894531
+        ],
+        [
+          665.3447265625,
+          113.137939453125
+        ]
+      ],
+      "overlap_pixels": 21
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 11.584633827209473,
+      "minor_px": 4.34251594543457,
+      "aspect": 2.6677239583630725,
+      "minor_scale": 0.0634658305962225,
+      "major_scale": 0.1693093168189549,
+      "area_scale2": 0.0044855570784503454,
+      "pixel_count": 21,
+      "center_xy": [
+        661.8571166992188,
+        117.47618865966797
+      ],
+      "corners": [
+        [
+          661.4136962890625,
+          122.96553039550781
+        ],
+        [
+          658.310302734375,
+          121.72415161132812
+        ],
+        [
+          662.2413330078125,
+          111.89656066894531
+        ],
+        [
+          665.3447265625,
+          113.137939453125
+        ]
+      ],
+      "overlap_pixels": 21
+    },
+    "candidate_pixels_before": 47,
+    "candidate_pixels_after": 46,
+    "positive_region_white_before": 22,
+    "positive_region_white_after": 21,
+    "rejected_components": 1
+  },
+  {
+    "filename": "024_low_unload_WIN_20261106_22_24_41_Pro.jpg",
+    "corners": [
+      [
+        621.75072,
+        259.27938
+      ],
+      [
+        637.98048,
+        259.27938
+      ],
+      [
+        637.98048,
+        269.01989999999995
+      ],
+      [
+        621.75072,
+        269.01989999999995
+      ]
+    ],
+    "width_px": 16.229760000000002,
+    "height_px": 9.74052,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261106_22_24_41_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 1.6662108388463863,
+    "box_minor_scale": 0.12118177505718015,
+    "box_major_scale": 0.20191438707091822,
+    "reference_width_px": 80.37941345061081,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 15.144856452941895,
+      "minor_px": 6.824352264404297,
+      "aspect": 2.2192372061356216,
+      "minor_scale": 0.08490174251641591,
+      "major_scale": 0.18841710585817675,
+      "area_scale2": 0.008512811641190781,
+      "pixel_count": 55,
+      "center_xy": [
+        627.4000244140625,
+        264.4181823730469
+      ],
+      "corners": [
+        [
+          631.6923217773438,
+          270.46148681640625
+        ],
+        [
+          619.9230346679688,
+          262.6153564453125
+        ],
+        [
+          623.1537475585938,
+          257.76922607421875
+        ],
+        [
+          634.9230346679688,
+          265.6153564453125
+        ]
+      ],
+      "overlap_pixels": 54
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 15.144856452941895,
+      "minor_px": 6.824352264404297,
+      "aspect": 2.2192372061356216,
+      "minor_scale": 0.08490174251641591,
+      "major_scale": 0.18841710585817675,
+      "area_scale2": 0.008512811641190781,
+      "pixel_count": 55,
+      "center_xy": [
+        627.4000244140625,
+        264.4181823730469
+      ],
+      "corners": [
+        [
+          631.6923217773438,
+          270.46148681640625
+        ],
+        [
+          619.9230346679688,
+          262.6153564453125
+        ],
+        [
+          623.1537475585938,
+          257.76922607421875
+        ],
+        [
+          634.9230346679688,
+          265.6153564453125
+        ]
+      ],
+      "overlap_pixels": 54
+    },
+    "candidate_pixels_before": 89,
+    "candidate_pixels_after": 83,
+    "positive_region_white_before": 54,
+    "positive_region_white_after": 54,
+    "rejected_components": 5
+  },
+  {
+    "filename": "029_low_unload_WIN_20261106_22_21_34_Pro.jpg",
+    "corners": [
+      [
+        1253.09952,
+        321.73956
+      ],
+      [
+        1274.2003200000001,
+        321.73956
+      ],
+      [
+        1274.2003200000001,
+        341.82971999999995
+      ],
+      [
+        1253.09952,
+        341.82971999999995
+      ]
+    ],
+    "width_px": 21.1008,
+    "height_px": 20.09016,
+    "rotation_deg": 0,
+    "annotation_format": "legacy_yolo_axis_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+    "member": "images/train/low_unload/WIN_20261106_22_21_34_Pro.jpg",
+    "pose_class": "low_unload",
+    "original_split": "train",
+    "box_aspect": 1.0503052240499826,
+    "box_minor_scale": 0.2427872379800138,
+    "box_major_scale": 0.25500070438307487,
+    "reference_width_px": 82.74800672041015,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 20.498010635375977,
+      "minor_px": 12.513110160827637,
+      "aspect": 1.6381227665960392,
+      "minor_scale": 0.15121947532956373,
+      "major_scale": 0.24771606529006646,
+      "area_scale2": 0.025703814937376508,
+      "pixel_count": 176,
+      "center_xy": [
+        1263.227294921875,
+        330.88067626953125
+      ],
+      "corners": [
+        [
+          1264.9654541015625,
+          342.58624267578125
+        ],
+        [
+          1254.2757568359375,
+          338.31036376953125
+        ],
+        [
+          1261.5172119140625,
+          320.2069091796875
+        ],
+        [
+          1272.2069091796875,
+          324.4827880859375
+        ]
+      ],
+      "overlap_pixels": 176
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 20.498010635375977,
+      "minor_px": 12.513110160827637,
+      "aspect": 1.6381227665960392,
+      "minor_scale": 0.15121947532956373,
+      "major_scale": 0.24771606529006646,
+      "area_scale2": 0.025703814937376508,
+      "pixel_count": 176,
+      "center_xy": [
+        1263.227294921875,
+        330.88067626953125
+      ],
+      "corners": [
+        [
+          1264.9654541015625,
+          342.58624267578125
+        ],
+        [
+          1254.2757568359375,
+          338.31036376953125
+        ],
+        [
+          1261.5172119140625,
+          320.2069091796875
+        ],
+        [
+          1272.2069091796875,
+          324.4827880859375
+        ]
+      ],
+      "overlap_pixels": 176
+    },
+    "candidate_pixels_before": 176,
+    "candidate_pixels_after": 176,
+    "positive_region_white_before": 176,
+    "positive_region_white_after": 176,
+    "rejected_components": 0
+  },
+  {
+    "filename": "033_high_load_WIN_20261106_21_42_13_Pro.jpg",
+    "corners": [
+      [
+        667.47,
+        199.88
+      ],
+      [
+        703.25,
+        199.88
+      ],
+      [
+        703.25,
+        217.1
+      ],
+      [
+        667.47,
+        217.1
+      ]
+    ],
+    "width_px": 35.77999999999997,
+    "height_px": 17.22,
+    "rotation_deg": 0.0,
+    "annotation_format": "cvat_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261106_21_42_13_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 2.0778164924506375,
+    "box_minor_scale": 0.21361646711129106,
+    "box_major_scale": 0.44385581842287974,
+    "reference_width_px": 80.61176290790648,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 36.55329895019531,
+      "minor_px": 15.392659187316895,
+      "aspect": 2.374722814646229,
+      "minor_scale": 0.1909480531383735,
+      "major_scale": 0.4534486981999761,
+      "area_scale2": 0.07094210775335985,
+      "pixel_count": 461,
+      "center_xy": [
+        686.546630859375,
+        208.59869384765625
+      ],
+      "corners": [
+        [
+          702.5963134765625,
+          218.32107543945312
+        ],
+        [
+          667.56884765625,
+          212.22933959960938
+        ],
+        [
+          670.034912109375,
+          198.04953002929688
+        ],
+        [
+          705.0623779296875,
+          204.14126586914062
+        ]
+      ],
+      "overlap_pixels": 461
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 36.55329895019531,
+      "minor_px": 15.392659187316895,
+      "aspect": 2.374722814646229,
+      "minor_scale": 0.1909480531383735,
+      "major_scale": 0.4534486981999761,
+      "area_scale2": 0.07094210775335985,
+      "pixel_count": 461,
+      "center_xy": [
+        686.546630859375,
+        208.59869384765625
+      ],
+      "corners": [
+        [
+          702.5963134765625,
+          218.32107543945312
+        ],
+        [
+          667.56884765625,
+          212.22933959960938
+        ],
+        [
+          670.034912109375,
+          198.04953002929688
+        ],
+        [
+          705.0623779296875,
+          204.14126586914062
+        ]
+      ],
+      "overlap_pixels": 461
+    },
+    "candidate_pixels_before": 461,
+    "candidate_pixels_after": 461,
+    "positive_region_white_before": 461,
+    "positive_region_white_after": 461,
+    "rejected_components": 0
+  },
+  {
+    "filename": "034_high_load_WIN_20261106_21_26_59_Pro.jpg",
+    "corners": [
+      [
+        1266.2318277410382,
+        172.96687829214403
+      ],
+      [
+        1283.5236714139023,
+        204.29099906820466
+      ],
+      [
+        1268.448172258962,
+        212.61312170785578
+      ],
+      [
+        1251.156328586098,
+        181.2890009317952
+      ]
+    ],
+    "width_px": 35.77999999999997,
+    "height_px": 17.22,
+    "rotation_deg": 61.1,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261106_21_26_59_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 2.0778164924506375,
+    "box_minor_scale": 0.22509933029725068,
+    "box_major_scale": 0.4677151009312209,
+    "reference_width_px": 76.49956122597278,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 34.12096405029297,
+      "minor_px": 15.808050155639648,
+      "aspect": 2.1584549463312555,
+      "minor_scale": 0.20664236372472908,
+      "major_scale": 0.4460282321032238,
+      "area_scale2": 0.07040108098283859,
+      "pixel_count": 412,
+      "center_xy": [
+        1267.5606689453125,
+        191.9878692626953
+      ],
+      "corners": [
+        [
+          1269.3167724609375,
+          209.57586669921875
+        ],
+        [
+          1253.3551025390625,
+          180.55474853515625
+        ],
+        [
+          1266.3302001953125,
+          173.41845703125
+        ],
+        [
+          1282.2918701171875,
+          202.4395751953125
+        ]
+      ],
+      "overlap_pixels": 412
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 34.12096405029297,
+      "minor_px": 15.808050155639648,
+      "aspect": 2.1584549463312555,
+      "minor_scale": 0.20664236372472908,
+      "major_scale": 0.4460282321032238,
+      "area_scale2": 0.07040108098283859,
+      "pixel_count": 412,
+      "center_xy": [
+        1267.5606689453125,
+        191.9878692626953
+      ],
+      "corners": [
+        [
+          1269.3167724609375,
+          209.57586669921875
+        ],
+        [
+          1253.3551025390625,
+          180.55474853515625
+        ],
+        [
+          1266.3302001953125,
+          173.41845703125
+        ],
+        [
+          1282.2918701171875,
+          202.4395751953125
+        ]
+      ],
+      "overlap_pixels": 412
+    },
+    "candidate_pixels_before": 412,
+    "candidate_pixels_after": 412,
+    "positive_region_white_before": 412,
+    "positive_region_white_after": 412,
+    "rejected_components": 0
+  },
+  {
+    "filename": "035_high_load_WIN_20261106_21_44_29_Pro.jpg",
+    "corners": [
+      [
+        794.3253754773831,
+        558.3126472216347
+      ],
+      [
+        798.2505717851097,
+        593.8666305982665
+      ],
+      [
+        781.124624522617,
+        595.7573527783652
+      ],
+      [
+        777.1994282148903,
+        560.2033694017334
+      ]
+    ],
+    "width_px": 35.76999999999998,
+    "height_px": 17.230000000000018,
+    "rotation_deg": 83.7,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261106_21_44_29_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 2.0760301799187433,
+    "box_minor_scale": 0.2260403271306777,
+    "box_major_scale": 0.4692665410019924,
+    "reference_width_px": 76.22533650837917,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 39.408836364746094,
+      "minor_px": 25.71192169189453,
+      "aspect": 1.5327067668057421,
+      "minor_scale": 0.33731463670308776,
+      "major_scale": 0.5170044262174431,
+      "area_scale2": 0.09293837168783539,
+      "pixel_count": 540,
+      "center_xy": [
+        787.781494140625,
+        573.9389038085938
+      ],
+      "corners": [
+        [
+          784.1560668945312,
+          594.853271484375
+        ],
+        [
+          773.1193237304688,
+          558.0643310546875
+        ],
+        [
+          796.7890014648438,
+          550.96337890625
+        ],
+        [
+          807.8257446289062,
+          587.7523193359375
+        ]
+      ],
+      "overlap_pixels": 481
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 39.408836364746094,
+      "minor_px": 25.71192169189453,
+      "aspect": 1.5327067668057421,
+      "minor_scale": 0.33731463670308776,
+      "major_scale": 0.5170044262174431,
+      "area_scale2": 0.09293837168783539,
+      "pixel_count": 540,
+      "center_xy": [
+        787.781494140625,
+        573.9389038085938
+      ],
+      "corners": [
+        [
+          784.1560668945312,
+          594.853271484375
+        ],
+        [
+          773.1193237304688,
+          558.0643310546875
+        ],
+        [
+          796.7890014648438,
+          550.96337890625
+        ],
+        [
+          807.8257446289062,
+          587.7523193359375
+        ]
+      ],
+      "overlap_pixels": 481
+    },
+    "candidate_pixels_before": 559,
+    "candidate_pixels_after": 545,
+    "positive_region_white_before": 481,
+    "positive_region_white_after": 481,
+    "rejected_components": 4
+  },
+  {
+    "filename": "036_high_load_WIN_20261110_14_43_15_Pro.jpg",
+    "corners": [
+      [
+        711.2644595302019,
+        187.11203027681077
+      ],
+      [
+        719.0942521885228,
+        233.4045442172709
+      ],
+      [
+        702.105540469798,
+        236.27796972318933
+      ],
+      [
+        694.275747811477,
+        189.9854557827292
+      ]
+    ],
+    "width_px": 46.94999999999993,
+    "height_px": 17.22999999999999,
+    "rotation_deg": 80.4,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261110_14_43_15_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 2.724898432965755,
+    "box_minor_scale": 0.1630151732471333,
+    "box_major_scale": 0.44419979013075467,
+    "reference_width_px": 105.69568253550892,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 45.141483306884766,
+      "minor_px": 17.24988555908203,
+      "aspect": 2.6169149442917816,
+      "minor_scale": 0.1632033129951818,
+      "major_scale": 0.4270891887350204,
+      "area_scale2": 0.05138039009571819,
+      "pixel_count": 574,
+      "center_xy": [
+        707.1480712890625,
+        214.82403564453125
+      ],
+      "corners": [
+        [
+          703.529541015625,
+          235.11764526367188
+        ],
+        [
+          692.8236083984375,
+          192.29412841796875
+        ],
+        [
+          708.5882568359375,
+          188.35296630859375
+        ],
+        [
+          719.294189453125,
+          231.17648315429688
+        ]
+      ],
+      "overlap_pixels": 574
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 45.141483306884766,
+      "minor_px": 17.24988555908203,
+      "aspect": 2.6169149442917816,
+      "minor_scale": 0.1632033129951818,
+      "major_scale": 0.4270891887350204,
+      "area_scale2": 0.05138039009571819,
+      "pixel_count": 574,
+      "center_xy": [
+        707.1480712890625,
+        214.82403564453125
+      ],
+      "corners": [
+        [
+          703.529541015625,
+          235.11764526367188
+        ],
+        [
+          692.8236083984375,
+          192.29412841796875
+        ],
+        [
+          708.5882568359375,
+          188.35296630859375
+        ],
+        [
+          719.294189453125,
+          231.17648315429688
+        ]
+      ],
+      "overlap_pixels": 574
+    },
+    "candidate_pixels_before": 586,
+    "candidate_pixels_after": 574,
+    "positive_region_white_before": 586,
+    "positive_region_white_after": 574,
+    "rejected_components": 1
+  },
+  {
+    "filename": "037_high_load_WIN_20261106_21_25_14_Pro.jpg",
+    "corners": [
+      [
+        1069.3935251116022,
+        804.6517657612039
+      ],
+      [
+        1061.9840589232113,
+        831.9231318949915
+      ],
+      [
+        1045.3664748883982,
+        827.4082342387958
+      ],
+      [
+        1052.775941076789,
+        800.1368681050083
+      ]
+    ],
+    "width_px": 28.25999999999999,
+    "height_px": 17.220000000000027,
+    "rotation_deg": 105.2,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261106_21_25_14_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 1.6411149825783942,
+    "box_minor_scale": 0.2510404201397844,
+    "box_major_scale": 0.41198619472417497,
+    "reference_width_px": 68.59453147191032,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 26.86737060546875,
+      "minor_px": 14.91848373413086,
+      "aspect": 1.8009451284919087,
+      "minor_scale": 0.21748794567158794,
+      "major_scale": 0.3916838562629592,
+      "area_scale2": 0.06822225090956185,
+      "pixel_count": 321,
+      "center_xy": [
+        1058.3707275390625,
+        815.59814453125
+      ],
+      "corners": [
+        [
+          1059.7586669921875,
+          829.8966064453125
+        ],
+        [
+          1046.9654541015625,
+          824.413818359375
+        ],
+        [
+          1057.1551513671875,
+          800.637939453125
+        ],
+        [
+          1069.9483642578125,
+          806.1207275390625
+        ]
+      ],
+      "overlap_pixels": 321
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 26.86737060546875,
+      "minor_px": 14.91848373413086,
+      "aspect": 1.8009451284919087,
+      "minor_scale": 0.21748794567158794,
+      "major_scale": 0.3916838562629592,
+      "area_scale2": 0.06822225090956185,
+      "pixel_count": 321,
+      "center_xy": [
+        1058.3707275390625,
+        815.59814453125
+      ],
+      "corners": [
+        [
+          1059.7586669921875,
+          829.8966064453125
+        ],
+        [
+          1046.9654541015625,
+          824.413818359375
+        ],
+        [
+          1057.1551513671875,
+          800.637939453125
+        ],
+        [
+          1069.9483642578125,
+          806.1207275390625
+        ]
+      ],
+      "overlap_pixels": 321
+    },
+    "candidate_pixels_before": 325,
+    "candidate_pixels_after": 325,
+    "positive_region_white_before": 321,
+    "positive_region_white_after": 321,
+    "rejected_components": 0
+  },
+  {
+    "filename": "038_high_load_WIN_20261106_21_23_43_Pro.jpg",
+    "corners": [
+      [
+        415.22362163655856,
+        656.5342110638779
+      ],
+      [
+        406.24220796508973,
+        676.5187628092124
+      ],
+      [
+        390.52637836344144,
+        669.4557889361221
+      ],
+      [
+        399.50779203491027,
+        649.4712371907876
+      ]
+    ],
+    "width_px": 21.909999999999968,
+    "height_px": 17.230000000000018,
+    "rotation_deg": 114.2,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261106_21_23_43_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 1.2716192687173502,
+    "box_minor_scale": 0.22415593122492078,
+    "box_major_scale": 0.28504100134289045,
+    "reference_width_px": 76.86613468510555,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 15.849242210388184,
+      "minor_px": 15.849241256713867,
+      "aspect": 1.000000060171607,
+      "minor_scale": 0.20619277034864347,
+      "major_scale": 0.20619278275559383,
+      "area_scale2": 0.027080077166119945,
+      "pixel_count": 160,
+      "center_xy": [
+        405.7124938964844,
+        660.2374877929688
+      ],
+      "corners": [
+        [
+          406.5,
+          669.5
+        ],
+        [
+          396.0,
+          659.0
+        ],
+        [
+          406.5,
+          648.5
+        ],
+        [
+          417.0,
+          659.0
+        ]
+      ],
+      "overlap_pixels": 157
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 15.849242210388184,
+      "minor_px": 15.849241256713867,
+      "aspect": 1.000000060171607,
+      "minor_scale": 0.20619277034864347,
+      "major_scale": 0.20619278275559383,
+      "area_scale2": 0.027080077166119945,
+      "pixel_count": 160,
+      "center_xy": [
+        405.7124938964844,
+        660.2374877929688
+      ],
+      "corners": [
+        [
+          406.5,
+          669.5
+        ],
+        [
+          396.0,
+          659.0
+        ],
+        [
+          406.5,
+          648.5
+        ],
+        [
+          417.0,
+          659.0
+        ]
+      ],
+      "overlap_pixels": 157
+    },
+    "candidate_pixels_before": 171,
+    "candidate_pixels_after": 160,
+    "positive_region_white_before": 157,
+    "positive_region_white_after": 157,
+    "rejected_components": 5
+  },
+  {
+    "filename": "039_high_load_WIN_20261106_21_45_17_Pro.jpg",
+    "corners": [
+      [
+        802.6770454869699,
+        90.87746668184138
+      ],
+      [
+        837.5678893840229,
+        82.95046143701683
+      ],
+      [
+        841.3829545130301,
+        99.74253331815862
+      ],
+      [
+        806.492110615977,
+        107.66953856298318
+      ]
+    ],
+    "width_px": 35.77999999999997,
+    "height_px": 17.22,
+    "rotation_deg": 347.2,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/val/high_load/WIN_20261106_21_45_17_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "val",
+    "box_aspect": 2.0778164924506375,
+    "box_minor_scale": 0.2038739180072331,
+    "box_major_scale": 0.42361258921595785,
+    "reference_width_px": 84.46396757523964,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 32.09208869934082,
+      "minor_px": 16.002077102661133,
+      "aspect": 2.005495192496225,
+      "minor_scale": 0.18945448055594413,
+      "major_scale": 0.37995004995181547,
+      "area_scale2": 0.058871667153366766,
+      "pixel_count": 420,
+      "center_xy": [
+        823.1381225585938,
+        95.35952758789062
+      ],
+      "corners": [
+        [
+          809.4295043945312,
+          106.07540893554688
+        ],
+        [
+          805.9934692382812,
+          91.47212219238281
+        ],
+        [
+          836.2590942382812,
+          84.35081481933594
+        ],
+        [
+          839.6951293945312,
+          98.9541015625
+        ]
+      ],
+      "overlap_pixels": 420
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 32.09208869934082,
+      "minor_px": 16.002077102661133,
+      "aspect": 2.005495192496225,
+      "minor_scale": 0.18945448055594413,
+      "major_scale": 0.37995004995181547,
+      "area_scale2": 0.058871667153366766,
+      "pixel_count": 420,
+      "center_xy": [
+        823.1381225585938,
+        95.35952758789062
+      ],
+      "corners": [
+        [
+          809.4295043945312,
+          106.07540893554688
+        ],
+        [
+          805.9934692382812,
+          91.47212219238281
+        ],
+        [
+          836.2590942382812,
+          84.35081481933594
+        ],
+        [
+          839.6951293945312,
+          98.9541015625
+        ]
+      ],
+      "overlap_pixels": 420
+    },
+    "candidate_pixels_before": 423,
+    "candidate_pixels_after": 420,
+    "positive_region_white_before": 420,
+    "positive_region_white_after": 420,
+    "rejected_components": 2
+  },
+  {
+    "filename": "040_high_load_WIN_20261110_14_48_15_Pro.jpg",
+    "corners": [
+      [
+        1201.361598408542,
+        405.5995417090015
+      ],
+      [
+        1248.3053732431738,
+        387.67345724319034
+      ],
+      [
+        1254.448401591458,
+        403.7604582909985
+      ],
+      [
+        1207.5046267568262,
+        421.6865427568097
+      ]
+    ],
+    "width_px": 50.25,
+    "height_px": 17.220000000000027,
+    "rotation_deg": 339.1,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261110_14_48_15_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 2.91811846689895,
+    "box_minor_scale": 0.16626774198578234,
+    "box_major_scale": 0.48518896833830133,
+    "reference_width_px": 103.56789473614504,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 31.74622344970703,
+      "minor_px": 17.4746150970459,
+      "aspect": 1.816705161939376,
+      "minor_scale": 0.16872617852825084,
+      "major_scale": 0.306525719486578,
+      "area_scale2": 0.041673236105538684,
+      "pixel_count": 447,
+      "center_xy": [
+        1220.9351806640625,
+        406.8299865722656
+      ],
+      "corners": [
+        [
+          1209.2476806640625,
+          418.82574462890625
+        ],
+        [
+          1204.5137939453125,
+          403.0458984375
+        ],
+        [
+          1233.9632568359375,
+          394.2110595703125
+        ],
+        [
+          1238.6971435546875,
+          409.99090576171875
+        ]
+      ],
+      "overlap_pixels": 443
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 31.74622344970703,
+      "minor_px": 17.4746150970459,
+      "aspect": 1.816705161939376,
+      "minor_scale": 0.16872617852825084,
+      "major_scale": 0.306525719486578,
+      "area_scale2": 0.041673236105538684,
+      "pixel_count": 447,
+      "center_xy": [
+        1220.9351806640625,
+        406.8299865722656
+      ],
+      "corners": [
+        [
+          1209.2476806640625,
+          418.82574462890625
+        ],
+        [
+          1204.5137939453125,
+          403.0458984375
+        ],
+        [
+          1233.9632568359375,
+          394.2110595703125
+        ],
+        [
+          1238.6971435546875,
+          409.99090576171875
+        ]
+      ],
+      "overlap_pixels": 443
+    },
+    "candidate_pixels_before": 447,
+    "candidate_pixels_after": 447,
+    "positive_region_white_before": 443,
+    "positive_region_white_after": 443,
+    "rejected_components": 0
+  },
+  {
+    "filename": "041_high_load_WIN_20261106_21_24_03_Pro.jpg",
+    "corners": [
+      [
+        515.298427846552,
+        804.2355930187706
+      ],
+      [
+        539.7412839591984,
+        810.6480562784287
+      ],
+      [
+        535.371572153448,
+        827.3044069812294
+      ],
+      [
+        510.92871604080165,
+        820.8919437215712
+      ]
+    ],
+    "width_px": 25.269999999999982,
+    "height_px": 17.220000000000027,
+    "rotation_deg": 14.7,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/val/high_load/WIN_20261106_21_24_03_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "val",
+    "box_aspect": 1.4674796747967447,
+    "box_minor_scale": 0.20311906269075705,
+    "box_major_scale": 0.29807309606245175,
+    "reference_width_px": 84.7778626579081,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 15.067066192626953,
+      "minor_px": 14.824529647827148,
+      "aspect": 1.0163604883636463,
+      "minor_scale": 0.1748632152670142,
+      "major_scale": 0.17772406286561995,
+      "area_scale2": 0.02337460900732079,
+      "pixel_count": 168,
+      "center_xy": [
+        526.9821166992188,
+        815.375
+      ],
+      "corners": [
+        [
+          532.3529663085938,
+          824.58837890625
+        ],
+        [
+          518.7058715820312,
+          821.1766357421875
+        ],
+        [
+          522.0587768554688,
+          807.764892578125
+        ],
+        [
+          535.7058715820312,
+          811.1766357421875
+        ]
+      ],
+      "overlap_pixels": 168
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 15.067066192626953,
+      "minor_px": 14.824529647827148,
+      "aspect": 1.0163604883636463,
+      "minor_scale": 0.1748632152670142,
+      "major_scale": 0.17772406286561995,
+      "area_scale2": 0.02337460900732079,
+      "pixel_count": 168,
+      "center_xy": [
+        526.9821166992188,
+        815.375
+      ],
+      "corners": [
+        [
+          532.3529663085938,
+          824.58837890625
+        ],
+        [
+          518.7058715820312,
+          821.1766357421875
+        ],
+        [
+          522.0587768554688,
+          807.764892578125
+        ],
+        [
+          535.7058715820312,
+          811.1766357421875
+        ]
+      ],
+      "overlap_pixels": 168
+    },
+    "candidate_pixels_before": 168,
+    "candidate_pixels_after": 168,
+    "positive_region_white_before": 168,
+    "positive_region_white_after": 168,
+    "rejected_components": 0
+  },
+  {
+    "filename": "042_high_load_WIN_20261110_14_45_59_Pro.jpg",
+    "corners": [
+      [
+        784.2876603531048,
+        212.5683339612537
+      ],
+      [
+        806.5611477300541,
+        234.99786494317314
+      ],
+      [
+        794.3423396468952,
+        247.13166603874623
+      ],
+      [
+        772.068852269946,
+        224.7021350568268
+      ]
+    ],
+    "width_px": 31.610000000000014,
+    "height_px": 17.22,
+    "rotation_deg": 45.2,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261110_14_45_59_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 1.8356562137049952,
+    "box_minor_scale": 0.18041391281138863,
+    "box_major_scale": 0.3311779200910568,
+    "reference_width_px": 95.44718437542244,
+    "before_found": false,
+    "original_roi_found": false,
+    "before_candidate": null,
+    "after_found": false,
+    "after_candidate": null,
+    "candidate_pixels_before": 0,
+    "candidate_pixels_after": 0,
+    "positive_region_white_before": 0,
+    "positive_region_white_after": 0,
+    "rejected_components": 0
+  },
+  {
+    "filename": "043_high_load_WIN_20261106_21_44_18_Pro.jpg",
+    "corners": [
+      [
+        838.5286167727737,
+        606.0959570074659
+      ],
+      [
+        867.6213620030364,
+        626.9243168796938
+      ],
+      [
+        857.5913832272263,
+        640.9340429925342
+      ],
+      [
+        828.4986379969636,
+        620.1056831203063
+      ]
+    ],
+    "width_px": 35.780000000000086,
+    "height_px": 17.230000000000018,
+    "rotation_deg": 35.6,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261106_21_44_18_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 2.076610562971564,
+    "box_minor_scale": 0.22476032766095516,
+    "box_major_scale": 0.4667396705576893,
+    "reference_width_px": 76.65943620615737,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 21.50609588623047,
+      "minor_px": 18.677669525146484,
+      "aspect": 1.1514335799375806,
+      "minor_scale": 0.24364475463812862,
+      "major_scale": 0.2805407520659939,
+      "area_scale2": 0.0493476818469296,
+      "pixel_count": 290,
+      "center_xy": [
+        851.0379028320312,
+        628.66552734375
+      ],
+      "corners": [
+        [
+          851.5000610351562,
+          642.5
+        ],
+        [
+          837.0000610351562,
+          628.0
+        ],
+        [
+          849.5000610351562,
+          615.5
+        ],
+        [
+          864.0000610351562,
+          630.0
+        ]
+      ],
+      "overlap_pixels": 261
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 21.50609588623047,
+      "minor_px": 18.677669525146484,
+      "aspect": 1.1514335799375806,
+      "minor_scale": 0.24364475463812862,
+      "major_scale": 0.2805407520659939,
+      "area_scale2": 0.0493476818469296,
+      "pixel_count": 290,
+      "center_xy": [
+        851.0379028320312,
+        628.66552734375
+      ],
+      "corners": [
+        [
+          851.5000610351562,
+          642.5
+        ],
+        [
+          837.0000610351562,
+          628.0
+        ],
+        [
+          849.5000610351562,
+          615.5
+        ],
+        [
+          864.0000610351562,
+          630.0
+        ]
+      ],
+      "overlap_pixels": 261
+    },
+    "candidate_pixels_before": 314,
+    "candidate_pixels_after": 309,
+    "positive_region_white_before": 262,
+    "positive_region_white_after": 261,
+    "rejected_components": 5
+  },
+  {
+    "filename": "044_high_load_WIN_20261106_21_44_15_Pro.jpg",
+    "corners": [
+      [
+        824.3721740590316,
+        651.6229660632423
+      ],
+      [
+        837.8913174113964,
+        684.7506155877438
+      ],
+      [
+        821.9478259409684,
+        691.2570339367578
+      ],
+      [
+        808.4286825886036,
+        658.1293844122562
+      ]
+    ],
+    "width_px": 35.77999999999997,
+    "height_px": 17.219999999999914,
+    "rotation_deg": 67.8,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261106_21_44_15_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 2.0778164924506477,
+    "box_minor_scale": 0.20493659115925694,
+    "box_major_scale": 0.42582062901731965,
+    "reference_width_px": 84.02599019819839,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 34.941123962402344,
+      "minor_px": 24.33452033996582,
+      "aspect": 1.4358665580523795,
+      "minor_scale": 0.2896070642257969,
+      "major_scale": 0.4158370984975494,
+      "area_scale2": 0.07535019041231694,
+      "pixel_count": 532,
+      "center_xy": [
+        824.0281982421875,
+        672.8721923828125
+      ],
+      "corners": [
+        [
+          825.5001220703125,
+          692.5000610351562
+        ],
+        [
+          801.5001220703125,
+          668.5000610351562
+        ],
+        [
+          818.0001220703125,
+          652.0000610351562
+        ],
+        [
+          842.0001220703125,
+          676.0000610351562
+        ]
+      ],
+      "overlap_pixels": 485
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 34.941123962402344,
+      "minor_px": 24.33452033996582,
+      "aspect": 1.4358665580523795,
+      "minor_scale": 0.2896070642257969,
+      "major_scale": 0.4158370984975494,
+      "area_scale2": 0.07535019041231694,
+      "pixel_count": 532,
+      "center_xy": [
+        824.0281982421875,
+        672.8721923828125
+      ],
+      "corners": [
+        [
+          825.5001220703125,
+          692.5000610351562
+        ],
+        [
+          801.5001220703125,
+          668.5000610351562
+        ],
+        [
+          818.0001220703125,
+          652.0000610351562
+        ],
+        [
+          842.0001220703125,
+          676.0000610351562
+        ]
+      ],
+      "overlap_pixels": 485
+    },
+    "candidate_pixels_before": 543,
+    "candidate_pixels_after": 532,
+    "positive_region_white_before": 487,
+    "positive_region_white_after": 485,
+    "rejected_components": 2
+  },
+  {
+    "filename": "045_high_load_WIN_20261106_21_28_04_Pro.jpg",
+    "corners": [
+      [
+        936.4991358646791,
+        150.96107914492586
+      ],
+      [
+        942.0689672561562,
+        168.84374891961326
+      ],
+      [
+        928.3108641353208,
+        173.12892085507417
+      ],
+      [
+        922.7410327438439,
+        155.24625108038674
+      ]
+    ],
+    "width_px": 18.730000000000018,
+    "height_px": 14.409999999999997,
+    "rotation_deg": 72.7,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261106_21_28_04_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 1.2997918112421945,
+    "box_minor_scale": 0.21263387000867257,
+    "box_major_scale": 0.27637976303000983,
+    "reference_width_px": 67.76907178245999,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 11.001924514770508,
+      "minor_px": 8.844645500183105,
+      "aspect": 1.2439079118029932,
+      "minor_scale": 0.1305115337653522,
+      "major_scale": 0.16234432943226512,
+      "area_scale2": 0.01698366943227256,
+      "pixel_count": 78,
+      "center_xy": [
+        934.1795043945312,
+        161.6923065185547
+      ],
+      "corners": [
+        [
+          931.5,
+          167.50001525878906
+        ],
+        [
+          929.5384521484375,
+          157.6923065185547
+        ],
+        [
+          937.230712890625,
+          156.1538543701172
+        ],
+        [
+          939.1922607421875,
+          165.96156311035156
+        ]
+      ],
+      "overlap_pixels": 78
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 11.001924514770508,
+      "minor_px": 8.844645500183105,
+      "aspect": 1.2439079118029932,
+      "minor_scale": 0.1305115337653522,
+      "major_scale": 0.16234432943226512,
+      "area_scale2": 0.01698366943227256,
+      "pixel_count": 78,
+      "center_xy": [
+        934.1795043945312,
+        161.6923065185547
+      ],
+      "corners": [
+        [
+          931.5,
+          167.50001525878906
+        ],
+        [
+          929.5384521484375,
+          157.6923065185547
+        ],
+        [
+          937.230712890625,
+          156.1538543701172
+        ],
+        [
+          939.1922607421875,
+          165.96156311035156
+        ]
+      ],
+      "overlap_pixels": 78
+    },
+    "candidate_pixels_before": 80,
+    "candidate_pixels_after": 78,
+    "positive_region_white_before": 80,
+    "positive_region_white_after": 78,
+    "rejected_components": 1
+  },
+  {
+    "filename": "046_high_load_WIN_20261106_21_25_35_Pro.jpg",
+    "corners": [
+      [
+        1227.373960712824,
+        898.9372268090315
+      ],
+      [
+        1218.9629273271444,
+        933.704271799726
+      ],
+      [
+        1202.216039287176,
+        929.6527731909684
+      ],
+      [
+        1210.6270726728558,
+        894.8857282002739
+      ]
+    ],
+    "width_px": 35.76999999999998,
+    "height_px": 17.230000000000018,
+    "rotation_deg": 103.6,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261106_21_25_35_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 2.0760301799187433,
+    "box_minor_scale": 0.1924143050049456,
+    "box_major_scale": 0.39945790423835714,
+    "reference_width_px": 89.54635675116337,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 36.04940414428711,
+      "minor_px": 14.74277400970459,
+      "aspect": 2.445225309738669,
+      "minor_scale": 0.1646384570471434,
+      "major_scale": 0.4025781221279978,
+      "area_scale2": 0.05512218538161274,
+      "pixel_count": 442,
+      "center_xy": [
+        1215.305419921875,
+        913.9932250976562
+      ],
+      "corners": [
+        [
+          1216.9459228515625,
+          933.0580444335938
+        ],
+        [
+          1203.7694091796875,
+          929.1538696289062
+        ],
+        [
+          1213.7264404296875,
+          895.5485229492188
+        ],
+        [
+          1226.9029541015625,
+          899.4526977539062
+        ]
+      ],
+      "overlap_pixels": 442
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 36.04940414428711,
+      "minor_px": 14.74277400970459,
+      "aspect": 2.445225309738669,
+      "minor_scale": 0.1646384570471434,
+      "major_scale": 0.4025781221279978,
+      "area_scale2": 0.05512218538161274,
+      "pixel_count": 442,
+      "center_xy": [
+        1215.305419921875,
+        913.9932250976562
+      ],
+      "corners": [
+        [
+          1216.9459228515625,
+          933.0580444335938
+        ],
+        [
+          1203.7694091796875,
+          929.1538696289062
+        ],
+        [
+          1213.7264404296875,
+          895.5485229492188
+        ],
+        [
+          1226.9029541015625,
+          899.4526977539062
+        ]
+      ],
+      "overlap_pixels": 442
+    },
+    "candidate_pixels_before": 442,
+    "candidate_pixels_after": 442,
+    "positive_region_white_before": 442,
+    "positive_region_white_after": 442,
+    "rejected_components": 0
+  },
+  {
+    "filename": "047_high_load_WIN_20261110_14_50_37_Pro.jpg",
+    "corners": [
+      [
+        1107.1453343866833,
+        333.1874680849687
+      ],
+      [
+        1140.9868076719447,
+        321.6009420360209
+      ],
+      [
+        1146.5646656133167,
+        337.8925319150312
+      ],
+      [
+        1112.7231923280553,
+        349.479057963979
+      ]
+    ],
+    "width_px": 35.76999999999998,
+    "height_px": 17.21999999999997,
+    "rotation_deg": 341.1,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/val/high_load/WIN_20261110_14_50_37_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "val",
+    "box_aspect": 2.077235772357726,
+    "box_minor_scale": 0.17227017497681782,
+    "box_major_scale": 0.35784576997217077,
+    "reference_width_px": 99.9592645814474,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 17.0,
+      "minor_px": 14.0,
+      "aspect": 1.2142857142857142,
+      "minor_scale": 0.14005705282668138,
+      "major_scale": 0.17006927843239883,
+      "area_scale2": 0.016513450906488827,
+      "pixel_count": 165,
+      "center_xy": [
+        1119.8726806640625,
+        337.49090576171875
+      ],
+      "corners": [
+        [
+          1125.0,
+          345.0
+        ],
+        [
+          1112.0,
+          345.0
+        ],
+        [
+          1112.0,
+          329.0
+        ],
+        [
+          1125.0,
+          329.0
+        ]
+      ],
+      "overlap_pixels": 165
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 17.0,
+      "minor_px": 14.0,
+      "aspect": 1.2142857142857142,
+      "minor_scale": 0.14005705282668138,
+      "major_scale": 0.17006927843239883,
+      "area_scale2": 0.016513450906488827,
+      "pixel_count": 165,
+      "center_xy": [
+        1119.8726806640625,
+        337.49090576171875
+      ],
+      "corners": [
+        [
+          1125.0,
+          345.0
+        ],
+        [
+          1112.0,
+          345.0
+        ],
+        [
+          1112.0,
+          329.0
+        ],
+        [
+          1125.0,
+          329.0
+        ]
+      ],
+      "overlap_pixels": 165
+    },
+    "candidate_pixels_before": 165,
+    "candidate_pixels_after": 165,
+    "positive_region_white_before": 165,
+    "positive_region_white_after": 165,
+    "rejected_components": 0
+  },
+  {
+    "filename": "048_high_load_WIN_20261106_21_24_30_Pro.jpg",
+    "corners": [
+      [
+        570.8265886953257,
+        908.6261571911099
+      ],
+      [
+        604.7377424054686,
+        897.213793104425
+      ],
+      [
+        610.2334113046743,
+        913.5438428088902
+      ],
+      [
+        576.3222575945314,
+        924.9562068955751
+      ]
+    ],
+    "width_px": 35.77999999999997,
+    "height_px": 17.230000000000018,
+    "rotation_deg": 341.4,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+    "member": "images/train/high_load/WIN_20261106_21_24_30_Pro.jpg",
+    "pose_class": "high_load",
+    "original_split": "train",
+    "box_aspect": 2.0766105629715574,
+    "box_minor_scale": 0.22170408002438632,
+    "box_major_scale": 0.4603930344325321,
+    "reference_width_px": 77.71620620651098,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 37.17256546020508,
+      "minor_px": 14.895559310913086,
+      "aspect": 2.495546805884017,
+      "minor_scale": 0.1916660634634164,
+      "major_scale": 0.478311632472492,
+      "area_scale2": 0.07831373855291034,
+      "pixel_count": 473,
+      "center_xy": [
+        591.5687255859375,
+        909.62158203125
+      ],
+      "corners": [
+        [
+          576.0270385742188,
+          921.8377685546875
+        ],
+        [
+          571.9404907226562,
+          908.556640625
+        ],
+        [
+          606.5134887695312,
+          897.9188232421875
+        ],
+        [
+          610.6000366210938,
+          911.199951171875
+        ]
+      ],
+      "overlap_pixels": 466
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 37.17256546020508,
+      "minor_px": 14.895559310913086,
+      "aspect": 2.495546805884017,
+      "minor_scale": 0.1916660634634164,
+      "major_scale": 0.478311632472492,
+      "area_scale2": 0.07831373855291034,
+      "pixel_count": 473,
+      "center_xy": [
+        591.5687255859375,
+        909.62158203125
+      ],
+      "corners": [
+        [
+          576.0270385742188,
+          921.8377685546875
+        ],
+        [
+          571.9404907226562,
+          908.556640625
+        ],
+        [
+          606.5134887695312,
+          897.9188232421875
+        ],
+        [
+          610.6000366210938,
+          911.199951171875
+        ]
+      ],
+      "overlap_pixels": 466
+    },
+    "candidate_pixels_before": 474,
+    "candidate_pixels_after": 473,
+    "positive_region_white_before": 466,
+    "positive_region_white_after": 466,
+    "rejected_components": 1
+  },
+  {
+    "filename": "049_high_unload_WIN_20261106_22_13_53_Pro.jpg",
+    "corners": [
+      [
+        952.06,
+        472.57
+      ],
+      [
+        987.56,
+        472.57
+      ],
+      [
+        987.56,
+        496.62
+      ],
+      [
+        952.06,
+        496.62
+      ]
+    ],
+    "width_px": 35.5,
+    "height_px": 24.05000000000001,
+    "rotation_deg": 0.0,
+    "annotation_format": "cvat_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/val/high_unload/WIN_20261106_22_13_53_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "val",
+    "box_aspect": 1.4760914760914754,
+    "box_minor_scale": 0.3048027527417017,
+    "box_major_scale": 0.4499167452112435,
+    "reference_width_px": 78.90348687362626,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 28.72724151611328,
+      "minor_px": 15.310833930969238,
+      "aspect": 1.876268898587337,
+      "minor_scale": 0.19404508644201543,
+      "major_scale": 0.3640807606148449,
+      "area_scale2": 0.06055485361102763,
+      "pixel_count": 377,
+      "center_xy": [
+        968.0451049804688,
+        484.3236083984375
+      ],
+      "corners": [
+        [
+          977.0001831054688,
+          497.00006103515625
+        ],
+        [
+          952.2001342773438,
+          484.60003662109375
+        ],
+        [
+          958.6001586914062,
+          471.800048828125
+        ],
+        [
+          983.4002075195312,
+          484.2000732421875
+        ]
+      ],
+      "overlap_pixels": 377
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 28.72724151611328,
+      "minor_px": 15.310833930969238,
+      "aspect": 1.876268898587337,
+      "minor_scale": 0.19404508644201543,
+      "major_scale": 0.3640807606148449,
+      "area_scale2": 0.06055485361102763,
+      "pixel_count": 377,
+      "center_xy": [
+        968.0451049804688,
+        484.3236083984375
+      ],
+      "corners": [
+        [
+          977.0001831054688,
+          497.00006103515625
+        ],
+        [
+          952.2001342773438,
+          484.60003662109375
+        ],
+        [
+          958.6001586914062,
+          471.800048828125
+        ],
+        [
+          983.4002075195312,
+          484.2000732421875
+        ]
+      ],
+      "overlap_pixels": 377
+    },
+    "candidate_pixels_before": 439,
+    "candidate_pixels_after": 418,
+    "positive_region_white_before": 420,
+    "positive_region_white_after": 418,
+    "rejected_components": 10
+  },
+  {
+    "filename": "050_high_unload_WIN_20261110_15_17_10_Pro.jpg",
+    "corners": [
+      [
+        728.4874158709141,
+        295.33565847806733
+      ],
+      [
+        762.2723449739351,
+        310.5192076515592
+      ],
+      [
+        755.6725841290859,
+        325.20434152193275
+      ],
+      [
+        721.8876550260647,
+        310.02079234844086
+      ]
+    ],
+    "width_px": 37.04000000000008,
+    "height_px": 16.099999999999966,
+    "rotation_deg": 24.2,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/val/high_unload/WIN_20261110_15_17_10_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "val",
+    "box_aspect": 2.300621118012432,
+    "box_minor_scale": 0.2037432555491665,
+    "box_major_scale": 0.46873603636901606,
+    "reference_width_px": 79.02102063012721,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 35.28934097290039,
+      "minor_px": 16.56366539001465,
+      "aspect": 2.1305272801619415,
+      "minor_scale": 0.20961087642165505,
+      "major_scale": 0.4465816904349895,
+      "area_scale2": 0.076389401893082,
+      "pixel_count": 477,
+      "center_xy": [
+        741.289306640625,
+        309.97064208984375
+      ],
+      "corners": [
+        [
+          755.6375122070312,
+          322.9173889160156
+        ],
+        [
+          723.2512817382812,
+          311.6526184082031
+        ],
+        [
+          728.3643188476562,
+          296.9527893066406
+        ],
+        [
+          760.7505493164062,
+          308.2175598144531
+        ]
+      ],
+      "overlap_pixels": 477
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 35.28934097290039,
+      "minor_px": 16.56366539001465,
+      "aspect": 2.1305272801619415,
+      "minor_scale": 0.20961087642165505,
+      "major_scale": 0.4465816904349895,
+      "area_scale2": 0.076389401893082,
+      "pixel_count": 477,
+      "center_xy": [
+        741.289306640625,
+        309.97064208984375
+      ],
+      "corners": [
+        [
+          755.6375122070312,
+          322.9173889160156
+        ],
+        [
+          723.2512817382812,
+          311.6526184082031
+        ],
+        [
+          728.3643188476562,
+          296.9527893066406
+        ],
+        [
+          760.7505493164062,
+          308.2175598144531
+        ]
+      ],
+      "overlap_pixels": 477
+    },
+    "candidate_pixels_before": 542,
+    "candidate_pixels_after": 505,
+    "positive_region_white_before": 477,
+    "positive_region_white_after": 477,
+    "rejected_components": 19
+  },
+  {
+    "filename": "051_high_unload_WIN_20261110_15_17_14_Pro.jpg",
+    "corners": [
+      [
+        772.6960935421123,
+        283.14338328002924
+      ],
+      [
+        798.1203440140469,
+        306.9349760795946
+      ],
+      [
+        787.8439064578877,
+        317.91661671997076
+      ],
+      [
+        762.4196559859531,
+        294.12502392040534
+      ]
+    ],
+    "width_px": 34.819999999999936,
+    "height_px": 15.04000000000002,
+    "rotation_deg": 43.1,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/val/high_unload/WIN_20261110_15_17_14_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "val",
+    "box_aspect": 2.3151595744680775,
+    "box_minor_scale": 0.17980776837953197,
+    "box_major_scale": 0.41628367652761195,
+    "reference_width_px": 83.64488439817634,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 35.62486267089844,
+      "minor_px": 15.511568069458008,
+      "aspect": 2.296664174207064,
+      "minor_scale": 0.18544550788806155,
+      "major_scale": 0.42590605423414446,
+      "area_scale2": 0.06531868448905619,
+      "pixel_count": 457,
+      "center_xy": [
+        778.3938598632812,
+        299.8927917480469
+      ],
+      "corners": [
+        [
+          787.2490234375,
+          316.98443603515625
+        ],
+        [
+          761.2860107421875,
+          294.07586669921875
+        ],
+        [
+          770.88720703125,
+          283.19451904296875
+        ],
+        [
+          796.8502197265625,
+          306.10308837890625
+        ]
+      ],
+      "overlap_pixels": 453
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 35.62486267089844,
+      "minor_px": 15.511568069458008,
+      "aspect": 2.296664174207064,
+      "minor_scale": 0.18544550788806155,
+      "major_scale": 0.42590605423414446,
+      "area_scale2": 0.06531868448905619,
+      "pixel_count": 457,
+      "center_xy": [
+        778.3938598632812,
+        299.8927917480469
+      ],
+      "corners": [
+        [
+          787.2490234375,
+          316.98443603515625
+        ],
+        [
+          761.2860107421875,
+          294.07586669921875
+        ],
+        [
+          770.88720703125,
+          283.19451904296875
+        ],
+        [
+          796.8502197265625,
+          306.10308837890625
+        ]
+      ],
+      "overlap_pixels": 453
+    },
+    "candidate_pixels_before": 471,
+    "candidate_pixels_after": 457,
+    "positive_region_white_before": 454,
+    "positive_region_white_after": 453,
+    "rejected_components": 6
+  },
+  {
+    "filename": "052_high_unload_WIN_20261106_22_04_25_Pro.jpg",
+    "corners": [
+      [
+        490.58103184587304,
+        738.4299656850274
+      ],
+      [
+        507.2069350194066,
+        729.5898161577691
+      ],
+      [
+        523.1689681541269,
+        759.6100343149726
+      ],
+      [
+        506.54306498059333,
+        768.4501838422309
+      ]
+    ],
+    "width_px": 18.829999999999984,
+    "height_px": 34.0,
+    "rotation_deg": 332.0,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/train/high_unload/WIN_20261106_22_04_25_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "train",
+    "box_aspect": 1.8056293149229967,
+    "box_minor_scale": 0.2240733428980064,
+    "box_major_scale": 0.40459339662943306,
+    "reference_width_px": 84.03498495834471,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 35.64822769165039,
+      "minor_px": 9.485280990600586,
+      "aspect": 3.758267965595949,
+      "minor_scale": 0.11287300158740249,
+      "major_scale": 0.42420698604659546,
+      "area_scale2": 0.024214519582993282,
+      "pixel_count": 171,
+      "center_xy": [
+        507.374267578125,
+        743.2222290039062
+      ],
+      "corners": [
+        [
+          520.0,
+          760.0
+        ],
+        [
+          495.5,
+          735.5
+        ],
+        [
+          501.5,
+          729.5
+        ],
+        [
+          526.0,
+          754.0
+        ]
+      ],
+      "overlap_pixels": 170
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 35.64822769165039,
+      "minor_px": 9.485280990600586,
+      "aspect": 3.758267965595949,
+      "minor_scale": 0.11287300158740249,
+      "major_scale": 0.42420698604659546,
+      "area_scale2": 0.024214519582993282,
+      "pixel_count": 171,
+      "center_xy": [
+        507.374267578125,
+        743.2222290039062
+      ],
+      "corners": [
+        [
+          520.0,
+          760.0
+        ],
+        [
+          495.5,
+          735.5
+        ],
+        [
+          501.5,
+          729.5
+        ],
+        [
+          526.0,
+          754.0
+        ]
+      ],
+      "overlap_pixels": 170
+    },
+    "candidate_pixels_before": 215,
+    "candidate_pixels_after": 193,
+    "positive_region_white_before": 170,
+    "positive_region_white_after": 170,
+    "rejected_components": 11
+  },
+  {
+    "filename": "053_high_unload_WIN_20261106_22_06_28_Pro.jpg",
+    "corners": [
+      [
+        1263.037125508386,
+        696.247719873363
+      ],
+      [
+        1277.0498034449906,
+        702.3406056465408
+      ],
+      [
+        1262.682874491614,
+        735.3822801266368
+      ],
+      [
+        1248.6701965550094,
+        729.2893943534591
+      ]
+    ],
+    "width_px": 15.279999999999973,
+    "height_px": 36.030000000000086,
+    "rotation_deg": 23.5,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/train/high_unload/WIN_20261106_22_06_28_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "train",
+    "box_aspect": 2.357984293193727,
+    "box_minor_scale": 0.21380559415720807,
+    "box_major_scale": 0.5041502328196491,
+    "reference_width_px": 71.46679234578313,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 32.50029945373535,
+      "minor_px": 14.928152084350586,
+      "aspect": 2.1771147071716883,
+      "minor_scale": 0.208882357726685,
+      "major_scale": 0.4547608530754636,
+      "area_scale2": 0.07205087155896832,
+      "pixel_count": 368,
+      "center_xy": [
+        1262.4375,
+        714.5924072265625
+      ],
+      "corners": [
+        [
+          1263.291748046875,
+          732.8098754882812
+        ],
+        [
+          1250.3212890625,
+          727.7344360351562
+        ],
+        [
+          1261.800048828125,
+          698.3999633789062
+        ],
+        [
+          1274.7705078125,
+          703.4754028320312
+        ]
+      ],
+      "overlap_pixels": 368
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 32.50029945373535,
+      "minor_px": 14.928152084350586,
+      "aspect": 2.1771147071716883,
+      "minor_scale": 0.208882357726685,
+      "major_scale": 0.4547608530754636,
+      "area_scale2": 0.07205087155896832,
+      "pixel_count": 368,
+      "center_xy": [
+        1262.4375,
+        714.5924072265625
+      ],
+      "corners": [
+        [
+          1263.291748046875,
+          732.8098754882812
+        ],
+        [
+          1250.3212890625,
+          727.7344360351562
+        ],
+        [
+          1261.800048828125,
+          698.3999633789062
+        ],
+        [
+          1274.7705078125,
+          703.4754028320312
+        ]
+      ],
+      "overlap_pixels": 368
+    },
+    "candidate_pixels_before": 370,
+    "candidate_pixels_after": 368,
+    "positive_region_white_before": 368,
+    "positive_region_white_after": 368,
+    "rejected_components": 2
+  },
+  {
+    "filename": "054_high_unload_WIN_20261106_22_05_21_Pro.jpg",
+    "corners": [
+      [
+        843.1922098310923,
+        628.2867900631715
+      ],
+      [
+        856.4207721076137,
+        635.0561873846615
+      ],
+      [
+        841.3877901689077,
+        664.4332099368287
+      ],
+      [
+        828.1592278923863,
+        657.6638126153387
+      ]
+    ],
+    "width_px": 14.860000000000014,
+    "height_px": 33.0,
+    "rotation_deg": 27.1,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/train/high_unload/WIN_20261106_22_05_21_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "train",
+    "box_aspect": 2.2207267833108997,
+    "box_minor_scale": 0.20466812810240045,
+    "box_major_scale": 0.4545119937671069,
+    "reference_width_px": 72.6053447489645,
+    "before_found": false,
+    "original_roi_found": false,
+    "before_candidate": null,
+    "after_found": false,
+    "after_candidate": null,
+    "candidate_pixels_before": 1078,
+    "candidate_pixels_after": 957,
+    "positive_region_white_before": 381,
+    "positive_region_white_after": 381,
+    "rejected_components": 2
+  },
+  {
+    "filename": "055_high_unload_WIN_20261110_15_17_30_Pro.jpg",
+    "corners": [
+      [
+        516.3876013888273,
+        534.37812853381
+      ],
+      [
+        523.7901443241717,
+        547.2515452555037
+      ],
+      [
+        489.5823986111728,
+        566.9218714661899
+      ],
+      [
+        482.1798556758284,
+        554.0484547444962
+      ]
+    ],
+    "width_px": 14.850000000000023,
+    "height_px": 39.460000000000036,
+    "rotation_deg": 60.1,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/val/high_unload/WIN_20261110_15_17_30_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "val",
+    "box_aspect": 2.6572390572390554,
+    "box_minor_scale": 0.17101606058062835,
+    "box_major_scale": 0.4544305555900061,
+    "reference_width_px": 86.83394968625619,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 32.50795936584473,
+      "minor_px": 15.141945838928223,
+      "aspect": 2.1468812338682692,
+      "minor_scale": 0.17437817689553795,
+      "major_scale": 0.3743692355731918,
+      "area_scale2": 0.05663028716331795,
+      "pixel_count": 427,
+      "center_xy": [
+        505.1522216796875,
+        550.0679321289062
+      ],
+      "corners": [
+        [
+          494.87255859375,
+          563.6107788085938
+        ],
+        [
+          488.136962890625,
+          551.1758422851562
+        ],
+        [
+          515.8416748046875,
+          536.1691284179688
+        ],
+        [
+          522.5772705078125,
+          548.6040649414062
+        ]
+      ],
+      "overlap_pixels": 426
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 32.50795936584473,
+      "minor_px": 15.141945838928223,
+      "aspect": 2.1468812338682692,
+      "minor_scale": 0.17437817689553795,
+      "major_scale": 0.3743692355731918,
+      "area_scale2": 0.05663028716331795,
+      "pixel_count": 427,
+      "center_xy": [
+        505.1522216796875,
+        550.0679321289062
+      ],
+      "corners": [
+        [
+          494.87255859375,
+          563.6107788085938
+        ],
+        [
+          488.136962890625,
+          551.1758422851562
+        ],
+        [
+          515.8416748046875,
+          536.1691284179688
+        ],
+        [
+          522.5772705078125,
+          548.6040649414062
+        ]
+      ],
+      "overlap_pixels": 426
+    },
+    "candidate_pixels_before": 429,
+    "candidate_pixels_after": 427,
+    "positive_region_white_before": 426,
+    "positive_region_white_after": 426,
+    "rejected_components": 2
+  },
+  {
+    "filename": "056_high_unload_WIN_20261110_15_03_47_Pro.jpg",
+    "corners": [
+      [
+        1219.9498763624897,
+        322.595123899258
+      ],
+      [
+        1223.718181839574,
+        336.9590500279799
+      ],
+      [
+        1185.54012363751,
+        346.97487610074216
+      ],
+      [
+        1181.7718181604257,
+        332.61094997202025
+      ]
+    ],
+    "width_px": 14.850000000000136,
+    "height_px": 39.46999999999997,
+    "rotation_deg": 75.3,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/train/high_unload/WIN_20261110_15_03_47_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "train",
+    "box_aspect": 2.6579124579124316,
+    "box_minor_scale": 0.18560792703489884,
+    "box_major_scale": 0.49332962155335924,
+    "reference_width_px": 80.0073587223889,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 35.39866638183594,
+      "minor_px": 13.811111450195312,
+      "aspect": 2.56305703632095,
+      "minor_scale": 0.17262301456691476,
+      "major_scale": 0.4424426321166647,
+      "area_scale2": 0.061394954769827745,
+      "pixel_count": 393,
+      "center_xy": [
+        1201.0382080078125,
+        334.3562316894531
+      ],
+      "corners": [
+        [
+          1187.00537109375,
+          345.302734375
+        ],
+        [
+          1183.275146484375,
+          333.04669189453125
+        ],
+        [
+          1216.183349609375,
+          323.0311279296875
+        ],
+        [
+          1219.91357421875,
+          335.28717041015625
+        ]
+      ],
+      "overlap_pixels": 393
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 35.39866638183594,
+      "minor_px": 13.811111450195312,
+      "aspect": 2.56305703632095,
+      "minor_scale": 0.17262301456691476,
+      "major_scale": 0.4424426321166647,
+      "area_scale2": 0.061394954769827745,
+      "pixel_count": 393,
+      "center_xy": [
+        1201.0382080078125,
+        334.3562316894531
+      ],
+      "corners": [
+        [
+          1187.00537109375,
+          345.302734375
+        ],
+        [
+          1183.275146484375,
+          333.04669189453125
+        ],
+        [
+          1216.183349609375,
+          323.0311279296875
+        ],
+        [
+          1219.91357421875,
+          335.28717041015625
+        ]
+      ],
+      "overlap_pixels": 393
+    },
+    "candidate_pixels_before": 393,
+    "candidate_pixels_after": 393,
+    "positive_region_white_before": 393,
+    "positive_region_white_after": 393,
+    "rejected_components": 0
+  },
+  {
+    "filename": "057_high_unload_WIN_20261106_22_05_13_Pro.jpg",
+    "corners": [
+      [
+        880.1531607362006,
+        678.3929642624879
+      ],
+      [
+        878.4463440513814,
+        693.1445498316539
+      ],
+      [
+        843.8968392637997,
+        689.1470357375119
+      ],
+      [
+        845.6036559486188,
+        674.395450168346
+      ]
+    ],
+    "width_px": 14.850000000000023,
+    "height_px": 34.77999999999997,
+    "rotation_deg": 96.6,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/train/high_unload/WIN_20261106_22_05_13_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "train",
+    "box_aspect": 2.3420875420875364,
+    "box_minor_scale": 0.1853295547935747,
+    "box_major_scale": 0.43405804146266086,
+    "reference_width_px": 80.12753290504783,
+    "before_found": false,
+    "original_roi_found": false,
+    "before_candidate": null,
+    "after_found": false,
+    "after_candidate": null,
+    "candidate_pixels_before": 874,
+    "candidate_pixels_after": 618,
+    "positive_region_white_before": 277,
+    "positive_region_white_after": 277,
+    "rejected_components": 5
+  },
+  {
+    "filename": "058_high_unload_WIN_20261106_22_14_00_Pro.jpg",
+    "corners": [
+      [
+        1158.091908179476,
+        550.5066425990925
+      ],
+      [
+        1156.9009541531923,
+        565.3088089441677
+      ],
+      [
+        1117.5580918205244,
+        562.1433574009076
+      ],
+      [
+        1118.7490458468078,
+        547.3411910558324
+      ]
+    ],
+    "width_px": 14.849999999999909,
+    "height_px": 39.469999999999914,
+    "rotation_deg": 94.6,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/train/high_unload/WIN_20261106_22_14_00_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "train",
+    "box_aspect": 2.6579124579124684,
+    "box_minor_scale": 0.17987814564537882,
+    "box_major_scale": 0.47810036421704577,
+    "reference_width_px": 82.55588774678596,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 29.597625732421875,
+      "minor_px": 15.21073055267334,
+      "aspect": 1.945838540096944,
+      "minor_scale": 0.1842476771532933,
+      "major_scale": 0.3585162311282173,
+      "area_scale2": 0.05736944568831217,
+      "pixel_count": 391,
+      "center_xy": [
+        1140.381103515625,
+        556.1867065429688
+      ],
+      "corners": [
+        [
+          1154.751708984375,
+          564.2206420898438
+        ],
+        [
+          1126.203369140625,
+          562.5413208007812
+        ],
+        [
+          1127.037841796875,
+          548.3551635742188
+        ],
+        [
+          1155.586181640625,
+          550.0344848632812
+        ]
+      ],
+      "overlap_pixels": 391
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 29.597625732421875,
+      "minor_px": 15.21073055267334,
+      "aspect": 1.945838540096944,
+      "minor_scale": 0.1842476771532933,
+      "major_scale": 0.3585162311282173,
+      "area_scale2": 0.05736944568831217,
+      "pixel_count": 391,
+      "center_xy": [
+        1140.381103515625,
+        556.1867065429688
+      ],
+      "corners": [
+        [
+          1154.751708984375,
+          564.2206420898438
+        ],
+        [
+          1126.203369140625,
+          562.5413208007812
+        ],
+        [
+          1127.037841796875,
+          548.3551635742188
+        ],
+        [
+          1155.586181640625,
+          550.0344848632812
+        ]
+      ],
+      "overlap_pixels": 391
+    },
+    "candidate_pixels_before": 465,
+    "candidate_pixels_after": 448,
+    "positive_region_white_before": 391,
+    "positive_region_white_after": 391,
+    "rejected_components": 9
+  },
+  {
+    "filename": "059_high_unload_WIN_20261110_14_59_54_Pro.jpg",
+    "corners": [
+      [
+        723.7968844989632,
+        371.18924365608564
+      ],
+      [
+        710.2307344529706,
+        377.2292828057613
+      ],
+      [
+        697.333115501037,
+        348.2607563439144
+      ],
+      [
+        710.8992655470296,
+        342.2207171942388
+      ]
+    ],
+    "width_px": 14.850000000000023,
+    "height_px": 31.70999999999998,
+    "rotation_deg": 156.0,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/train/high_unload/WIN_20261110_14_59_54_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "train",
+    "box_aspect": 2.1353535353535307,
+    "box_minor_scale": 0.21093001294533437,
+    "box_major_scale": 0.4504101488549857,
+    "reference_width_px": 70.40249887932553,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 14.86362075805664,
+      "minor_px": 13.969193458557129,
+      "aspect": 1.0640285569924304,
+      "minor_scale": 0.1984190004747024,
+      "major_scale": 0.21112348275497797,
+      "area_scale2": 0.03349129490163461,
+      "pixel_count": 166,
+      "center_xy": [
+        711.331298828125,
+        363.6506042480469
+      ],
+      "corners": [
+        [
+          708.7999877929688,
+          372.6000671386719
+        ],
+        [
+          702.6000366210938,
+          360.2000427246094
+        ],
+        [
+          714.2000122070312,
+          354.4000549316406
+        ],
+        [
+          720.3999633789062,
+          366.8000793457031
+        ]
+      ],
+      "overlap_pixels": 166
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 14.86362075805664,
+      "minor_px": 13.969193458557129,
+      "aspect": 1.0640285569924304,
+      "minor_scale": 0.1984190004747024,
+      "major_scale": 0.21112348275497797,
+      "area_scale2": 0.03349129490163461,
+      "pixel_count": 166,
+      "center_xy": [
+        711.331298828125,
+        363.6506042480469
+      ],
+      "corners": [
+        [
+          708.7999877929688,
+          372.6000671386719
+        ],
+        [
+          702.6000366210938,
+          360.2000427246094
+        ],
+        [
+          714.2000122070312,
+          354.4000549316406
+        ],
+        [
+          720.3999633789062,
+          366.8000793457031
+        ]
+      ],
+      "overlap_pixels": 166
+    },
+    "candidate_pixels_before": 166,
+    "candidate_pixels_after": 166,
+    "positive_region_white_before": 166,
+    "positive_region_white_after": 166,
+    "rejected_components": 0
+  },
+  {
+    "filename": "060_high_unload_WIN_20261110_14_57_59_Pro.jpg",
+    "corners": [
+      [
+        1188.2969795641884,
+        731.2526130474533
+      ],
+      [
+        1174.2550387295275,
+        736.1150710262827
+      ],
+      [
+        1161.3430204358122,
+        698.8273869525466
+      ],
+      [
+        1175.384961270473,
+        693.9649289737171
+      ]
+    ],
+    "width_px": 14.8599999999999,
+    "height_px": 39.460000000000036,
+    "rotation_deg": 160.9,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/train/high_unload/WIN_20261110_14_57_59_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "train",
+    "box_aspect": 2.6554508748317835,
+    "box_minor_scale": 0.1835674467811768,
+    "box_major_scale": 0.4874543371457128,
+    "reference_width_px": 80.95117222888595,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 27.61477279663086,
+      "minor_px": 14.30738639831543,
+      "aspect": 1.9301060324953732,
+      "minor_scale": 0.17674094153771994,
+      "major_scale": 0.3411287574508653,
+      "area_scale2": 0.052341701454906624,
+      "pixel_count": 343,
+      "center_xy": [
+        1175.5626220703125,
+        717.7901000976562
+      ],
+      "corners": [
+        [
+          1172.9892578125,
+          732.46484375
+        ],
+        [
+          1165.162109375,
+          707.0269775390625
+        ],
+        [
+          1177.881103515625,
+          703.1134033203125
+        ],
+        [
+          1185.708251953125,
+          728.55126953125
+        ]
+      ],
+      "overlap_pixels": 343
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 27.61477279663086,
+      "minor_px": 14.30738639831543,
+      "aspect": 1.9301060324953732,
+      "minor_scale": 0.17674094153771994,
+      "major_scale": 0.3411287574508653,
+      "area_scale2": 0.052341701454906624,
+      "pixel_count": 343,
+      "center_xy": [
+        1175.5626220703125,
+        717.7901000976562
+      ],
+      "corners": [
+        [
+          1172.9892578125,
+          732.46484375
+        ],
+        [
+          1165.162109375,
+          707.0269775390625
+        ],
+        [
+          1177.881103515625,
+          703.1134033203125
+        ],
+        [
+          1185.708251953125,
+          728.55126953125
+        ]
+      ],
+      "overlap_pixels": 343
+    },
+    "candidate_pixels_before": 343,
+    "candidate_pixels_after": 343,
+    "positive_region_white_before": 343,
+    "positive_region_white_after": 343,
+    "rejected_components": 0
+  },
+  {
+    "filename": "061_high_unload_WIN_20261106_22_03_56_Pro.jpg",
+    "corners": [
+      [
+        740.4243625879074,
+        717.9443074972413
+      ],
+      [
+        752.3923975792978,
+        726.7357032024098
+      ],
+      [
+        729.0256374120926,
+        758.5456925027587
+      ],
+      [
+        717.0576024207021,
+        749.7542967975903
+      ]
+    ],
+    "width_px": 14.850000000000023,
+    "height_px": 39.47000000000003,
+    "rotation_deg": 36.3,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/train/high_unload/WIN_20261106_22_03_56_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "train",
+    "box_aspect": 2.6579124579124556,
+    "box_minor_scale": 0.18414022895317572,
+    "box_major_scale": 0.4894286085374976,
+    "reference_width_px": 80.64506101910067,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 44.71148681640625,
+      "minor_px": 28.007843017578125,
+      "aspect": 1.5963916531646039,
+      "minor_scale": 0.34729768523511323,
+      "major_scale": 0.5544231258727227,
+      "area_scale2": 0.10624842421058693,
+      "pixel_count": 691,
+      "center_xy": [
+        735.2460327148438,
+        740.4891357421875
+      ],
+      "corners": [
+        [
+          733.3294677734375,
+          767.2823486328125
+        ],
+        [
+          712.8236083984375,
+          749.7059326171875
+        ],
+        [
+          741.2706298828125,
+          716.5177001953125
+        ],
+        [
+          761.7764892578125,
+          734.0941162109375
+        ]
+      ],
+      "overlap_pixels": 543
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 44.71148681640625,
+      "minor_px": 28.007843017578125,
+      "aspect": 1.5963916531646039,
+      "minor_scale": 0.34729768523511323,
+      "major_scale": 0.5544231258727227,
+      "area_scale2": 0.10624842421058693,
+      "pixel_count": 691,
+      "center_xy": [
+        735.2460327148438,
+        740.4891357421875
+      ],
+      "corners": [
+        [
+          733.3294677734375,
+          767.2823486328125
+        ],
+        [
+          712.8236083984375,
+          749.7059326171875
+        ],
+        [
+          741.2706298828125,
+          716.5177001953125
+        ],
+        [
+          761.7764892578125,
+          734.0941162109375
+        ]
+      ],
+      "overlap_pixels": 543
+    },
+    "candidate_pixels_before": 994,
+    "candidate_pixels_after": 780,
+    "positive_region_white_before": 547,
+    "positive_region_white_after": 547,
+    "rejected_components": 14
+  },
+  {
+    "filename": "062_high_unload_WIN_20261110_14_58_32_Pro.jpg",
+    "corners": [
+      [
+        1073.5900949842787,
+        322.4584340776091
+      ],
+      [
+        1079.1049073421998,
+        336.2464486067906
+      ],
+      [
+        1048.1399050157213,
+        348.6315659223909
+      ],
+      [
+        1042.6250926578002,
+        334.84355139320945
+      ]
+    ],
+    "width_px": 14.849999999999909,
+    "height_px": 33.35000000000002,
+    "rotation_deg": 68.2,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/train/high_unload/WIN_20261110_14_58_32_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "train",
+    "box_aspect": 2.245791245791261,
+    "box_minor_scale": 0.1906526262501753,
+    "box_major_scale": 0.4281659990197568,
+    "reference_width_px": 77.89035111697684,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 19.335756301879883,
+      "minor_px": 13.074766159057617,
+      "aspect": 1.4788605827940509,
+      "minor_scale": 0.16786117884385637,
+      "major_scale": 0.24824328077352184,
+      "area_scale2": 0.02999881258868498,
+      "pixel_count": 182,
+      "center_xy": [
+        1055.6702880859375,
+        336.6373596191406
+      ],
+      "corners": [
+        [
+          1050.0001220703125,
+          346.0000305175781
+        ],
+        [
+          1044.6002197265625,
+          335.2000427246094
+        ],
+        [
+          1061.0001220703125,
+          327.0000305175781
+        ],
+        [
+          1066.4000244140625,
+          337.8000183105469
+        ]
+      ],
+      "overlap_pixels": 182
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 19.335756301879883,
+      "minor_px": 13.074766159057617,
+      "aspect": 1.4788605827940509,
+      "minor_scale": 0.16786117884385637,
+      "major_scale": 0.24824328077352184,
+      "area_scale2": 0.02999881258868498,
+      "pixel_count": 182,
+      "center_xy": [
+        1055.6702880859375,
+        336.6373596191406
+      ],
+      "corners": [
+        [
+          1050.0001220703125,
+          346.0000305175781
+        ],
+        [
+          1044.6002197265625,
+          335.2000427246094
+        ],
+        [
+          1061.0001220703125,
+          327.0000305175781
+        ],
+        [
+          1066.4000244140625,
+          337.8000183105469
+        ]
+      ],
+      "overlap_pixels": 182
+    },
+    "candidate_pixels_before": 182,
+    "candidate_pixels_after": 182,
+    "positive_region_white_before": 182,
+    "positive_region_white_after": 182,
+    "rejected_components": 0
+  },
+  {
+    "filename": "063_high_unload_WIN_20261110_15_19_08_Pro.jpg",
+    "corners": [
+      [
+        1157.8181445229716,
+        954.1017072027536
+      ],
+      [
+        1160.7533560276015,
+        968.658734145886
+      ],
+      [
+        1122.0718554770283,
+        976.4582927972464
+      ],
+      [
+        1119.1366439723984,
+        961.901265854114
+      ]
+    ],
+    "width_px": 14.849999999999909,
+    "height_px": 39.460000000000036,
+    "rotation_deg": 78.6,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/val/high_unload/WIN_20261110_15_19_08_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "val",
+    "box_aspect": 2.657239057239076,
+    "box_minor_scale": 0.15562625355889098,
+    "box_major_scale": 0.4135361592884768,
+    "reference_width_px": 95.4209181317886,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 9.246211051940918,
+      "minor_px": 3.425356388092041,
+      "aspect": 2.6993427849097924,
+      "minor_scale": 0.03589733210658466,
+      "major_scale": 0.09689920441941995,
+      "area_scale2": 0.001317935220040215,
+      "pixel_count": 12,
+      "center_xy": [
+        1143.8333740234375,
+        960.1666870117188
+      ],
+      "corners": [
+        [
+          1147.000244140625,
+          962.0000610351562
+        ],
+        [
+          1139.000244140625,
+          960.0000610351562
+        ],
+        [
+          1139.58837890625,
+          957.6471557617188
+        ],
+        [
+          1147.58837890625,
+          959.6471557617188
+        ]
+      ],
+      "overlap_pixels": 12
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 9.246211051940918,
+      "minor_px": 3.425356388092041,
+      "aspect": 2.6993427849097924,
+      "minor_scale": 0.03589733210658466,
+      "major_scale": 0.09689920441941995,
+      "area_scale2": 0.001317935220040215,
+      "pixel_count": 12,
+      "center_xy": [
+        1143.8333740234375,
+        960.1666870117188
+      ],
+      "corners": [
+        [
+          1147.000244140625,
+          962.0000610351562
+        ],
+        [
+          1139.000244140625,
+          960.0000610351562
+        ],
+        [
+          1139.58837890625,
+          957.6471557617188
+        ],
+        [
+          1147.58837890625,
+          959.6471557617188
+        ]
+      ],
+      "overlap_pixels": 12
+    },
+    "candidate_pixels_before": 26,
+    "candidate_pixels_after": 12,
+    "positive_region_white_before": 26,
+    "positive_region_white_after": 12,
+    "rejected_components": 6
+  },
+  {
+    "filename": "064_high_unload_WIN_20261106_22_13_50_Pro.jpg",
+    "corners": [
+      [
+        1041.4047998794397,
+        481.80102193855384
+      ],
+      [
+        1045.173105356524,
+        496.16494806727565
+      ],
+      [
+        1012.6052001205604,
+        504.70897806144603
+      ],
+      [
+        1008.8368946434761,
+        490.34505193272423
+      ]
+    ],
+    "width_px": 14.850000000000023,
+    "height_px": 33.66999999999996,
+    "rotation_deg": 75.3,
+    "annotation_format": "cvat_rotated_box",
+    "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+    "member": "images/val/high_unload/WIN_20261106_22_13_50_Pro.jpg",
+    "pose_class": "high_unload",
+    "original_split": "val",
+    "box_aspect": 2.267340067340061,
+    "box_minor_scale": 0.19901161967256625,
+    "box_major_scale": 0.45122701914985097,
+    "reference_width_px": 74.61875856511656,
+    "before_found": true,
+    "original_roi_found": true,
+    "before_candidate": {
+      "major_px": 23.135942459106445,
+      "minor_px": 15.23024845123291,
+      "aspect": 1.519078466328864,
+      "minor_scale": 0.20410750251147813,
+      "major_scale": 0.310055311881351,
+      "area_scale2": 0.05405930485176846,
+      "pixel_count": 301,
+      "center_xy": [
+        1023.0365600585938,
+        494.8106384277344
+      ],
+      "corners": [
+        [
+          1014.7000732421875,
+          505.1000061035156
+        ],
+        [
+          1010.2000732421875,
+          491.6000061035156
+        ],
+        [
+          1031.2000732421875,
+          484.6000061035156
+        ],
+        [
+          1035.7000732421875,
+          498.1000061035156
+        ]
+      ],
+      "overlap_pixels": 301
+    },
+    "after_found": true,
+    "after_candidate": {
+      "major_px": 23.135942459106445,
+      "minor_px": 15.23024845123291,
+      "aspect": 1.519078466328864,
+      "minor_scale": 0.20410750251147813,
+      "major_scale": 0.310055311881351,
+      "area_scale2": 0.05405930485176846,
+      "pixel_count": 301,
+      "center_xy": [
+        1023.0365600585938,
+        494.8106384277344
+      ],
+      "corners": [
+        [
+          1014.7000732421875,
+          505.1000061035156
+        ],
+        [
+          1010.2000732421875,
+          491.6000061035156
+        ],
+        [
+          1031.2000732421875,
+          484.6000061035156
+        ],
+        [
+          1035.7000732421875,
+          498.1000061035156
+        ]
+      ],
+      "overlap_pixels": 301
+    },
+    "candidate_pixels_before": 315,
+    "candidate_pixels_after": 313,
+    "positive_region_white_before": 301,
+    "positive_region_white_after": 301,
+    "rejected_components": 2
+  }
+]

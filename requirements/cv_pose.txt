@@ -1,0 +1,16 @@
+numpy
+opencv-python
+torch
+torchvision
+ultralytics
+scikit-learn
+joblib
+pandas
+matplotlib
+seaborn
+requests
+tqdm
+PyYAML
+Pillow
+psutil
+gitpython

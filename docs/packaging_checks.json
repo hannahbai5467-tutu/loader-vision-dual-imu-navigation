@@ -1,0 +1,42 @@
+{
+  "python_syntax": {
+    "files": 273,
+    "errors": []
+  },
+  "source_manifest_mismatches": [],
+  "classifier_weight_binding": true,
+  "calibration_dimensions": {
+    "vision/cv_pose/extrinsics_20261118T040125_565772Z.npz": {
+      "image_width": 1920,
+      "image_height": 1080
+    },
+    "vision/keypoints_only/extrinsics_20261118T040125_565772Z.npz": {
+      "image_width": 1920,
+      "image_height": 1080
+    },
+    "navigation/vision/extrinsics_20261118T040125_565772Z.npz": {
+      "image_width": 1920,
+      "image_height": 1080
+    },
+    "calibration/extrinsics/camera_calibration.npz": {
+      "image_width": 1280,
+      "image_height": 720
+    },
+    "calibration/intrinsics/camera_calibration.npz": {
+      "image_width": 1280,
+      "image_height": 720
+    }
+  },
+  "health_smoke": {
+    "events": 2,
+    "event_names": [
+      "system_health"
+    ],
+    "gaps_s": [
+      5.009567100089043
+    ],
+    "has_yaml_snapshot": true,
+    "has_version": true
+  },
+  "broken_guide_links": []
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "stage": "implemented",
+  "position_mode": "rear_imu_displacement",
+  "straight_rear_to_bucket_m": 0.34,
+  "rear_static_deadband_m_s2": 0.032,
+  "target_position_source": "visual_initialized_dual_imu_world_position",
+  "navigation_reference_point": "articulation_pivot",
+  "world_convention": "+X=0 rad; +Y=pi/2 rad; heading increases from +X to +Y",
+  "expected_imu_hz_per_sensor": 25.0,
+  "frame_heading_actual_field_mapping": "vision.frame_heading.estimate_frame_heading(loader.keypoints)",
+  "mcu_to_host_clock_mapping": {
+    "offset_s": null
+  },
+  "vision_capture_clock_mapping": "same-host capture_epoch - current wall time + current monotonic time",
+  "acceleration_specific_force_convention": null,
+  "front": {
+    "sensor_model": "IMU406",
+    "uart_binding": "USART1_RX_PA10",
+    "rotation_body_from_sensor": null,
+    "sensor_from_pivot_body_m": null,
+    "gyro_bias_sensor_rad_s": null,
+    "accel_bias_sensor_m_s2": null,
+    "noise_parameters": {
+      "accel_density": null,
+      "gyro_density": null,
+      "gyro_bias_walk": null,
+      "accel_bias_walk": null
+    }
+  },
+  "rear": {
+    "sensor_model": "IMU406",
+    "uart_binding": "USART2_RX_PA3",
+    "rotation_body_from_sensor": null,
+    "sensor_from_pivot_body_m": null,
+    "gyro_bias_sensor_rad_s": null,
+    "accel_bias_sensor_m_s2": null,
+    "noise_parameters": {
+      "accel_density": null,
+      "gyro_density": null,
+      "gyro_bias_walk": null,
+      "accel_bias_walk": null
+    }
+  },
+  "note": "ESKF and raw SPI ingestion implemented. Measured physical parameters remain null. Existing live.json and navigation.yaml stopping policies unchanged.",
+  "enabled": true,
+  "specific_force_sign": null,
+  "history_s": 10.0,
+  "max_history_events": 4096,
+  "reference_window_s": null,
+  "raw_source": {
+    "url": "http://127.0.0.1:8766/api/raw",
+    "receiver_to_local_offset_s": 0.0
+  },
+  "initial_std": {
+    "position_m": null,
+    "velocity_m_s": null,
+    "attitude_rad": null,
+    "gyro_bias_rad_s": null,
+    "accel_bias_m_s2": null
+  },
+  "stationary_detection": {
+    "window_s": null,
+    "gyro_max_rad_s": null,
+    "accel_spread_m_s2": null,
+    "visual_motion_m": null
+  },
+  "visual_position_std_m": null,
+  "visual_heading_std_rad": null,
+  "hinge_std_m": null,
+  "zupt_std_m_s": null
+}

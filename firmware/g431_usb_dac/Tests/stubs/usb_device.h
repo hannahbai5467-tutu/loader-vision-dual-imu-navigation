@@ -1,0 +1,10 @@
+#ifndef TEST_USB_DEVICE_H
+#define TEST_USB_DEVICE_H
+#include <stdint.h>
+#define USBD_STATE_CONFIGURED 3u
+#define USBD_OK 0u
+#define USBD_FAIL 2u
+typedef struct { volatile uint32_t TxState; } USBD_CDC_HandleTypeDef;
+typedef struct { uint8_t dev_state; void *pClassData; } USBD_HandleTypeDef;
+extern USBD_HandleTypeDef hUsbDeviceFS;
+#endif

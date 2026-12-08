@@ -1,0 +1,384 @@
+"""Measured stone approach and stopped work-device task; no camera or serial IO."""
+import math
+import numpy as np
+
+DEFAULTS = {
+    'standoff_m': .05, 'arrival_tolerance_m': .02, 'heading_tolerance_deg': 5.,
+    'stone_motion_tolerance_m': .08,
+    'stop_stable_s': .4, 'posture_confirm_frames': 2,
+    'work_signal_seconds': 7., 'work_pulse_s': .15, 'work_timeout_s': 90., 'maximum_work_pulses': 60,
+    'lift_down_v': 0., 'bucket_unload_v': 3.04,
+    'lift_up_v': 3.04, 'bucket_load_v': 0.,
+    'occlusion_trigger_distance_m': .20, 'forward_seconds': 1.,
+    'straight_tolerance_deg': 1., 'straight_restart_deg': 3.,
+    'aim_tolerance_m': .05, 'maximum_alignment_plans': 3,
+}
+LABELS = ('low_load', 'low_unload', 'high_load', 'high_unload')
+
+
+class StoneVisionUnavailable(ValueError):
+    def __init__(self, message):
+        super().__init__(message)
+        self.details = {'issue': 'stone_task_observation_unavailable', 'reason': message}
+
+
+class StoneTargetUnavailable(StoneVisionUnavailable):
+    """Only a missing/moved stone, after current vehicle and IMU validation."""
+    pass
+
+
+def point(location):
+    if not isinstance(location, dict) or location.get('valid') is not True:
+        return None
+    value = np.asarray(location.get('ground_xy_m'), float)
+    return value if value.shape == (2,) and np.isfinite(value).all() else None
+
+
+def bucket_tip(loader):
+    """Both endpoints must be current and valid; never reuse a previous frame."""
+    points = {p.get('id'): p for p in loader.get('keypoints', [])}
+    for a, b, source in ((3, 4, '3_4'), (1, 2, '1_2_substitute')):
+        pa, pb = point(points.get(a)), point(points.get(b))
+        if pa is not None and pb is not None:
+            return (pa + pb) / 2, source
+    raise StoneVisionUnavailable('铲斗3/4号点不完整，1/2号替代点也不完整；停车等待新视觉帧')
+
+
+def rotation(yaw):
+    return np.array([[math.cos(yaw), -math.sin(yaw)], [math.sin(yaw), math.cos(yaw)]])
+
+
+class StoneJob:
+    def __init__(self, vision, loader, state, settings, tip_offset=None):
+        self.cfg = dict(DEFAULTS, **settings.get('stone_task', {}))
+        self.started = False
+        self.stage = 'navigation'
+        self.last_reason = ''
+        self.tip_offset = None if tip_offset is None else np.asarray(tip_offset, float)
+        tip, source = self.tip_at(loader, state)
+        stones = [(point(s.get('position')), s.get('index')) for s in vision.get('stones', [])]
+        stones = [(xy, index) for xy, index in stones if xy is not None]
+        if not stones:
+            raise StoneVisionUnavailable('未识别到有效石堆中心，无法生成石堆任务')
+        self.center, self.stone_index = min(stones, key=lambda s: np.linalg.norm(s[0]-tip))
+        delta = self.center-tip
+        if np.linalg.norm(delta) <= self.cfg['standoff_m']:
+            raise ValueError('铲斗前缘已在石堆中心5cm范围内，请先重新摆放再规划')
+        approach = self.center - state[:2] if self.tip_offset is not None else delta
+        distance = np.linalg.norm(approach)
+        if distance <= 1e-9:
+            raise ValueError('铰接轴与石堆中心重合，无法确定接近方向')
+        self.heading = math.atan2(approach[1], approach[0])
+        self.target = self.center-self.cfg['standoff_m']*approach/distance
+        self.tip, self.tip_source = tip, source
+        self.last_posture = loader.get('state')
+        self.work_started = None
+        self.work_anchor = None
+        self.pulses = 0
+        self.action = None
+        self.work_signal_elapsed = 0.
+        self.work_signal_tick = None
+        self.arm_started = 0.
+        self.last_arm_request = 0.
+        self.work_step = None
+        self.forward_elapsed = 0.
+        self.forward_tick = None
+        self.insert_start_xy = None
+        self.insert_last_sample = None
+        self.straight_since = None
+        self.trigger = None
+        self.alignment_plans = 0
+        self.aim_error_m = None
+        self.reset_observation(0., 0.)
+
+    def tip_at(self, loader, state):
+        if self.tip_offset is None:
+            return bucket_tip(loader)
+        return state[:2] + rotation(state[2]) @ self.tip_offset, 'imu_geometry'
+
+    def approach_pose_ok(self, state):
+        direction = self.center-state[:2]
+        heading_error = math.atan2(direction[1], direction[0])-state[2]
+        tolerance = math.radians(self.cfg.get('arrival_angle_deg', 3.))
+        return (np.linalg.norm(direction)>0 and abs(state[3])<=tolerance
+                and abs(math.atan2(math.sin(heading_error), math.cos(heading_error)))<=tolerance)
+
+    def reset_observation(self, now, capture):
+        self.wait_since = now
+        self.after_capture = capture
+        self.last_capture = capture
+        self.label = None
+        self.label_count = 0
+
+    def observe_navigation(self, vision, loader):
+        tip, source = bucket_tip(loader)
+        centers = [point(s.get('position')) for s in vision.get('stones', [])]
+        centers = [p for p in centers if p is not None]
+        self.tip, self.tip_source, self.last_posture = tip, source, loader.get('state')
+        if not centers or min(np.linalg.norm(p-self.center) for p in centers) > self.cfg['stone_motion_tolerance_m']:
+            raise StoneTargetUnavailable('原石堆目标暂时不可见或位置变化')
+
+    def pivot_goal(self, state):
+        # Preserve the observed bucket offset relative to the front frame.
+        offset = self.tip_offset if self.tip_offset is not None else rotation(-state[2]) @ (self.tip-state[:2])
+        pivot = self.target-rotation(self.heading) @ offset
+        return np.array([*pivot, self.heading])
+
+    def arrived(self, state):
+        if self.tip_offset is not None:
+            tip, _ = self.tip_at(None, state)
+            return (np.linalg.norm(tip-self.target)<=self.cfg['arrival_tolerance_m']
+                    and self.approach_pose_ok(state))
+        error = (state[2]-self.heading+math.pi) % (2*math.pi)-math.pi
+        if self.stage=='alignment_navigation' and abs(state[3])>math.radians(self.cfg['straight_tolerance_deg']):return False
+        return (np.linalg.norm(self.tip-self.target) <= self.cfg['arrival_tolerance_m']
+                and abs(error) <= math.radians(self.cfg['heading_tolerance_deg']))
+
+    def snapshot(self):
+        return {'stage': self.stage, 'started': self.started, 'stone_index': self.stone_index,
+                'stone_center_m': self.center.tolist(), 'bucket_target_m': self.target.tolist(),
+                'bucket_tip_m': self.tip.tolist(), 'bucket_tip_source': self.tip_source,
+                'coordinate_kind': 'ground_plane_projection_not_3d',
+                'bucket_error_m': float(np.linalg.norm(self.tip-self.target)),
+                'posture': self.last_posture, 'work_pulses': self.pulses,
+                'work_signal_elapsed_s': self.work_signal_elapsed,
+                'work_signal_seconds': self.cfg['work_signal_seconds'],
+                'completion_basis': 'timed_command',
+                'action': self.action, 'reason': self.last_reason,
+                'work_step': self.work_step, 'trigger': self.trigger,
+                'forward_elapsed_s': self.forward_elapsed,
+                'aim_error_m': self.aim_error_m, 'alignment_plans': self.alignment_plans}
+
+
+class StoneTaskMixin:
+    """Called under Engine.lock except the public preparation method."""
+    def prepare_stone_task(self):
+        with self.lock:
+            if self.mode != 'real':
+                raise ValueError('石堆任务需要实车模式下的新视觉和IMU数据；规划本身不驱动车辆')
+            self.stop('准备石堆任务')
+            vision = self.vision.snapshot()
+            imu = self.imu.snapshot()
+            state, loader, _, _ = self.measured(vision, imu)
+            job = StoneJob(vision, loader, state, self.settings, imu.get('pivot_to_tip_m'))
+            self.set_goal(job.pivot_goal(state), stone_job=job)
+            self.stone_event('stone_task_planned', **job.snapshot())
+
+    def stone_event(self, event, **extra):
+        import json, time
+        self.log.write(json.dumps({'timestamp_utc': time.time(), 'event': event, **extra}, ensure_ascii=False)+'\n')
+
+    def begin_stone_work(self, state, trigger='bucket_goal_reached'):
+        import time
+        from artic_nav.steering import SteeringFeedback
+        job = self.stone_job
+        self.stop('停止导航；铰接角回零并检查石堆朝向', phase='work_wait', preserve_task=True)
+        job.stage = 'work'
+        if job.work_started is None:job.work_started = time.monotonic()
+        job.work_step = 'straighten';job.trigger = job.trigger or trigger
+        job.straight_since = None;job.steering = SteeringFeedback(self.cfg)
+        job.work_anchor = state.copy()
+        job.reset_observation(time.monotonic(), self.vision.snapshot().get('capture_epoch', 0.))
+        self.stone_event('stone_sequence_started', vehicle_state=state.tolist(), **job.snapshot())
+
+    def pause_stone_work(self, reason):
+        import time
+        self.account_stone_forward(time.monotonic(),stop=True)
+        self.account_stone_signal(time.monotonic(),stop=True)
+        if self.stone_job.work_step=='alignment_plan':self.stone_job.work_step='alignment_retry'
+        self.stop('作业暂停：'+reason+'；有效数据恢复后继续', phase='work_wait', preserve_task=True)
+        self.stone_job.straight_since=None
+        self.stone_job.reset_observation(time.monotonic(), self.vision.snapshot().get('capture_epoch', 0.))
+
+    def account_stone_forward(self, now, stop=False):
+        job=self.stone_job
+        if job.forward_tick is not None:
+            job.forward_elapsed=min(job.cfg['forward_seconds'],job.forward_elapsed+max(0.,now-job.forward_tick))
+            job.forward_tick=None if stop else now
+
+    def account_stone_signal(self, now, stop=False):
+        job=self.stone_job
+        if job.work_signal_tick is not None:
+            job.work_signal_elapsed=min(job.cfg['work_signal_seconds'],
+                job.work_signal_elapsed+max(0.,now-job.work_signal_tick))
+            job.work_signal_tick=None if stop else now
+
+    def stone_step(self, step, state, now, capture):
+        self.account_stone_forward(now,stop=True)
+        self.account_stone_signal(now,stop=True)
+        self.stop('石堆作业阶段：'+step,phase='work_wait',preserve_task=True)
+        job=self.stone_job;job.work_signal_elapsed=0.;job.work_signal_tick=None;job.work_step=step;job.action=None;job.work_anchor=state.copy()
+        job.reset_observation(now,capture)
+        self.stone_event('stone_step_changed',step=step,vehicle_state=state.tolist(),forward_elapsed_s=job.forward_elapsed)
+
+    def stone_arm(self, now):
+        job=self.stone_job;state=self.driver.state.get('state')
+        if self.phase=='work_wait':
+            self.driver.zero()
+            if state!='ready' or now-job.wait_since<job.cfg['stop_stable_s']:return False
+            job.arm_started=now;job.last_arm_request=0.;self.phase='work_arming'
+        if self.phase=='work_arming':
+            self.driver.zero()
+            if now-job.arm_started>1.:raise ValueError('作业使能超时')
+            if state=='ready' and not self.driver.worker.stop_request.is_set() and now-job.last_arm_request>.15:
+                self.driver.worker.request('arm');job.last_arm_request=now
+            if state!='armed':return False
+            self.phase='work_pulse'
+            if job.work_step in ('low_unload','high_load','high_unload'):
+                job.pulses+=1
+                self.stone_event('work_signal_started',action=job.action,number=job.pulses,
+                    elapsed_s=job.work_signal_elapsed,duration_s=job.cfg['work_signal_seconds'])
+        if state!='armed':raise ValueError('作业控制器取消使能')
+        return True
+
+    def stone_steer_zero(self,state,now,front,rear,imu):
+        import time
+        stamp=imu['sample_monotonic_s']
+        self.stone_job.steering.observe([{'kind':'imu','time':stamp,
+            'front':{'gyro':[0,0,math.radians(front['heading_rate_deg_s'])]},
+            'rear':{'gyro':[0,0,math.radians(rear['heading_rate_deg_s'])]}}],[0.,0.])
+        return self.stone_job.steering.control_angle(0.,time.monotonic(),state[3])
+
+    def stone_aim_ok(self,loader,state):
+        job=self.stone_job;tip,source=job.tip_at(loader,state)
+        job.tip,job.tip_source=tip,source
+        delta=job.center-tip;forward=np.array([math.cos(state[2]),math.sin(state[2])])
+        job.aim_error_m=abs(float(forward[0]*delta[1]-forward[1]*delta[0]))
+        return (float(np.dot(delta,forward))>0 and job.aim_error_m<=job.cfg['aim_tolerance_m']
+                and (job.tip_offset is None or job.approach_pose_ok(state)))
+
+    def plan_stone_alignment(self,state,now):
+        import threading,time,json
+        from artic_nav.controller import MPC
+        from artic_nav.geometry import within_boundary
+        job=self.stone_job
+        if job.alignment_plans>=job.cfg['maximum_alignment_plans']:raise ValueError('对正重规划次数达到限制，未满足5cm朝向要求；已停车')
+        job.alignment_plans+=1;job.work_step='alignment_plan';job.action=None
+        if job.tip_offset is None:
+            direction=job.center-job.tip;job.heading=math.atan2(direction[1],direction[0])
+            job.target=job.center-job.cfg['standoff_m']*direction/np.linalg.norm(direction)
+        goal=job.pivot_goal(state);ticket=self.epoch;start=state.copy()
+        self.cfg['navigation']['goal_articulation_deg']=0.
+        self.cfg['navigation']['goal_articulation_tolerance_deg']=job.cfg['straight_tolerance_deg']
+        self.reason='车头未对正石堆；停车规划位置、朝向和零铰接角'
+        self.stone_event('stone_alignment_plan_started',goal=goal.tolist(),vehicle_state=start.tolist(),aim_error_m=job.aim_error_m)
+        def plan():
+            try:
+                path=self.plan_path(start,goal,job)
+                if len(path)<2 or not all(within_boundary(p[:4],self.cfg) for p in path):raise ValueError('对正路径无效或越界')
+                controller=MPC(self.cfg);controller.set_path(path)
+                with self.lock:
+                    if ticket!=self.epoch or self.stone_job is not job or not job.started:return
+                    current=self.measured()[0]
+                    if np.linalg.norm(current[:2]-start[:2])>.03 or abs((current[2]-start[2]+math.pi)%(2*math.pi)-math.pi)>.05:
+                        job.work_step='alignment_retry';return
+                    if self.driver.first_fault or self.driver.state.get('state')!='ready':raise ValueError('对正规划结束时控制器未确认回中')
+                    if time.monotonic()-self.lease>.8:raise ValueError('页面心跳中断')
+                    self.goal=goal;self.path=path;self.controller=controller;job.stage='alignment_navigation'
+                    (self.output/('planned_path_stone_alignment_%d.json'%job.alignment_plans)).write_text(json.dumps(path.tolist()))
+                    self.sensor_pause_started=time.monotonic()
+                    self.arm_recovered_path(current,time.monotonic(),0,'stone_alignment_resume')
+                    self.reason='执行石堆对正路径'
+            except Exception as e:
+                with self.lock:
+                    if ticket==self.epoch:self.handle_runtime_error(e)
+        threading.Thread(target=plan,daemon=True).start()
+
+    def service_stone_work(self, now):
+        from protocol import target_voltage
+        from core import axes_from_command
+        from artic_nav.geometry import advance,within_boundary
+        job = self.stone_job
+        self.account_stone_forward(now)
+        self.account_stone_signal(now)
+        if now-job.work_started > job.cfg['work_timeout_s']:
+            raise ValueError('作业姿态调整超时；已取消任务并回中')
+        if self.driver.first_fault or self.driver.state.get('state') in ('fault', 'disconnected'):
+            raise ValueError('作业期间控制器故障或断开，已取消任务')
+        vision = self.vision.snapshot()
+        imu=self.imu.snapshot()
+        state, loader, front, rear = self.measured(vision,imu)
+        job.last_posture=loader.get('state')  # Display only; never gates timed work.
+        capture = vision.get('capture_epoch', 0.)
+        if job.work_step in ('alignment_plan','alignment_retry'):
+            self.driver.zero()
+            if job.work_step=='alignment_retry':self.plan_stone_alignment(state,now)
+            return
+        if job.work_step=='straighten':
+            tolerance=(job.cfg.get('arrival_angle_deg',3.) if job.tip_offset is not None else job.cfg['straight_tolerance_deg'])
+            if abs(state[3])<=math.radians(tolerance):
+                if self.phase!='work_wait':self.stop('铰接角已回零，等待稳定',phase='work_wait',preserve_task=True)
+                if job.straight_since is None:job.straight_since=now
+                if now-job.straight_since>=job.cfg['stop_stable_s'] and self.driver.state.get('state')=='ready':
+                    if self.stone_aim_ok(loader,state) and (job.tip_offset is None or job.arrived(state)):
+                        self.stone_step('low_unload',state,now,capture)
+                    else:self.plan_stone_alignment(state,now)
+                return
+            job.straight_since=None
+            if not self.stone_arm(now):return
+            steer=self.stone_steer_zero(state,now,front,rear,imu)
+            self.axes=axes_from_command([0.,steer],self.settings);self.command=[0.,steer]
+            self.driver.worker.update(self.axes);return
+        if job.work_step=='forward':
+            if job.forward_tick is not None:
+                self.log_insert_displacement(job, imu)
+            if job.forward_elapsed>=job.cfg['forward_seconds']:
+                self.stone_step('high_load',state,now,capture);return
+            if abs(state[3])>math.radians(job.cfg['straight_restart_deg']):raise ValueError('直行期间铰接角偏离零位超过限制，已停车')
+            remaining=job.cfg['forward_seconds']-job.forward_elapsed
+            for dt in np.linspace(0.,remaining,12):
+                predicted=advance(state,self.cfg['navigation']['nominal_drive_speed'],0.,max(.001,dt),self.cfg['geometry'])
+                if not within_boundary(predicted,self.cfg):raise ValueError('1秒直行的预测轨迹超出场地，已停车')
+            if not self.stone_arm(now):return
+            steer=self.stone_steer_zero(state,now,front,rear,imu)
+            self.axes=axes_from_command([1.,steer],self.settings);self.command=[1.,steer]
+            self.driver.worker.update(self.axes);job.forward_tick=now
+            self.log_insert_displacement(job, imu)
+            self.reason='低位卸载直行，累计 %.2f / %.2f 秒'%(job.forward_elapsed,job.cfg['forward_seconds'])
+            return
+        if np.linalg.norm(state[:2]-job.work_anchor[:2]) > .03:
+            raise ValueError('作业期间车身位置变化超过3cm，已停止作业')
+        if job.work_signal_elapsed >= job.cfg['work_signal_seconds']:
+            self.account_stone_signal(now,stop=True)
+            self.stone_event('work_signal_complete',step=job.work_step,
+                elapsed_s=job.work_signal_elapsed,completion_basis='timed_command',posture=job.last_posture)
+            if job.work_step=='low_unload':
+                if not self.stone_aim_ok(loader,state):
+                    self.stone_step('straighten',state,now,capture);job.straight_since=None;return
+                self.stone_step('forward',state,now,capture)
+            else:
+                self.stop('作业双通道定时指令已完成并回中；未以视觉确认姿态',phase='arrived',preserve_task=True)
+                job.stage='done';job.started=False;job.action=None
+                self.cfg['navigation'].pop('goal_articulation_deg',None)
+                self.stone_event('stone_task_complete',forward_elapsed_s=job.forward_elapsed,
+                    work_pulses=job.pulses,completion_basis='timed_command')
+            return
+        if self.phase=='work_wait' and job.pulses>=job.cfg['maximum_work_pulses']:
+            raise ValueError('作业动作次数达到限制；已停止')
+        job.action=job.work_step
+        if not self.stone_arm(now):return
+        commands={
+            'low_unload':((2,'lift_down_v',-1),(3,'bucket_unload_v',-1)),
+            'high_load':((2,'lift_up_v',1),(3,'bucket_load_v',1)),
+            'high_unload':((2,'lift_up_v',1),(3,'bucket_unload_v',-1)),
+        }
+        axes=[0,0,0,0]
+        for axis,key,sign in commands[job.work_step]:
+            axes[axis]=min((sign*i for i in range(1,1001)),
+                key=lambda v:abs(target_voltage(axis,v)-job.cfg[key]))
+        self.axes=tuple(axes);self.command=[0.,0.]
+        self.driver.worker.update(self.axes)
+        job.work_signal_tick=now
+        self.reason='铲臂、铲斗同时发送：%.2f / %.2f 秒'%(job.work_signal_elapsed,job.cfg['work_signal_seconds'])
+
+    def log_insert_displacement(self, job, imu):
+        stamp = imu.get('position_sample_mcu_s')
+        if stamp is None or stamp == job.insert_last_sample:
+            return
+        xy = np.asarray(imu['rear_xy_m'], float)
+        if job.insert_start_xy is None:
+            job.insert_start_xy = xy.copy()
+        delta = xy-job.insert_start_xy
+        self.stone_event('insert_displacement', sample_mcu_s=stamp, rear_xy_m=xy.tolist(),
+                         delta_xy_m=delta.tolist(), elapsed_command_s=job.forward_elapsed)
+        job.insert_last_sample = stamp

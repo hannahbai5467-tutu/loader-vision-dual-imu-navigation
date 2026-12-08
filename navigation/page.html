@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>装载车 · 点选导航联调</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--border:#2a3b50;--text:#e5eef9;--muted:#9badc2;--teal:#53dac6;--yellow:#ffcc76}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1550px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;align-items:center;gap:15px}h1{font-size:28px;margin:0 0 8px}p{color:var(--muted);margin:6px 0 18px;line-height:1.6}.badge{border:1px solid var(--border);padding:8px 14px;border-radius:30px;color:var(--teal)}.toolbar{display:flex;flex-wrap:wrap;gap:10px;padding:17px 0}button,select,input{font:inherit;border:1px solid #38506b;background:#20324a;color:var(--text);border-radius:8px;padding:10px 14px}button{cursor:pointer}button:hover{filter:brightness(1.2)}button:disabled{opacity:.4;cursor:default}button.primary{background:#146e69;border-color:#289e91}button.stop{background:#8d343b;border-color:#d66b72;font-weight:700}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;overflow:hidden}.title{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}.title small{color:var(--muted)}.viewport{aspect-ratio:16/10;position:relative;background:#0e1827}.viewport canvas{width:100%;height:100%;display:block;touch-action:none}.viewport img{width:100%;height:100%;object-fit:contain;position:relative;z-index:2}.placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:25px;text-align:center}.panel footer{padding:12px 18px;color:var(--muted);line-height:1.7;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.stat{padding:18px;background:var(--panel);border:1px solid var(--border);border-radius:10px}.stat label{display:block;color:var(--muted);font-size:13px;margin-bottom:10px}.stat b{font-size:23px;font-weight:600}.message{padding:15px 18px;border:1px solid var(--border);border-radius:9px;margin:12px 0;color:var(--yellow);white-space:pre-wrap;line-height:1.5}.minor{font-size:12px;word-break:break-all;color:var(--muted);margin-top:16px}.endpoint{display:flex;gap:10px;align-items:center;margin:15px 0;flex-wrap:wrap}.endpoint input{width:95px}.legend span{margin-right:13px}.legend{font-size:12px;color:var(--muted)}@media(max-width:1000px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}main{padding:16px}header{align-items:flex-start}.toolbar{gap:7px}button,select{padding:9px}}
+</style><main>
+<header><div><h1>装载车 · 点选导航联调</h1><p>视觉定位 · 双 IMU 姿态 · 前进 / 倒车路径规划</p></div><div class="badge" id="modeBadge">模拟模式</div></header>
+<div class="toolbar"><select id="mode" disabled><option value="simulation">模拟运行（不连接执行器）</option><option value="real">实车运行</option></select><select id="ports"><option value="">等待枚举 G431 控制器</option></select><button id="connect" disabled>连接控制器 / 回中</button><button id="stoneGoal">规划石堆任务</button><button class="primary" id="start">启动模拟</button><button class="stop" id="stop">停车 / 取消使能　Space</button><button id="record">开始相机录像</button></div>
+<div class="toolbar"><label><input type="checkbox" id="stationaryConfirmed">车辆已静止，视觉前后车架朝向有效</label><button id="referencePose">静止后建立定位基准</button><button id="fullMission">规划作业并返回起点</button></div><div class="minor" id="localizationInfo"></div><div class="minor" id="missionInfo"></div>
+<div class="minor" id="connectionInfo" role="status"></div>
+<div class="message" id="message">正在连接服务…</div>
+<div class="grid">
+ <section class="panel"><div class="title"><strong id="sceneTitle">模拟预览 · 名义运动学</strong><small>拖动指定目标位置与前架朝向</small></div><div class="viewport"><canvas id="scene"></canvas></div><footer><div id="mapCoordinates">正在读取 WORLD 坐标…</div><div class="legend"><span style="color:#53dac6">■ 车辆</span><span style="color:#ffcc76">— 前进路径</span><span style="color:#d69cff">— 倒车路径</span><span>＋ WORLD 原点</span></div>点选目标参考点为铰接轴；拖动方向为前车架朝向。显示平面坐标，不是相机像素。<br>模拟采用复用的名义运动学，实车模式由视觉位置和 IMU 姿态更新；定位或IMU暂时失效时停车，恢复后续跑，偏离时按当前位置重规划；边界按铰接轴轨迹检查，车身靠近边界不拦截；预测轨迹越界则停车重规划。尚未接入障碍物地图。</footer></section>
+ <section class="panel"><div class="title"><strong>相机 0 · 实时视频</strong><select id="view"><option value="overlay">视觉关键点与坐标</option><option value="raw">原始画面</option></select></div><div class="viewport"><div class="placeholder" id="cameraHint">等待相机画面 / 视觉模型加载</div><img id="camera" alt=""></div><footer id="cameraInfo">相机输入保持 1920 × 1080，与20261114外参一致。网页显示缩放不参与定位。</footer></section>
+</div>
+<div class="endpoint"><label>目标前架航向 °</label><input id="yaw" type="number" value="90" step="1"><button id="replan">按此朝向重新规划</button><span id="goalText">尚未选择目标</span></div>
+<div class="stats"><div class="stat"><label>当前铰接轴位置 · m</label><b id="position">—</b></div><div class="stat"><label>前车架 WORLD 航向</label><b id="heading">—</b></div><div class="stat"><label>铰接角 · 前架 − 后架</label><b id="alpha">—</b></div><div class="stat"><label>G431 控制状态</label><b id="controller">未连接</b><div class="minor" id="controllerDetail"></div></div></div>
+<div class="minor" id="headingReference" role="status">等待 WORLD +Y 航向标定</div>
+<div class="minor" id="stoneInfo"></div><div class="minor" id="steeringInfo"></div><div class="minor" id="visualHeading"></div><div class="minor" id="diagnostics"></div>
+</main><script>
+const $=id=>document.getElementById(id);let key=new URL(location.href).searchParams.get('key')||sessionStorage.getItem('loader-control-key')||'';if(key){sessionStorage.setItem('loader-control-key',key);history.replaceState(null,'',location.pathname)}
+let data=null,goal=null,down=null,drag=null,lastError='',recording=false;const canvas=$('scene'),ctx=canvas.getContext('2d');
+let controlPending=false, statusGeneration=0;
+const pendingPulses=new Set();
+let lastPulseAck=null, lastPulseRtt=null;
+let serverInstance=null;
+let confirmedStatus=false, videoPaused=true, healthyPolls=0, retryDelay=350;
+let pending=JSON.parse(sessionStorage.getItem('loader-operation')||'null');
+let checkedAt=0, operationText='';
+function remember(op){
+  pending=op;
+  if(op)sessionStorage.setItem('loader-operation',JSON.stringify(op));
+  else sessionStorage.removeItem('loader-operation');
+}
+function pauseVideo(){
+  healthyPolls=0;videoPaused=true;$('camera').removeAttribute('src');
+}
+async function recoverOperation(){
+  if(!pending||Date.now()-checkedAt<1000)return;
+  const op=pending;checkedAt=Date.now();
+  const r=await fetch('/api/receipt?id='+encodeURIComponent(op.id),{headers:{'X-Control-Key':key},signal:AbortSignal.timeout(2500),cache:'no-store'});
+  if(!r.ok)return;
+  const receipt=await r.json();
+  if(pending?.id!==op.id)return;
+  if(receipt.state==='accepted'||receipt.state==='failed'){
+    operationText=receipt.state==='failed'?'请求失败：'+receipt.error:'服务已接收本次请求';
+    lastError=receipt.state==='failed'?receipt.error:'';
+    remember(null);
+  }else operationText=receipt.state==='pending'?'请求正在处理':'服务尚无该操作记录，正在核对；可点停车取消';
+}
+async function changeControl(action, body) {
+  if(controlPending)return;
+  controlPending=true;
+  statusGeneration++;
+  $('mode').disabled=$('connect').disabled=$('start').disabled=true;
+  $('stoneGoal').disabled=$('fullMission').disabled=true;
+  if(action==='mode' && data?.navigation)$('mode').value=data.navigation.mode;
+  $('message').textContent=action==='mode'?'正在等待服务确认模式切换…':'正在请求 G431 连接并回中…';
+  lastError='';
+  try { await post(action,body); }
+  catch(e) { lastError=e.message; }
+  finally {
+    controlPending=false;
+    statusGeneration++;
+    $('message').textContent=lastError||'正在读取控制器与导航状态…';
+  }
+}
+async function heartbeat() {
+  const sent=performance.now();
+  if(pendingPulses.size>=2)return;
+  if(pendingPulses.size){
+    const oldest=Math.min(...pendingPulses);
+    if(sent-oldest<300)return;
+    pauseVideo();
+  }
+  pendingPulses.add(sent);
+  try {
+    await post('pulse');
+    const received=performance.now();
+    lastPulseAck=received;
+    lastPulseRtt=Math.round(received-sent);
+  } catch { pauseVideo(); }
+  finally { pendingPulses.delete(sent); }
+}
+async function post(action,body={},id){
+  const headers={'Content-Type':'application/json','X-Control-Key':key};
+  if(id)headers['X-Request-Id']=id;
+  const r=await fetch('/api/'+action,{method:'POST',signal:AbortSignal.timeout(action==='pulse'?650:5000),headers,body:JSON.stringify(body)});
+  const d=await r.json();if(!r.ok)throw Object.assign(Error(d.error),{confirmed:true});return d;
+}
+async function act(action,body){
+  lastError='';const tracked=['goal','stone-goal','mission','start'].includes(action);
+  if(tracked && (!confirmedStatus||pending))return;
+  let id;
+  if(tracked){
+    id=crypto.randomUUID();body={...body,expected_epoch:data.navigation.epoch};remember({id,action,instance:serverInstance});
+    operationText='正在提交请求';
+    $('start').disabled=$('stoneGoal').disabled=$('fullMission').disabled=true;
+  }
+  try{
+    const receipt=await post(action,body,id);
+    if(id && pending?.id===id && receipt.state==='accepted'){remember(null);operationText='服务已接收本次请求'}
+    if(action==='stop'){remember(null);operationText='服务已接收停车请求'}
+  }catch(e){
+    if(id && pending?.id===id && e.confirmed)remember(null);
+    lastError=id&&!e.confirmed?'请求回复超时，正在核对操作编号':e.message;
+    $('message').textContent=lastError;
+  }
+}
+function stream(){if(!videoPaused)$('camera').src='/stream?key='+encodeURIComponent(key)+'&raw='+($('view').value==='raw'?'1':'0')}
+$('view').onchange=stream;
+$('mode').onchange=()=>{changeControl('mode',{mode:$('mode').value});goal=null};$('connect').onclick=()=>changeControl('connect',{port:$('ports').value});$('stoneGoal').onclick=()=>{goal=null;act('stone-goal')};$('start').onclick=()=>act('start');$('referencePose').onclick=()=>act('localization/reference',{stationary_confirmed:$('stationaryConfirmed').checked});$('fullMission').onclick=()=>{goal=null;act('mission')};$('stop').onclick=()=>act('stop');
+$('record').onclick=()=>{recording=!recording;act('record',{record:recording})};document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Escape')&&!['INPUT','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();act('stop')}});
+function world(e){const r=canvas.getBoundingClientRect();const scale=Math.min(r.width,r.height)/2.2;return [(e.clientX-r.left-r.width/2)/scale,(r.height/2-e.clientY+r.top)/scale]}
+canvas.onpointerdown=e=>{down=world(e);drag=down;canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(down){drag=world(e);draw()}};canvas.onpointerup=e=>{if(!down)return;const end=world(e);let yaw=Number($('yaw').value)*Math.PI/180;if(Math.hypot(end[0]-down[0],end[1]-down[1])>.035)yaw=Math.atan2(end[1]-down[1],end[0]-down[0]);goal=[...down,yaw];$('yaw').value=(yaw*180/Math.PI).toFixed(1);down=null;drag=null;act('goal',{goal});draw()};$('replan').onclick=()=>{if(goal){goal[2]=Number($('yaw').value)*Math.PI/180;act('goal',{goal})}};
+function point(p){const scale=Math.min(canvas.width,canvas.height)/2.2;return [canvas.width/2+p[0]*scale,canvas.height/2-p[1]*scale]}
+function line(a,b,color,width=2){const x=point(a),y=point(b);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(...x);ctx.lineTo(...y);ctx.stroke()}
+function car(s){if(!s)return;const scale=Math.min(canvas.width,canvas.height)/2.2;for(const [yaw,center,color]of [[s[2],.075,'#53dac6'],[s[2]-s[3],-.08,'#4b9fba']]){const p=point([s[0]+center*Math.cos(yaw),s[1]+center*Math.sin(yaw)]);ctx.save();ctx.translate(...p);ctx.rotate(-yaw);ctx.fillStyle=color;ctx.fillRect(-.055*scale,-.04*scale,.11*scale,.08*scale);ctx.fillStyle='#d0dfef';for(const y of [-.07,.07])ctx.fillRect(-.038*scale,(y-.015)*scale,.076*scale,.03*scale);ctx.restore()}const p=point(s);ctx.fillStyle='white';ctx.beginPath();ctx.arc(...p,4,0,Math.PI*2);ctx.fill();line(s,[s[0]+.17*Math.cos(s[2]),s[1]+.17*Math.sin(s[2])],'#d9fff9',3)}
+function draw(){const r=canvas.getBoundingClientRect(),dpr=devicePixelRatio||1;canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.fillStyle='#0e1827';ctx.fillRect(0,0,canvas.width,canvas.height);for(let i=-1;i<=1.001;i+=.25){line([i,-1.1],[i,1.1],'#1e2d41');line([-1.1,i],[1.1,i],'#1e2d41')}line([0,0],[.2,0],'#b66e76');line([0,0],[0,.2],'#6996ce');const nav=data?.navigation;if(nav){const poly=nav.field_polygon;for(let i=0;i<poly.length;i++)line(poly[i],poly[(i+1)%poly.length],'#3b625e',3);const path=nav.path||[];for(let i=1;i<path.length;i++)line(path[i-1],path[i],path[i][4]>=0?'#ffcc76':'#d69cff',2*dpr);car(nav.pose);
+    const stones=nav.map_stones||[];
+    const coordinates=[];
+    function mark(label,xy,color,above){
+      if(!xy||!Number.isFinite(xy[0])||!Number.isFinite(xy[1]))return;
+      const [x,y]=point(xy), text=label+' ('+n(xy[0],3)+', '+n(xy[1],3)+')';
+      coordinates.push(text+' m');
+      ctx.save();ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,4*dpr,0,2*Math.PI);ctx.fill();
+      ctx.font='bold '+(12*dpr)+'px sans-serif';
+      const tx=Math.max(2*dpr,Math.min(x+7*dpr,canvas.width-ctx.measureText(text).width-2*dpr));
+      const ty=Math.max(14*dpr,Math.min(canvas.height-4*dpr,y+(above?-9:17)*dpr));
+      ctx.strokeStyle='#0e1827';ctx.lineWidth=3*dpr;ctx.strokeText(text,tx,ty);ctx.fillText(text,tx,ty);ctx.restore();
+    }
+    if(nav.mode==='simulation')mark('模拟车',nav.pose,'#aac8d7',false);
+    mark('实车',nav.real_pose,'#53dac6',true);
+    if(!nav.real_pose)coordinates.push('实车坐标待定位');
+    for(const stone of stones)mark('石堆 '+stone.index,stone.xy,'#ffb55d',false);
+    if(!stones.length)coordinates.push(data.vision?.stone_count?'石堆已锁定，等待服务提供坐标':(data.vision?.collection_requested?'正在寻找石堆':'点击规划后采集石堆'));
+    $('mapCoordinates').textContent=coordinates.join(' · ');
+  }const g=down?[...down,drag?Math.atan2(drag[1]-down[1],drag[0]-down[0]):0]:(nav?.goal||goal);if(g){line([g[0]-.025,g[1]],[g[0]+.025,g[1]],'#fff',3);line([g[0],g[1]-.025],[g[0],g[1]+.025],'#fff',3);line(g,[g[0]+.16*Math.cos(g[2]),g[1]+.16*Math.sin(g[2])],'#fff',3)}}
+function n(v,d=2){return Number.isFinite(v)?v.toFixed(d):'—'}
+function renderHeadingReference(reference){
+  const el=$('headingReference');
+  if(reference?.state!=='ready'){
+    el.textContent='双 IMU 航向基准：'+(reference?.reason||'等待数据');
+    return;
+  }
+  el.textContent='已加载 WORLD +Y 基准（前架 90° / 后架 90° / 铰接角 0°） · '+
+    '实时基准校正：前架 '+n(reference.front_deg,1)+'° / 后架 '+n(reference.rear_deg,1)+
+    '° / 铰接角 '+n(reference.articulation_deg,1)+'°';
+}
+function taskMessage(nav,imu){
+  if(nav.phase==='idle')return nav.mode==='real'
+    ? 'IDLE · 等待规划。石堆作业请选择“规划作业并返回起点”。手动导航可在地图上按住目标点，朝车头到达时的方向拖动。'
+    : 'IDLE · 模拟等待规划。按住地图上的目标点，朝车头到达时的方向拖动。实车作业请先切换到实车运行。';
+  if(['waiting_imu','waiting_vision'].includes(nav.phase)){const label=nav.phase==='waiting_vision'?'WAITING_VISION':'WAITING_IMU';return label+'  ·  '+(nav.auto_resume_after_sensor?'已回中停车，有效定位和IMU恢复后自动续跑，偏离时重新规划到原目标；点击停车可取消自动恢复':'车辆保持停车')+'\n'+(nav.real_error||'数据已恢复，正在检查恢复条件');}return nav.phase.toUpperCase()+'  ·  '+nav.reason+(nav.mode==='real'&&nav.real_error?'\n'+nav.real_error:'');}
+async function poll(){const generation=statusGeneration,t0=performance.now();try{const r=await fetch('/api/status',{headers:{'X-Control-Key':key},cache:'no-store',signal:AbortSignal.timeout(3500)});const next=await r.json();
+    if(controlPending||generation!==statusGeneration)return;
+    if(!r.ok)throw Error(next.error);
+    const rtt=Math.round(performance.now()-t0),age=Number(r.headers.get('X-Sample-Age-Ms')),build=Number(r.headers.get('X-Collect-Ms'));
+    if(age+rtt>3000)throw Error('状态快照已过期（采样至回复最多 '+(age+rtt)+' ms）');
+    serverInstance=r.headers.get('X-Service-Instance');
+    if(pending && pending.instance!==serverInstance){remember(null);operationText='服务已重启，需重新确认任务'}
+    confirmedStatus=true;retryDelay=350;
+    if(rtt>1000 || lastPulseAck===null || performance.now()-lastPulseAck>600)pauseVideo();
+    else if(videoPaused && ++healthyPolls>=3){videoPaused=false;stream()}
+    if(pending)recoverOperation().catch(()=>{});
+    $('connectionInfo').textContent='状态采集 '+build+' ms · 网页请求 '+rtt+' ms · 发送时数据年龄 '+age+' ms · 最近心跳应答 '+(lastPulseAck===null?'等待中':lastPulseRtt+' ms，距今 '+Math.round(performance.now()-lastPulseAck)+' ms')+(videoPaused?' · 视频暂缓':'')+(operationText?' · '+operationText:'');
+    data=next;$('mode').disabled=false;renderHeadingReference(data.heading_reference);const nav=data.navigation,v=data.vision;const loc=nav.localization;$('stationaryConfirmed').closest('label').hidden=!!loc?.auto_origin;
+    $('referencePose').hidden=!!loc?.auto_origin;
+    $('localizationInfo').textContent='定位状态：'+(loc?.lifecycle||'—')+' · 来源：'+(loc?.navigation_position_source||'—')+' · '+(loc?.reason||'')+' · 原始包：'+(loc?.raw_stream?.packets??0);$('missionInfo').textContent='完整作业：'+(data.mission?.state||'IDLE')+' · '+(data.mission?.reason||'');$('fullMission').disabled=nav.mode!=='real'||!!pending||['planning','collecting'].includes(nav.phase);const real=nav.mode==='real';$('stoneGoal').disabled=$('fullMission').disabled;const job=nav.stone_task;$('stoneInfo').textContent=job?'石堆任务：'+job.stage+' / '+(job.work_step||'导航')+' · 直行 '+n(job.forward_elapsed_s||0,2)+' / 1秒 · 朝向横偏 '+(job.aim_error_m==null?'—':n(job.aim_error_m*100,1))+'cm · 石堆 '+job.stone_index+' · 铲斗目标 ('+n(job.bucket_target_m[0],3)+', '+n(job.bucket_target_m[1],3)+') m · '+(job.bucket_tip_source==='3_4'?'3/4号前缘中点':'1/2号中点替代定位')+' · 前缘误差 '+n(job.bucket_error_m*100,1)+' cm · 姿态 '+job.posture+' · 双通道发送 '+n(job.work_signal_elapsed_s||0,2)+' / '+n(job.work_signal_seconds||7,1)+' 秒（定时完成，姿态仅显示）':'石堆使用首次有效识别坐标；抵达后回正对准（横偏≤5cm）→低位卸载→直行1秒→停车→高位装载。';$('mode').value=nav.mode;$('modeBadge').textContent=real?'实车模式 · 由启动按钮使能':'模拟模式 · 不发送运动指令';$('sceneTitle').textContent=real?'实车世界坐标 · 路径与姿态':'模拟预览 · 名义运动学';$('start').textContent=real?'实车驶向目标':'启动模拟';$('start').disabled=!!pending||nav.phase!=='planned'||(real&&(nav.real_error||nav.controller.state!=='ready'));$('connect').disabled=!real||!data.control_ports.length||['ready','handshake','armed'].includes(nav.controller.state);$('record').disabled=v.camera!=='running';$('cameraHint').textContent=v.camera==='running'?'等待视频画面':'相机未连接 / 未就绪：'+v.camera;$('message').textContent=taskMessage(nav,data.imu)+(lastError?'\n操作失败：'+lastError:'');$('position').textContent=nav.pose?'('+n(nav.pose[0],3)+', '+n(nav.pose[1],3)+')':'—';$('heading').textContent=nav.pose?n(nav.pose[2]*180/Math.PI)+'°':'—';$('alpha').textContent=nav.pose?n(nav.pose[3]*180/Math.PI)+'°':'—';$('controller').textContent=nav.controller.state;$('controllerDetail').textContent=nav.controller.reason||nav.first_controller_fault||
+      (nav.controller.state==='disconnected'?(real?'请选择串口并连接，等待 MCU 确认回中':'切换到实车模式后连接控制器'):'');const chosen=$('ports').value;const ports=data.control_ports.map(p=>p.path);if(ports.join('|')!==[...$('ports').options].map(p=>p.value).filter(Boolean).join('|')){$('ports').replaceChildren(...(ports.length?ports:['']).map(p=>{const o=document.createElement('option');o.value=p;o.textContent=p||'未发现 G431 USB 控制器';return o}));if(ports.includes(chosen))$('ports').value=chosen}recording=v.recording;$('record').textContent=recording?'停止相机录像':'开始相机录像';$('cameraInfo').textContent='相机：'+v.camera+' · 模型：'+v.models+' · 识别车辆：'+(v.loader_count??'—')+' · 位置有效 '+(v.valid_position_count??'—')+' 辆 · 定位年龄 '+n(v.localization_age_s,2)+' s · 已采集 '+v.frame_id+' 帧 · '+(v.stone_count?'已锁定有效石堆坐标（帧 '+v.stone_reference_frame_id+'）':(v.collection_requested?'正在寻找有效石堆世界坐标':'等待点击规划后采集车辆和石堆坐标'))+(v.video?'\n录像：'+v.video:'');$('goalText').textContent=nav.goal?'铰接轴目标 ('+n(nav.goal[0],3)+', '+n(nav.goal[1],3)+') m / '+n(nav.goal[2]*180/Math.PI,1)+'°':'尚未选择目标';const st=nav.steering;$('steeringInfo').textContent='目标铰接角 '+(st?.target_angle_deg==null?'—':n(st.target_angle_deg)+'°')+' · 转向指令电压 '+n(nav.steering_command_voltage_v,3)+' V（DAC目标值） · 到位±1°回中1.6V';const vh=nav.visual_heading_pose;$('visualHeading').textContent=vh?.valid?'视觉前架 '+n(vh.front_heading_rad*180/Math.PI)+'° / 后架 '+n(vh.rear_heading_rad*180/Math.PI)+'° · 仅供观察，导航航向与铰接角取自双 IMU':'视觉航向：'+(vh?.reason||'等待数据');$('diagnostics').textContent='实车定位：'+(nav.real_error||'有效')+' | 当前视觉：检测'+(nav.vision_position?.detected_count??'—')+'辆 / 位置有效'+(nav.vision_position?.valid_position_count??'—')+'辆 / 帧'+(nav.vision_position?.frame_id??'—')+' | 双 IMU 数据：'+(data.imu.data_valid?'有效':'等待新鲜双路数据')+' | 导航位姿：'+(data.imu.state_valid?'就绪':(data.imu.reason||'初始化中'))+(data.imu.warnings?.length?' | IMU快速转动：已按配置接受，不中断导航':'')+' | 恢复重规划 '+(nav.recovery_replan_count||0)+' 次 | 边界/偏离重规划 '+(nav.route_replan_count||0)+' 次'+(nav.last_route_issue?' | 最近触发偏差 '+n(nav.last_route_issue.path_error_m*100,1)+' cm':'')+' | 输出目录：'+nav.output;draw()}catch(e){
+    if(!controlPending && generation===statusGeneration){
+      confirmedStatus=false;pauseVideo();retryDelay=Math.min(retryDelay*2,2000);
+      $('message').textContent=(e.name==='TimeoutError'?'状态请求超过 3.5 秒未收到完整回复':'状态读取失败：'+e.message)+'，正在自动重连';
+      $('connectionInfo').textContent='最后一次状态已过期，视频暂停，等待服务响应';
+      $('controller').textContent='状态未知';$('controllerDetail').textContent='等待服务响应';
+      $('modeBadge').textContent='等待服务确认模式';
+      $('mapCoordinates').textContent='状态未更新，等待实时坐标';
+      $('start').disabled=$('connect').disabled=$('mode').disabled=$('stoneGoal').disabled=$('fullMission').disabled=true;
+    }
+  }finally{setTimeout(poll,retryDelay)}}poll();setInterval(heartbeat,200);window.addEventListener('resize',draw);draw();
+</script></html>
+
+
+
+

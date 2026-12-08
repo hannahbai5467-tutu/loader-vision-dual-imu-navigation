@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "frame_id": 1,
+  "captured_at": "2026-11-19T15:37:51.590+08:00",
+  "published_at": "2026-11-19T15:37:51.853+08:00",
+  "source": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\01_原图_用于标注\\01_低位装载\\001_low_load_WIN_20261105_19_55_22_Pro.jpg",
+  "frame_size_px": [
+    1920,
+    1080
+  ],
+  "pixel_origin": "top_left",
+  "pixel_x_direction": "right",
+  "pixel_y_direction": "down",
+  "world_units": "m",
+  "coordinate_kind": "ground_plane_projection",
+  "ground_plane_z_m": 0.0,
+  "index_scope": "indices_are_per_frame_not_persistent_track_ids",
+  "calibration": {
+    "file": "C:\\Users\\Bai\\Documents\\ChatGPT\\车\\yolo_no_opencv\\extrinsics_20261118T040125_565772Z.npz",
+    "image_size": [
+      1920,
+      1080
+    ],
+    "timestamp_utc": "2026-11-18T04:01:25.565772+00:00",
+    "reprojection_rms_px": 1.632957484346366,
+    "conventions": "Fixed overhead pinhole camera extrinsics. Units: meters, pixels, radians.\n\nWORLD: mean of four marker centers is origin; X from the first configured ID\nto the second; Y toward that pair's side of the quadrilateral; Z up.\nDefault clockwise IDs: 1 (upper left), 0 (upper right), 3 (lower right),\n2 (lower left). Default WORLD X points from ID1 to ID0.\nMarker corners are canonical TL,TR,BR,BL. All printed tops face the same\ndirection; common marker yaw is estimated from undistorted observations.\nOpenCV CAMERA: X right, Y down, Z forward. Pc = R_world_to_camera Pw + t.\nThe homography consumes UNDISTORTED pixels with P=K, never raw pixels.\n",
+    "mapping": "Brown 5-term iterative undistortion, then homography",
+    "coordinate_kind": "ground_plane_projection",
+    "plane_z_m": 0.0,
+    "units": "m",
+    "camera_must_remain_fixed": true
+  },
+  "stone_count": 0,
+  "loader_count": 1,
+  "stones": [],
+  "loaders": [
+    {
+      "index": 1,
+      "class_id": null,
+      "state": null,
+      "class_name": "loader",
+      "detection_confidence": 0.947824,
+      "position": {
+        "pixel_xy": [
+          789.202423,
+          580.656006
+        ],
+        "normalized_xy": [
+          0.411043,
+          0.537644
+        ],
+        "ground_xy_m": [
+          -0.00204,
+          -0.052295
+        ],
+        "valid": true,
+        "image_midpoint_projection_m": [
+          -0.002048,
+          -0.052312
+        ]
+      },
+      "position_definition": "midpoint_of_ground_projections_of_keypoints_11_and_12",
+      "bbox_xyxy_px": [
+        656.161,
+        500.064,
+        901.314,
+        619.552
+      ],
+      "bbox_center": {
+        "pixel_xy": [
+          778.737213,
+          559.807983
+        ],
+        "normalized_xy": [
+          0.405592,
+          0.518341
+        ],
+        "ground_xy_m": [
+          -0.028715,
+          -0.009384
+        ],
+        "valid": true
+      },
+      "bbox_ground_corners_m": [
+        [
+          -0.301531,
+          0.093908
+        ],
+        [
+          0.222916,
+          0.145724
+        ],
+        [
+          0.247344,
+          -0.113789
+        ],
+        [
+          -0.277296,
+          -0.162776
+        ]
+      ],
+      "keypoints": [
+        {
+          "id": 1,
+          "confidence": 0.987420916557312,
+          "raw_pixel_xy": [
+            721.597641,
+            513.439453
+          ],
+          "pixel_xy": [
+            721.597641,
+            513.439453
+          ],
+          "normalized_xy": [
+            0.375832,
+            0.475407
+          ],
+          "ground_xy_m": [
+            -0.160072,
+            0.078844
+          ],
+          "valid": true
+        },
+        {
+          "id": 2,
+          "confidence": 0.9815834164619446,
+          "raw_pixel_xy": [
+            698.358032,
+            599.191772
+          ],
+          "pixel_xy": [
+            698.358032,
+            599.191772
+          ],
+          "normalized_xy": [
+            0.363728,
+            0.554807
+          ],
+          "ground_xy_m": [
+            -0.192052,
+            -0.11064
+          ],
+          "valid": true
+        },
+        {
+          "id": 3,
+          "confidence": 0.9851426482200623,
+          "raw_pixel_xy": [
+            683.418732,
+            500.473846
+          ],
+          "pixel_xy": [
+            683.418732,
+            500.473846
+          ],
+          "normalized_xy": [
+            0.355947,
+            0.463402
+          ],
+          "ground_xy_m": [
+            -0.243759,
+            0.09875
+          ],
+          "valid": true
+        },
+        {
+          "id": 4,
+          "confidence": 0.9803248643875122,
+          "raw_pixel_xy": [
+            656.890594,
+            588.353485
+          ],
+          "pixel_xy": [
+            656.890594,
+            588.353485
+          ],
+          "normalized_xy": [
+            0.342131,
+            0.544772
+          ],
+          "ground_xy_m": [
+            -0.282129,
+            -0.095626
+          ],
+          "valid": true
+        },
+        {
+          "id": 5,
+          "confidence": 0.989647626876831,
+          "raw_pixel_xy": [
+            716.724426,
+            511.767334
+          ],
+          "pixel_xy": [
+            716.724426,
+            511.767334
+          ],
+          "normalized_xy": [
+            0.373294,
+            0.473859
+          ],
+          "ground_xy_m": [
+            -0.170776,
+            0.081427
+          ],
+          "valid": true
+        },
+        {
+          "id": 6,
+          "confidence": 0.9833133220672607,
+          "raw_pixel_xy": [
+            687.859543,
+            599.282959
+          ],
+          "pixel_xy": [
+            687.859543,
+            599.282959
+          ],
+          "normalized_xy": [
+            0.35826,
+            0.554892
+          ],
+          "ground_xy_m": [
+            -0.214314,
+            -0.112932
+          ],
+          "valid": true
+        },
+        {
+          "id": 7,
+          "confidence": 0.9884755611419678,
+          "raw_pixel_xy": [
+            732.313431,
+            516.432587
+          ],
+          "pixel_xy": [
+            732.313431,
+            516.432587
+          ],
+          "normalized_xy": [
+            0.381413,
+            0.478178
+          ],
+          "ground_xy_m": [
+            -0.136654,
+            0.074635
+          ],
+          "valid": true
+        },
+        {
+          "id": 8,
+          "confidence": 0.9848178625106812,
+          "raw_pixel_xy": [
+            705.791428,
+            602.667206
+          ],
+          "pixel_xy": [
+            705.791428,
+            602.667206
+          ],
+          "normalized_xy": [
+            0.3676,
+            0.558025
+          ],
+          "ground_xy_m": [
+            -0.175551,
+            -0.116637
+          ],
+          "valid": true
+        },
+        {
+          "id": 9,
+          "confidence": 0.9894151091575623,
+          "raw_pixel_xy": [
+            761.011871,
+            531.600128
+          ],
+          "pixel_xy": [
+            761.011871,
+            531.600128
+          ],
+          "normalized_xy": [
+            0.39636,
+            0.492222
+          ],
+          "ground_xy_m": [
+            -0.072358,
+            0.047893
+          ],
+          "valid": true
+        },
+        {
+          "id": 10,
+          "confidence": 0.9858722686767578,
+          "raw_pixel_xy": [
+            742.880951,
+            602.076416
+          ],
+          "pixel_xy": [
+            742.880951,
+            602.076416
+          ],
+          "normalized_xy": [
+            0.386917,
+            0.557478
+          ],
+          "ground_xy_m": [
+            -0.096706,
+            -0.107941
+          ],
+          "valid": true
+        },
+        {
+          "id": 11,
+          "confidence": 0.982653021812439,
+          "raw_pixel_xy": [
+            795.472687,
+            560.18161
+          ],
+          "pixel_xy": [
+            795.472687,
+            560.18161
+          ],
+          "normalized_xy": [
+            0.414309,
+            0.518687
+          ],
+          "ground_xy_m": [
+            0.007214,
+            -0.006747
+          ],
+          "valid": true
+        },
+        {
+          "id": 12,
+          "confidence": 0.9811414480209351,
+          "raw_pixel_xy": [
+            782.932159,
+            601.130402
+          ],
+          "pixel_xy": [
+            782.932159,
+            601.130402
+          ],
+          "normalized_xy": [
+            0.407777,
+            0.556602
+          ],
+          "ground_xy_m": [
+            -0.011294,
+            -0.097843
+          ],
+          "valid": true
+        },
+        {
+          "id": 13,
+          "confidence": 0.9732298851013184,
+          "raw_pixel_xy": [
+            829.510803,
+            570.509491
+          ],
+          "pixel_xy": [
+            829.510803,
+            570.509491
+          ],
+          "normalized_xy": [
+            0.432037,
+            0.52825
+          ],
+          "ground_xy_m": [
+            0.082419,
+            -0.022098
+          ],
+          "valid": true
+        },
+        {
+          "id": 14,
+          "confidence": 0.9782931208610535,
+          "raw_pixel_xy": [
+            815.515686,
+            610.768066
+          ],
+          "pixel_xy": [
+            815.515686,
+            610.768066
+          ],
+          "normalized_xy": [
+            0.424748,
+            0.565526
+          ],
+          "ground_xy_m": [
+            0.060569,
+            -0.112114
+          ],
+          "valid": true
+        },
+        {
+          "id": 15,
+          "confidence": 0.9637121558189392,
+          "raw_pixel_xy": [
+            896.630676,
+            595.718353
+          ],
+          "pixel_xy": [
+            896.630676,
+            595.718353
+          ],
+          "normalized_xy": [
+            0.466995,
+            0.551591
+          ],
+          "ground_xy_m": [
+            0.232343,
+            -0.062998
+          ],
+          "valid": true
+        },
+        {
+          "id": 16,
+          "confidence": 0.9598842859268188,
+          "raw_pixel_xy": [
+            889.921326,
+            622.173157
+          ],
+          "pixel_xy": [
+            889.921326,
+            622.173157
+          ],
+          "normalized_xy": [
+            0.463501,
+            0.576086
+          ],
+          "ground_xy_m": [
+            0.223247,
+            -0.121789
+          ],
+          "valid": true
+        }
+      ],
+      "pair_midpoints": {
+        "1_2": {
+          "pixel_xy": [
+            709.977836,
+            556.315613
+          ],
+          "normalized_xy": [
+            0.36978,
+            0.515107
+          ],
+          "ground_xy_m": [
+            -0.176062,
+            -0.015898
+          ],
+          "valid": true,
+          "image_midpoint_projection_m": [
+            -0.176104,
+            -0.015957
+          ]
+        },
+        "3_4": {
+          "pixel_xy": [
+            670.154663,
+            544.413665
+          ],
+          "normalized_xy": [
+            0.349039,
+            0.504087
+          ],
+          "ground_xy_m": [
+            -0.262944,
+            0.001562
+          ],
+          "valid": true,
+          "image_midpoint_projection_m": [
+            -0.262993,
+            0.001498
+          ]
+        },
+        "5_6": {
+          "pixel_xy": [
+            702.291985,
+            555.525147
+          ],
+          "normalized_xy": [
+            0.365777,
+            0.514375
+          ],
+          "ground_xy_m": [
+            -0.192545,
+            -0.015753
+          ],
+          "valid": true,
+          "image_midpoint_projection_m": [
+            -0.192595,
+            -0.015827
+          ]
+        },
+        "7_8": {
+          "pixel_xy": [
+            719.05243,
+            559.549896
+          ],
+          "normalized_xy": [
+            0.374506,
+            0.518102
+          ],
+          "ground_xy_m": [
+            -0.156103,
+            -0.021001
+          ],
+          "valid": true,
+          "image_midpoint_projection_m": [
+            -0.156147,
+            -0.021069
+          ]
+        },
+        "9_10": {
+          "pixel_xy": [
+            751.946411,
+            566.838272
+          ],
+          "normalized_xy": [
+            0.391639,
+            0.52485
+          ],
+          "ground_xy_m": [
+            -0.084532,
+            -0.030024
+          ],
+          "valid": true,
+          "image_midpoint_projection_m": [
+            -0.084556,
+            -0.030064
+          ]
+        },
+        "11_12": {
+          "pixel_xy": [
+            789.202423,
+            580.656006
+          ],
+          "normalized_xy": [
+            0.411043,
+            0.537644
+          ],
+          "ground_xy_m": [
+            -0.00204,
+            -0.052295
+          ],
+          "valid": true,
+          "image_midpoint_projection_m": [
+            -0.002048,
+            -0.052312
+          ]
+        },
+        "13_14": {
+          "pixel_xy": [
+            822.513244,
+            590.638778
+          ],
+          "normalized_xy": [
+            0.428392,
+            0.546888
+          ],
+          "ground_xy_m": [
+            0.071494,
+            -0.067106
+          ],
+          "valid": true,
+          "image_midpoint_projection_m": [
+            0.071486,
+            -0.067125
+          ]
+        },
+        "15_16": {
+          "pixel_xy": [
+            893.276001,
+            608.945755
+          ],
+          "normalized_xy": [
+            0.465248,
+            0.563839
+          ],
+          "ground_xy_m": [
+            0.227795,
+            -0.092393
+          ],
+          "valid": true,
+          "image_midpoint_projection_m": [
+            0.227794,
+            -0.092401
+          ]
+        }
+      }
+    }
+  ],
+  "inference": {
+    "stone_ms": 167.548,
+    "loader_ms": 80.695
+  },
+  "keypoint_confidence_threshold": 0.25,
+  "loader_posture_classification": false
+}

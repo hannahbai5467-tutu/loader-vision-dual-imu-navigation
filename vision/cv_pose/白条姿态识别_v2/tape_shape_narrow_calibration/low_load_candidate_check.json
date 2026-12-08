@@ -1,0 +1,98 @@
+[
+  {
+    "filename": "001_low_load_WIN_20261105_19_55_22_Pro.jpg",
+    "kept_pixels": 104,
+    "removed_pixels": 12,
+    "original_pixels": 116
+  },
+  {
+    "filename": "002_low_load_WIN_20261105_14_29_03_Pro.jpg",
+    "kept_pixels": 35,
+    "removed_pixels": 0,
+    "original_pixels": 35
+  },
+  {
+    "filename": "003_low_load_WIN_20261105_19_47_58_Pro.jpg",
+    "kept_pixels": 0,
+    "removed_pixels": 0,
+    "original_pixels": 0
+  },
+  {
+    "filename": "004_low_load_WIN_20261105_14_30_06_Pro.jpg",
+    "kept_pixels": 4,
+    "removed_pixels": 1,
+    "original_pixels": 5
+  },
+  {
+    "filename": "005_low_load_WIN_20261105_19_46_23_Pro.jpg",
+    "kept_pixels": 107,
+    "removed_pixels": 16,
+    "original_pixels": 123
+  },
+  {
+    "filename": "006_low_load_WIN_20261102_21_49_38_Pro.jpg",
+    "kept_pixels": 0,
+    "removed_pixels": 417,
+    "original_pixels": 417
+  },
+  {
+    "filename": "007_low_load_WIN_20261105_19_55_00_Pro.jpg",
+    "kept_pixels": 187,
+    "removed_pixels": 15,
+    "original_pixels": 202
+  },
+  {
+    "filename": "008_low_load_loader_005_t021.50s_f000645.jpg",
+    "kept_pixels": 46,
+    "removed_pixels": 1,
+    "original_pixels": 47
+  },
+  {
+    "filename": "009_low_load_WIN_20261105_19_53_53_Pro.jpg",
+    "kept_pixels": 7,
+    "removed_pixels": 12,
+    "original_pixels": 19
+  },
+  {
+    "filename": "010_low_load_WIN_20261105_19_46_38_Pro.jpg",
+    "kept_pixels": 34,
+    "removed_pixels": 11,
+    "original_pixels": 45
+  },
+  {
+    "filename": "011_low_load_WIN_20261105_19_55_58_Pro.jpg",
+    "kept_pixels": 0,
+    "removed_pixels": 0,
+    "original_pixels": 0
+  },
+  {
+    "filename": "012_low_load_WIN_20261102_21_53_42_Pro.jpg",
+    "kept_pixels": 0,
+    "removed_pixels": 52,
+    "original_pixels": 52
+  },
+  {
+    "filename": "013_low_load_WIN_20261102_21_53_46_Pro_000026s.jpg",
+    "kept_pixels": 187,
+    "removed_pixels": 37,
+    "original_pixels": 224
+  },
+  {
+    "filename": "014_low_load_WIN_20261105_19_53_09_Pro.jpg",
+    "kept_pixels": 0,
+    "removed_pixels": 0,
+    "original_pixels": 0
+  },
+  {
+    "filename": "015_low_load_WIN_20261105_14_40_39_Pro.jpg",
+    "kept_pixels": 0,
+    "removed_pixels": 0,
+    "original_pixels": 0
+  },
+  {
+    "filename": "016_low_load_WIN_20261105_19_53_36_Pro.jpg",
+    "kept_pixels": 0,
+    "removed_pixels": 0,
+    "original_pixels": 0
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "C:\\Users\\Bai\\Documents\\ChatGPT\\\u8f66\\yolo_no_opencv\\datasets",
+  "weights_dir": "weights",
+  "runs_dir": "runs",
+  "uuid": "1bf8b0e86b7dd7f58f77ed9639c573fc63bf347d4fbef44f5f7b12f13ef31a1b",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": false
+}

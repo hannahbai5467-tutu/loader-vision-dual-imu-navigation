@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "stage": "implemented",
+  "position_mode": "rear_imu_displacement",
+  "target_position_source": "visual_initialized_dual_imu_world_position",
+  "navigation_reference_point": "articulation_pivot",
+  "world_convention": "+X=0 rad; +Y=pi/2 rad; heading increases from +X to +Y",
+  "expected_imu_hz_per_sensor": 25.0,
+  "frame_heading_actual_field_mapping": "vision.frame_heading.estimate_frame_heading(loader.keypoints)",
+  "mcu_to_host_clock_mapping": {
+    "offset_s": null
+  },
+  "vision_capture_clock_mapping": "same-host capture_epoch - current wall time + current monotonic time",
+  "acceleration_specific_force_convention": null,
+  "front": {
+    "sensor_model": "IMU406",
+    "uart_binding": "USART1_RX_PA10",
+    "rotation_body_from_sensor": [
+      [
+        0.47760491,
+        0.08708484,
+        0.87424812
+      ],
+      [
+        0.01769205,
+        -0.99582696,
+        0.08953022
+      ],
+      [
+        0.87839657,
+        -0.02729283,
+        -0.47715256
+      ]
+    ],
+    "sensor_from_pivot_body_m": null,
+    "gyro_bias_sensor_rad_s": null,
+    "accel_bias_sensor_m_s2": null,
+    "noise_parameters": {
+      "accel_density": 0.00133773,
+      "gyro_density": 7.00319e-05,
+      "gyro_bias_walk": null,
+      "accel_bias_walk": null
+    }
+  },
+  "rear": {
+    "sensor_model": "IMU406",
+    "uart_binding": "USART2_RX_PA3",
+    "rotation_body_from_sensor": [
+      [
+        -0.99382033,
+        0.10625862,
+        0.0320977
+      ],
+      [
+        -0.1058972,
+        -0.99429518,
+        0.01276251
+      ],
+      [
+        0.03327071,
+        0.00928459,
+        0.99940325
+      ]
+    ],
+    "sensor_from_pivot_body_m": null,
+    "gyro_bias_sensor_rad_s": null,
+    "accel_bias_sensor_m_s2": null,
+    "noise_parameters": {
+      "accel_density": 0.00138644,
+      "gyro_density": 7.39175e-05,
+      "gyro_bias_walk": null,
+      "accel_bias_walk": null
+    }
+  },
+  "note": "ESKF and raw SPI ingestion implemented. Measured physical parameters remain null. Existing live.json and navigation.yaml stopping policies unchanged.",
+  "enabled": true,
+  "specific_force_sign": 1,
+  "history_s": 10.0,
+  "max_history_events": 4096,
+  "reference_window_s": 3.0,
+  "raw_source": {
+    "url": "http://127.0.0.1:8766/api/raw",
+    "receiver_to_local_offset_s": 0.0
+  },
+  "initial_std": {
+    "position_m": null,
+    "velocity_m_s": 0.00222305,
+    "attitude_rad": null,
+    "gyro_bias_rad_s": 6.2193e-05,
+    "accel_bias_m_s2": null
+  },
+  "stationary_detection": {
+    "window_s": null,
+    "gyro_max_rad_s": null,
+    "accel_spread_m_s2": null,
+    "visual_motion_m": null
+  },
+  "visual_position_std_m": null,
+  "visual_heading_std_rad": null,
+  "hinge_std_m": null,
+  "zupt_std_m_s": null,
+  "straight_rear_to_bucket_m": 0.34,
+  "rear_static_deadband_m_s2": 0.032
+}

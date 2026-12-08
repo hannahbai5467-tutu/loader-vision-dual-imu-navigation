@@ -1,0 +1,8 @@
+{
+  "return_target": "mission_start_pose",
+  "capture_event": "first_successful_start_before_motion",
+  "return_heading": "initial_front_heading",
+  "position_reference": "articulation_pivot",
+  "first_task": "existing_stone_task_unchanged",
+  "note": "No mandatory reverse leg; existing planner chooses forward/reverse. No Marker or standoff offset."
+}

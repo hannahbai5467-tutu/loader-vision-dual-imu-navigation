@@ -1,0 +1,54 @@
+{
+  "mode": "offline-only",
+  "stages": [
+    "GUI启动，模拟连接回中成功",
+    "使能确认成功",
+    "四轴SET/MCU确认成功",
+    "四轴回中成功",
+    "STOP取消使能成功"
+  ],
+  "passed": true,
+  "moving_codes": [
+    1489,
+    1291,
+    2935,
+    3146
+  ],
+  "detail": "关键控制标签宽度通过",
+  "geometry": "2640x1700+49+29",
+  "axis_panels": 4,
+  "voltage_bars": 4,
+  "real_port_opened": false,
+  "final_state": "ready",
+  "last_ack_axes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "tk_scaling": 2.413301662707838,
+  "log_tail": "18:20:35  准备就绪：选择串口并连接，然后点击“使能”。\n18:20:35  对应固件：G431_MCP4728_Test；0 / 1.6 / 约3.3V。\n18:20:35  开始连接：离线演示（不连接硬件），115200 / 8N1。\n18:20:35  串口已打开，等待MCU确认。\n18:20:35  RX OK STOP\n18:20:35  RX DISARMED OUTPUT=WRITTEN CODE=1986,1986,1986,1986 I2C_ERR=0\n18:20:36  请求使能；先保持四路中位。\n18:20:36  使能前四路回中\n18:20:36  RX OK ARM\n18:20:36  停止：四路回中，取消使能。\n18:20:36  已请求停止回中\n18:20:36  RX OK STOP\n18:20:36  RX DISARMED OUTPUT=WRITTEN CODE=1986,1986,1986,1986 I2C_ERR=0\n",
+  "critical_widget_widths": [
+    {
+      "text": "drive = +0   中位",
+      "actual": 194,
+      "requested": 194
+    },
+    {
+      "text": "steer = +0   中位",
+      "actual": 194,
+      "requested": 194
+    },
+    {
+      "text": "lift = +0   中位",
+      "actual": 166,
+      "requested": 166
+    },
+    {
+      "text": "bucket = +0   中位",
+      "actual": 215,
+      "requested": 215
+    }
+  ],
+  "widgets_outside_window": []
+}

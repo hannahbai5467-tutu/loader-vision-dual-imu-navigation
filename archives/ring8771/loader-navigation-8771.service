@@ -1,0 +1,15 @@
+[Unit]
+Description=Loader navigation on port 8771
+Wants=loader-imu-spi.service
+After=loader-imu-spi.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/loader-vision-xy-single-frame
+ExecStart=%h/projects/loader-vision-xy-single-frame/start-vision.sh
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Check the dedicated Raspberry Pi Hailo PCIe port
+After=systemd-tmpfiles-setup.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/run/loader-hailo-recovery
+ExecStart=/usr/local/sbin/loader-check-hailo-port
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/run/loader-hailo-recovery /sys/bus/platform/drivers/brcm-pcie

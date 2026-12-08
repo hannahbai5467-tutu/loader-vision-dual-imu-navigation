@@ -1,0 +1,96 @@
+{
+  "archives": [
+    {
+      "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\白条低位卸载.zip",
+      "images": 16,
+      "annotated_images": 12,
+      "boxes": 12,
+      "rotated_boxes": 0,
+      "missing_label_images": [
+        "020_low_unload_WIN_20261106_22_24_59_Pro.jpg",
+        "021_low_unload_WIN_20261106_22_27_18_Pro.jpg",
+        "025_low_unload_WIN_20261106_22_20_37_Pro.jpg",
+        "032_low_unload_WIN_20261106_22_25_25_Pro.jpg"
+      ],
+      "sha256": "e0e95c909dfc91eea2da6a7aff679025d0ce60e5c1ecf2f7195d60d835aafc7f"
+    },
+    {
+      "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位装载new.zip",
+      "images": 16,
+      "annotated_images": 16,
+      "boxes": 16,
+      "rotated_boxes": 15,
+      "missing_label_images": [],
+      "sha256": "3de46d5f4ea52257d3c8a6f9daa8e90bda3d922aae31a736abdcf6982737b682"
+    },
+    {
+      "archive": "E:\\rob\\identify\\胶带精修代表样本_四姿态_64张\\高位卸载new.zip",
+      "images": 16,
+      "annotated_images": 16,
+      "boxes": 16,
+      "rotated_boxes": 15,
+      "missing_label_images": [],
+      "sha256": "032c758b3da7f271f91e33ccaeacae0d82ee83197bcdb9c7b43cf914f9c5d44f"
+    }
+  ],
+  "manual_boxes": 44,
+  "calibration_train_boxes": 34,
+  "calibration_train_matched_candidates": 30,
+  "validation_used_for_calibration": false,
+  "configuration": {
+    "version": "rotated-component-shape-v1",
+    "min_pixels": 2,
+    "max_aspect": 4.509922,
+    "min_minor_scale": 0.028261,
+    "max_major_scale": 1.2
+  },
+  "annotated_region_detection": {
+    "train": {
+      "annotated_boxes": 34,
+      "before_found": 30,
+      "original_roi_found": 30,
+      "after_found": 30,
+      "lost_positive_regions": []
+    },
+    "val": {
+      "annotated_boxes": 10,
+      "before_found": 10,
+      "original_roi_found": 10,
+      "after_found": 10,
+      "lost_positive_regions": []
+    }
+  },
+  "calibration_rule": "Component aspect >=3.5 envelope or 1.2*observed TRAIN max, thickness >=0.5*observed TRAIN min; no validation tuning",
+  "roi_strategy": "original_narrow_pose_guided_region",
+  "manual_box_aspect_range": [
+    1.0125062155797613,
+    2.91811846689895
+  ],
+  "manual_box_aspect_by_pose": {
+    "high_load": {
+      "count": 16,
+      "min": 1.2716192687173502,
+      "median": 2.0766105629715605,
+      "max": 2.91811846689895
+    },
+    "high_unload": {
+      "count": 16,
+      "min": 1.4760914760914754,
+      "median": 2.328623558277807,
+      "max": 2.6579124579124684
+    },
+    "low_unload": {
+      "count": 12,
+      "min": 1.0125062155797613,
+      "median": 1.3526171260995021,
+      "max": 2.554934937392585
+    }
+  },
+  "limitations": [
+    "GT is bounding boxes, not pixel-accurate tape masks.",
+    "Missing low_unload labels are unknown, not negatives.",
+    "Arm only: bucket tape has no corresponding manual shape examples.",
+    "Rejecting geometric outliers does not prove all retained candidates are tape.",
+    "Direction invariance is image-plane rotation only, not perspective invariance."
+  ]
+}

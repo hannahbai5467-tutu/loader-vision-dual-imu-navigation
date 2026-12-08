@@ -1,0 +1,8 @@
+{
+  "emulator": "Unicorn 2.1.4",
+  "completed": true,
+  "checks": 125,
+  "failures": 0,
+  "last_failed_line": 0,
+  "hardware_accessed": false
+}

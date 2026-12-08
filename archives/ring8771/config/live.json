@@ -1,0 +1,87 @@
+{
+  "imu_url": "http://127.0.0.1:8765/api/state",
+  "stone_task": {
+    "standoff_m": 0.05,
+    "arrival_tolerance_m": 0.02,
+    "heading_tolerance_deg": 5.0,
+    "stone_motion_tolerance_m": 0.08,
+    "stop_stable_s": 0.4,
+    "posture_confirm_frames": 2,
+    "work_pulse_s": 0.15,
+    "work_signal_seconds": 7.0,
+    "work_timeout_s": 90.0,
+    "maximum_work_pulses": 60,
+    "lift_down_v": 0.0,
+    "bucket_unload_v": 3.04,
+    "lift_up_v": 3.04,
+    "bucket_load_v": 0.0,
+    "occlusion_trigger_distance_m": 0.2,
+    "forward_seconds": 1.0,
+    "straight_tolerance_deg": 1.0,
+    "straight_restart_deg": 3.0,
+    "aim_tolerance_m": 0.05,
+    "maximum_alignment_plans": 3
+  },
+  "vision_max_age_s": 2.0,
+  "imu_max_age_s": 2.5,
+  "path_replan_threshold_m": 0.10,
+  "boundary_mode": "pivot_path",
+  "replan_stop_stable_s": 0.4,
+  "replan_retry_interval_s": 2.0,
+  "forward_axis": 125,
+  "keep_moving_while_tracking": true,
+  "stop_before_turn": true,
+  "allow_moving_turn": true,
+  "stop_turn_trigger_deg": 15.0,
+  "stop_turn_complete_deg": 2.0,
+  "stop_turn_timeout_s": 90.0,
+  "stop_turn_pulse": {
+    "fixed_seconds": 0.15,
+    "left_voltage_v": 0.0,
+    "right_voltage_v": 3.0,
+    "require_stable_feedback": false,
+    "settle_s": 0.05,
+    "maximum_pulses": 30,
+    "feedback_max_age_s": 2.5
+  },
+  "drive_voltage": {
+    "reverse_v": [
+      1.8,
+      2.0
+    ]
+  },
+  "steering_voltage": {
+    "left_v": [
+      1.0,
+      1.1
+    ],
+    "right_v": [
+      1.9,
+      2.0
+    ],
+    "neutral_v": 1.6
+  },
+  "marker_offset_m": 0.015,
+  "field_polygon_m": [
+    [
+      -0.967744103071993,
+      0.9278117557942012
+    ],
+    [
+      0.9278032044528594,
+      0.9278117557942012
+    ],
+    [
+      0.9643734391625703,
+      -0.9013717982340661
+    ],
+    [
+      -0.9244325405434368,
+      -0.9542517133543362
+    ]
+  ],
+  "actuator_mapping_source": "E:/rob/导航/config/hardware_interface.yaml",
+  "kinematics_status": "reused_nominal_model_not_newly_calibrated",
+  "control_frequency_hz": 10,
+  "stop_turn_confirm_stop": false
+}
