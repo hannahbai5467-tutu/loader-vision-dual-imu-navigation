@@ -10,7 +10,7 @@ import time
 from urllib.request import urlopen
 
 from .contracts import wrap
-from .imu_adapter import decode_radio
+from .imu_adapter import WIRE_ID, decode_radio
 from .raw_stream import RawBatchClient
 
 
@@ -24,6 +24,15 @@ def read_reference(path):
     boot = reference['boot_id']
     if type(boot) is not int or not 0 < boot <= 0xffffffff:
         raise ValueError('无效的 IMU 启动编号')
+    # Old +Y capture tools named UART1 'front' and UART2 'rear'. Keep
+    # each zero with the UART that measured it. Never rewrite saved files.
+    ids = reference.get('imu_wire_ids', {'front': 1, 'rear': 2})
+    if (not isinstance(ids, dict) or set(ids) != set(SIDES)
+            or not all(type(i) is int for i in ids.values()) or set(ids.values()) != {1, 2}):
+        raise ValueError('无效的 IMU 通道映射')
+    by_id = {ids[side]: reference['sensor_reference'][side] for side in SIDES}
+    reference['sensor_reference'] = {side: by_id[WIRE_ID[side]] for side in SIDES}
+    reference['imu_wire_ids'] = dict(WIRE_ID)
     baselines = [reference['sensor_reference'][side]['raw_yaw_deg'] for side in SIDES]
     if not all(type(value) in (float, int) and math.isfinite(value) and abs(value) <= 180
                for value in baselines):
@@ -34,15 +43,20 @@ def read_reference(path):
     return reference
 
 
-def world_yaw(reference, sample):
-    if reference['boot_id'] != sample.boot_id:
-        raise ValueError('IMU 启动编号已变化，请重新标定 WORLD +Y 航向')
-    baseline = reference['sensor_reference'][sample.sensor]['raw_yaw_deg']
-    return wrap(math.pi / 2 + sample.euler_sensor_rad[2] - math.radians(baseline))
+def calibrated_yaw(reference, sample):
+    if sample.boot_id != reference['boot_id']:
+        raise ValueError('IMU 启动编号已变化，请重新标定')
+    side = sample.sensor
+    raw = sample.euler_sensor_rad[2]
+    if not math.isfinite(raw):
+        raise ValueError('IMU 航向数据无效')
+    # Installed sensor yaw increases clockwise, WORLD heading counterclockwise.
+    zero = math.radians(reference['sensor_reference'][side]['raw_yaw_deg'])
+    return wrap(math.radians(reference[f'{side}_world_heading_deg']) - (raw - zero))
 
 
 class HeadingReferenceView:
-    """A display-only consumer of the existing raw HTTP stream."""
+    """Calibrated WORLD headings shared by the display and navigation start pose."""
 
     def __init__(self, max_age_s, directory=None):
         self.directory = Path.home() if directory is None else directory
@@ -69,21 +83,26 @@ class HeadingReferenceView:
     def close(self):
         self.client.close()
 
-    def snapshot(self, now=None):
+    def saved(self):
         with self.lock:
-            try:
-                path = max(self.directory.glob(PATTERN), default=None)
-                if path is None:
-                    return {'state': 'waiting_reference', 'reason': '等待 WORLD +Y 航向标定'}
-                stat = path.stat()
-                signature = (path, stat.st_mtime_ns, stat.st_size)
-                if self.signature != signature:
-                    self.reference = read_reference(path)
-                    self.signature = signature
-            except (OSError, ValueError, KeyError, TypeError):
-                return {'state': 'invalid_reference', 'reason': '航向基准文件无效，请重新标定'}
+            path = max(self.directory.glob(PATTERN), default=None)
+            if path is None:
+                raise FileNotFoundError('等待 WORLD +Y 航向标定')
+            stat = path.stat()
+            signature = (path, stat.st_mtime_ns, stat.st_size)
+            if self.signature != signature:
+                self.reference = read_reference(path)
+                self.signature = signature
+            return self.reference
 
-            reference = self.reference
+    def snapshot(self, now=None):
+        try:
+            reference = self.saved()
+        except FileNotFoundError:
+            return {'state': 'waiting_reference', 'reason': '等待 WORLD +Y 航向标定'}
+        except (OSError, ValueError, KeyError, TypeError):
+            return {'state': 'invalid_reference', 'reason': '航向基准文件无效，请重新标定'}
+        with self.lock:
             result = {'saved_reference_deg': [90, 90, 0], 'captured_utc': reference.get('captured_utc')}
             now = time.monotonic() if now is None else now
             pair = [self.latest.get(side) for side in SIDES]
@@ -93,7 +112,10 @@ class HeadingReferenceView:
             if any(sample.boot_id != reference['boot_id'] for sample in pair):
                 return dict(result, state='recalibrate', reason='IMU 启动编号已变化，请重新标定')
 
-            front, rear = [world_yaw(reference, sample) for sample in pair]
+            try:
+                front, rear = [calibrated_yaw(reference, sample) for sample in pair]
+            except ValueError as error:
+                return dict(result, state='waiting_imu', reason=str(error))
             return dict(result, state='ready', front_deg=math.degrees(front),
                         rear_deg=math.degrees(rear), articulation_deg=math.degrees(wrap(front - rear)))
 
@@ -140,7 +162,7 @@ def capture_reference():
     now = datetime.now(timezone.utc)
     value = dict(captured_utc=now.isoformat(), boot_id=boots.pop(),
                  front_world_heading_deg=90., rear_world_heading_deg=90.,
-                 articulation_reference_deg=0., sensor_reference=baseline)
+                 articulation_reference_deg=0., sensor_reference=baseline, imu_wire_ids=dict(WIRE_ID))
     path = Path.home() / now.strftime('imu_reference_spi_%Y%m%dT%H%M%SZ.json')
     temp = path.with_suffix('.tmp')
     with temp.open('x', encoding='utf-8') as stream:
@@ -165,3 +187,4 @@ def main():
 
 if __name__ == '__main__':
     raise SystemExit(main())
+

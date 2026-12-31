@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task": "detect",
+  "source_sha256": "b93819fcd8e9c0f76c54b79876107615747434f400566b14f8027b566fa20dae",
+  "source_name": "stone.onnx",
+  "network": "stone.network.onnx",
+  "network_sha256": "1b6553695bfb5405cba260efcaa4b99786013bb0c666db116dfe2ac5e7faae96",
+  "postprocess": "stone.postprocess.onnx",
+  "postprocess_sha256": "8da1bc720e93b37fd4135cde2a9024f6f1da3f65019ede06557ec222b9abfe17",
+  "end_nodes": [
+    "/model.24/m.0/Conv",
+    "/model.24/m.1/Conv",
+    "/model.24/m.2/Conv"
+  ],
+  "cut_shapes": {
+    "/model.24/m.0/Conv_output_0": [
+      1,
+      18,
+      80,
+      80
+    ],
+    "/model.24/m.1/Conv_output_0": [
+      1,
+      18,
+      40,
+      40
+    ],
+    "/model.24/m.2/Conv_output_0": [
+      1,
+      18,
+      20,
+      20
+    ]
+  },
+  "original_outputs": [
+    "output0"
+  ],
+  "input_domain": "RGB float32 [0,1], centered 640 letterbox fill=114",
+  "split_verification": {
+    "passed": true,
+    "max_abs_errors": [
+      0.0
+    ]
+  },
+  "architecture": "hailo8l",
+  "hef": "stone.hef",
+  "hef_sha256": "cbe070e39edc910f92f465059303eb4d6b569bf4832b21b71bca5cf318aaf88f",
+  "calibration_images": 46,
+  "resumed_quantized_sha256": "d3ad56c41d31cc88b7123d2c72c0cd5dbfd4aa9d92c60444e2b930f689cb62b8"
+}

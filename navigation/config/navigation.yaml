@@ -65,12 +65,42 @@ navigation:
   max_position_sigma: 0.05
   max_speed: 0.24744897959183673
   max_steer_rate_deg: 30.0
+  left_turn_coast_s: 0.30  # Initial estimate, pending measurement on the vehicle.
   nominal_drive_speed: 0.24744897959183673
   planner_alpha_deg: 10.0
   planner_heading_deg: 10.0
   planner_max_nodes: 60000
   planner_resolution: 0.035
+  # Automatic stone approach only. Other missions retain the original search.
+  short_approach:
+    enabled: true
+    min_gap_m: 0.25
+    max_gap_m: 0.60
+    min_joint_deg: 20.0
+    max_aim_deg: 45.0
+    forward_nodes: 160
+    reverse_nodes: 800
+    reverse_ticks: 8
+    resolution_m: 0.025
+    angle_deg: 7.0
+    turn_cap_deg: 105.0
+    # Nominal actuator delay + first-order time constant, in seconds.
+    coast_s: 0.13
   position_tolerance: 0.04
+  preview:
+    time_s: 1.60
+    min_m: 0.09
+    max_m: 0.40
+    lateral_weight: 1200.0
+    heading_weight: 3.0
+    rate_change_weight: 0.08
+    # Speed constraints for the continuously variable simulation only.
+    joint_deg_s: 22.0
+    yaw_deg_s: 20.0
+    min_speed_m_s: 0.12
+    acceleration_m_s2: 0.45
+    speed_lead_s: 0.65
+    approach_s: 0.65
   rpc_timeout_seconds: 600.0
   settle_seconds: 1.0
   steering:

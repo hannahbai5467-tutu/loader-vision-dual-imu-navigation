@@ -74,6 +74,8 @@ def collect_for_plan(engine, mission, action, body):
             raise ValueError('请先停车并取消使能')
         goal = body['goal'] if action == 'goal' else None
         mission.cancel('准备本轮规划')
+        mission.manual_stone = mission.manual_target = None
+        engine.goal_region = None
         engine.stop('等待本轮车辆起点和石堆坐标',phase='collecting')
         engine.path = engine.goal = engine.controller = engine.stone_job = None
         since = time.monotonic()

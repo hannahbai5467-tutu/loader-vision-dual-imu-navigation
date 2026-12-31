@@ -187,10 +187,25 @@ def nms(boxes, scores, threshold, limit):
     return np.asarray(keep, dtype=np.int64)
 
 
+def create_detector(path, expected_task):
+    import importlib.util
+    import sys
+    name = "loader_inference_backend"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name("inference_backend.py"))
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
+    return sys.modules[name].AutoDetector(path, expected_task, OnnxDetector)
+
+
 class OnnxDetector:
     def __init__(self, path, expected_task):
         self.path = Path(path)
-        self.session = ort.InferenceSession(str(self.path), providers=["CPUExecutionProvider"])
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 2
+        options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+        self.session = ort.InferenceSession(str(self.path), options, providers=["CPUExecutionProvider"])
         inp = self.session.get_inputs()[0]
         if inp.shape != [1, 3, 640, 640]:
             raise ValueError(f"Unexpected model input shape: {inp.shape}")
@@ -201,9 +216,12 @@ class OnnxDetector:
         if expected_task == "pose" and meta.get("kpt_shape") != "[16, 3]":
             raise ValueError("Loader model must have 16 XY-confidence keypoints")
 
+    def infer_tensor(self, tensor):
+        return self.session.run(None, {self.input_name: tensor})
+
     def detect(self, image, confidence, iou, max_det):
         tensor, gain, left, top = letterbox(image, 640)
-        output = self.session.run(None, {self.input_name: tensor})[0][0]
+        output = self.infer_tensor(tensor)[0][0]
         if self.task == "pose":
             if output.shape[0] != 56:
                 raise ValueError(f"Unexpected pose output shape: {output.shape}")
@@ -567,8 +585,8 @@ def main(argv=None):
         image_size = (projector.width, projector.height)
         meta = projector.metadata()
         atomic_json(args.output, payload(0, None, image_size, args.source, meta, [], [], "starting"))
-        stone_reference = FirstFrameStones(OnnxDetector(args.stone_model, "detect"), projector)
-        loader_detector = OnnxDetector(args.loader_model, "pose")
+        stone_reference = FirstFrameStones(create_detector(args.stone_model, "detect"), projector)
+        loader_detector = create_detector(args.loader_model, "pose")
         source = FrameSource(args.source, projector, args.ffmpeg, args.camera_name)
         if not args.no_display:
             import tkinter as tk

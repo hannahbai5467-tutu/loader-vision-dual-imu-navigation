@@ -50,6 +50,7 @@ class LocalCameraVision:
         self.payload = {'status': 'starting', 'error': None}
         self.camera_status = 'starting'
         self.model_status = 'starting'
+        self.inference_backends = {}
         self.record_requested = False
         self.writer = None
         self.video_path = None
@@ -57,10 +58,11 @@ class LocalCameraVision:
         self.source = None
         self.render_pending = None
         self.render_event = threading.Event()
+        self.raw_preview_event = threading.Event()
         self.render_error = None
         self.threads = []
         if enabled:
-            for fn in (self.capture, self.detect, self.draw_overlay):
+            for fn in (self.capture, self.detect, self.draw_raw_preview, self.draw_overlay):
                 thread = threading.Thread(target=fn, daemon=True)
                 self.threads.append(thread)
                 thread.start()
@@ -100,7 +102,8 @@ class LocalCameraVision:
             while not self.stop_event.is_set():
                 source = None
                 try:
-                    source = program.FrameSource('0', projector, ffmpeg, None, capture_timestamps=True)
+                    source = program.FrameSource('0', projector, ffmpeg, None, capture_timestamps=True,
+                                                 input_format='mjpeg', framerate=10)
                     with self.lock:
                         self.source = source
                     while not self.stop_event.is_set():
@@ -109,16 +112,15 @@ class LocalCameraVision:
                             raise RuntimeError('相机0读帧失败')
                         projector.check_frame(frame)
                         captured = time.time()
-                        raw_jpeg = jpeg_thumbnail(frame)
                         with self.lock:
                             self.raw = frame
                             self.frame_capture_mono = source.capture_monotonic_s
                             self.captured = captured
                             self.frame_id += 1
                             frame_id = self.frame_id
-                            self.raw_jpeg = raw_jpeg
                             self.camera_status = 'running'
                             record_requested = self.record_requested
+                        self.raw_preview_event.set()
                         if record_requested and self.writer is None:
                             self.begin_recording(ffmpeg)
                         elif not record_requested and self.writer is not None:
@@ -145,17 +147,32 @@ class LocalCameraVision:
                 self.camera_status = str(exc)
                 self.raw = None
 
+    def _report_backends(self, program, stone, loader):
+        status = {"stone": dict(stone.status), "loader": dict(loader.status)}
+        if status != self.inference_backends:
+            with self.lock:
+                self.inference_backends = status
+            try:
+                program.atomic_json(self.output / "inference_backends.json", status)
+            except Exception as exc:
+                print("inference backend report: " + str(exc), flush=True)
+
     def detect(self):
+        stone_detector = loader = None
         try:
             program = load_program()
             projector = program.GroundProjector(CALIBRATION)
-            stone_detector = program.OnnxDetector(VISION / 'stone.onnx', 'detect')
+            stone_detector = program.create_detector(VISION / 'stone.onnx', 'detect')
             last_round = None
-            loader = program.OnnxDetector(VISION / 'loader_pose.onnx', 'pose')
+            loader = program.create_detector(VISION / 'loader_pose.onnx', 'pose')
+            self._report_backends(program, stone_detector, loader)
             with self.lock:
                 self.model_status = 'running'
             last = -1
             while not self.stop_event.wait(.01):
+                stone_detector.poll_recovery()
+                loader.poll_recovery()
+                self._report_backends(program, stone_detector, loader)
                 with self.lock:
                     if self.raw is None or self.frame_id == last:
                         continue
@@ -174,6 +191,7 @@ class LocalCameraVision:
                 loaders = program.extract_loaders(loader.detect(frame, .25, .45, 100), projector, .25)
                 loader_ms = round((time.perf_counter() - t) * 1000, 3)
                 timing = {'stone_ms': round(stone_ms, 3), 'loader_ms': loader_ms}
+                self._report_backends(program, stone_detector, loader)
                 result = program.payload(
                     last, datetime.fromtimestamp(captured, program.CHINA_TZ).isoformat(timespec='milliseconds'),
                     frame.size, '0', projector.metadata(), stones, loaders,
@@ -185,6 +203,7 @@ class LocalCameraVision:
                 if self.collection_start is not None and start != self.collection_start.value:
                     continue
                 with self.lock:
+                    result['result_ready_monotonic_s'] = time.monotonic()
                     self.payload = result
                     self.render_pending = (program, projector, frame, stones, loaders, timing, captured)
                 self.render_event.set()
@@ -196,6 +215,28 @@ class LocalCameraVision:
                 self.model_status = str(exc)
                 self.payload = {'status': 'error', 'error': error}
             (self.output / 'vision_error.txt').write_text(error, encoding='utf-8')
+        finally:
+            for detector in (stone_detector, loader):
+                if detector is not None:
+                    detector.close()
+
+    def draw_raw_preview(self):
+        last = -1
+        while not self.stop_event.is_set():
+            self.raw_preview_event.wait()
+            self.raw_preview_event.clear()
+            with self.lock:
+                frame, frame_id = self.raw, self.frame_id
+            if frame is None or frame_id == last or self.stop_event.is_set():
+                continue
+            last = frame_id
+            try:
+                jpeg = jpeg_thumbnail(frame)
+            except (OSError, ValueError) as exc:
+                self.render_error = str(exc)
+                continue
+            with self.lock:
+                self.raw_jpeg = jpeg
 
     def draw_overlay(self):
         while not self.stop_event.is_set():
@@ -226,6 +267,7 @@ class LocalCameraVision:
         with self.lock:
             return {
                 'camera': self.camera_status, 'models': self.model_status,
+                'inference_backends': copy.deepcopy(self.inference_backends),
                 'recording': self.writer is not None,
                 'video': str(self.video_path) if self.video_path else None,
                 'frame_id': self.frame_id, 'inference': self.payload.get('inference'),
@@ -256,6 +298,7 @@ class LocalCameraVision:
 
     def close(self):
         self.stop_event.set()
+        self.raw_preview_event.set()
         with self.lock:
             source = self.source
         if source is not None:

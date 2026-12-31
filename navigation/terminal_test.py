@@ -28,7 +28,7 @@ class Client:
 def summary(data):
     n=data.get('navigation',{});m=data.get('mission',{});loc=n.get('localization',{});v=data.get('vision',{})
     return dict(mode=n.get('mode'),phase=n.get('phase'),reason=n.get('reason'),pose=n.get('pose'),
-        mission=m.get('state'),return_goal=m.get('return_goal'),controller=n.get('controller',{}).get('state'),
+        mission=m.get('state'),manual_stage=m.get('manual_stage'),mission_reason=m.get('reason'),return_goal=m.get('return_goal'),controller=n.get('controller',{}).get('state'),
         localization=loc.get('lifecycle'),position_source=loc.get('navigation_position_source'),
         imu_valid=data.get('imu',{}).get('data_valid',data.get('imu',{}).get('state_valid')),
         pose_valid=data.get('imu',{}).get('state_valid'),vision_age_s=v.get('localization_age_s'),
@@ -39,7 +39,22 @@ class Session:
         self.client=client;self.owns=False;self.halt=threading.Event();self.thread=None;self.error=None
     def start(self):
         if self.owns:raise ValueError('本终端任务已启动；请先 stop')
-        self.client.request('start',{});self.owns=True;self.halt.clear();self.error=None
+        self.client.request('start',{})
+        self.keep_heartbeat()
+
+    def select_stage(self, stage):
+        if self.halt.is_set() and self.owns:
+            self.stop()
+        try:
+            self.client.request('manual-stage', {'stage':stage})
+        except Exception:
+            self.stop(explicit=True)
+            raise
+        if not self.owns:
+            self.keep_heartbeat()
+
+    def keep_heartbeat(self):
+        self.owns=True;self.halt.clear();self.error=None
         self.thread=threading.Thread(target=self.heartbeat,daemon=True);self.thread.start()
     def heartbeat(self):
         while not self.halt.wait(.2):
@@ -60,6 +75,11 @@ HELP='''status / ports       查看状态、控制器端口（只读）
 real / simulation    选择原程序模式
 connect <端口>        连接实际枚举的G431控制器并回中
 plan                 规划石堆作业，第二目标为本次启动位置
+1                    导航到本轮目标，抵达停车
+2                    下降卸载3秒 → 前进1秒 → 高位装载3秒
+3                    返回本轮出发位置并停车
+4                    高位卸载，完成后停车
+执行中输入其他编号并回车可切换任务。
 start                启动已规划任务并维持原程序心跳
 stop                 停车并取消任务
 reference stationary 确认车已物理静止后建立ESKF基准（需已填标定配置）
@@ -80,6 +100,7 @@ def shell(client):
                 if cmd in ('status','ports'):
                     data=client.request('status');print(json.dumps(data.get('control_ports',[]) if cmd=='ports' else summary(data),ensure_ascii=False,indent=2));continue
                 if cmd=='stop':session.stop(explicit=True)
+                elif len(parts)==1 and cmd in ('1','2','3','4'):session.select_stage(int(cmd))
                 elif cmd=='start':session.start()
                 elif cmd in ('real','simulation'):
                     session.stop();client.request('mode',{'mode':cmd})

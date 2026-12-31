@@ -7,6 +7,10 @@ import math
 import struct
 from .contracts import ImuSample
 
+# Wiring verified 2026-12-16. Packet identity is the UART, not a vehicle frame.
+WIRE_ID = {'front': 2, 'rear': 1}  # USART2 PA3, USART1 PA10
+SIDE_BY_ID = {wire: side for side, wire in WIRE_ID.items()}
+
 WIRE = struct.Struct('<BBHII9hH')
 
 
@@ -25,6 +29,6 @@ def decode_radio(payload, host_received_monotonic_s):
     f=WIRE.unpack(payload)
     if f[0]!=0xa6 or f[1]>>4!=1 or f[1]&15 not in (1,2):raise ValueError('Unknown IMU identity/version')
     if crc16(payload[:30])!=f[-1]:raise ValueError('CRC mismatch')
-    return ImuSample('front' if f[1]&15==1 else 'rear',f[2],f[4],f[3],float(host_received_monotonic_s),
+    return ImuSample(SIDE_BY_ID[f[1] & 15],f[2],f[4],f[3],float(host_received_monotonic_s),
         tuple(x*9.80665/1000 for x in f[8:11]),tuple(math.radians(x/100) for x in f[11:14]),
         tuple(math.radians(x/100) for x in f[5:8]))

@@ -65,7 +65,8 @@ class StoppedSteeringPulse:
         return self.start_pulse(now,error)
 
     def start_pulse(self,now,error):
-        if self.pulses>=self.cfg.get('maximum_pulses',30):
+        maximum_pulses=self.cfg.get('maximum_pulses',30)
+        if maximum_pulses is not None and self.pulses>=maximum_pulses:
             raise ValueError('停车转向脉冲次数达到限制，仍未到位；已停止任务')
         if self.last_error is not None and error*self.last_error<0:self.reversals+=1
         degrees=abs(math.degrees(error))
@@ -74,7 +75,7 @@ class StoppedSteeringPulse:
         else:duration,amplitude=self.cfg.get('near_seconds',.04),self.cfg.get('near_command',.08)
         # Crossing makes subsequent corrections gentler, without raising voltage.
         if 'fixed_seconds' in self.cfg:
-            duration=max(.025,min(.15,float(self.cfg['fixed_seconds'])))
+            duration=max(.025,float(self.cfg['fixed_seconds']))
             amplitude=1.
         else:
             scale=max(.5,.75**self.reversals)

@@ -81,18 +81,22 @@ class SerialWorker(threading.Thread):
         self.messages = queue.Queue(maxsize=200)
         self.commands = queue.Queue(maxsize=20)
         self.stop_request = threading.Event()
+        self.neutral_check = threading.Event()
         self.close_request = threading.Event()
         self.lock = threading.Lock()
         self.target = ZERO
+        self.target_deadline = None
         self.continuous = True
         self.period_ms = 50
+        self.timed_tx = False
         self.ui_heartbeat = time.monotonic()
         self.port = None
 
-    def update(self, target=None, continuous=None, period_ms=None):
+    def update(self, target=None, continuous=None, period_ms=None, *, deadline=None):
         with self.lock:
             if target is not None:
                 self.target = tuple(target)
+                self.target_deadline = deadline
             if continuous is not None:
                 self.continuous = continuous
             if period_ms is not None:
@@ -130,7 +134,7 @@ class SerialWorker(threading.Thread):
             # Record the failed transfer before cleanup replaces state with closed.
             # Never retry/replay a motion frame after a partial or timed-out write.
             self.emit('io_error',{'operation':'write','frame':data.decode('ascii',errors='replace').strip(),
-                'elapsed_ms':round((time.monotonic()-started)*1000,3),'port':self.port_name,
+                'started_s':started,'elapsed_ms':round((time.monotonic()-started)*1000,3),'port':self.port_name,
                 'error':f'{type(exc).__name__}: {exc}'})
             raise
 
@@ -142,7 +146,7 @@ class SerialWorker(threading.Thread):
                 self.port = DemoPort()
             else:
                 import serial
-                self.port = serial.Serial(port=None, baudrate=115200, timeout=0, write_timeout=.2)
+                self.port = serial.Serial(port=None, baudrate=115200, timeout=0, write_timeout=.25)
                 self.port.dtr = False
                 self.port.rts = False
                 self.port.port = self.port_name
@@ -151,6 +155,7 @@ class SerialWorker(threading.Thread):
             self.emit('opened', self.port_name)
             session = Session(time.monotonic())
             last_snapshot = 0.0
+            checking_neutral = status_sent = False
             while not self.close_request.is_set():
                 now = time.monotonic()
                 if self.stop_request.is_set():
@@ -160,6 +165,9 @@ class SerialWorker(threading.Thread):
                         except queue.Empty: break
                     session.stop(now)
                 with self.lock:
+                    if self.target_deadline is not None and now >= self.target_deadline:
+                        self.target = ZERO
+                        self.target_deadline = None
                     target, continuous, period, heartbeat = self.target, self.continuous, self.period_ms, self.ui_heartbeat
                 session.configure(continuous, period)
                 session.update_target(target)
@@ -177,15 +185,41 @@ class SerialWorker(threading.Thread):
                 waiting = min(4096, self.port.in_waiting)
                 if waiting:
                     session.feed(self.port.read(waiting), now)
-                session.tick(now, now-heartbeat < .35)
+                # Accept only a status received AFTER we wrote STATUS in this STOP exchange.
+                confirmed = (checking_neutral and status_sent and waiting and session.state == 'ready'
+                             and any(kind == 'rx' and value == 'DISARMED OUTPUT=WRITTEN CODE=1986,1986,1986,1986 I2C_ERR=0'
+                                     for kind, value in session.events))
+                if self.neutral_check.is_set():
+                    self.neutral_check.clear()
+                    if session.state == 'ready':
+                        session.stop(now)
+                        checking_neutral, status_sent = True, False
+                    else:
+                        self.emit('neutral_reset_result', False)
+                session.tick(now, now-heartbeat < .50)
                 for frame in session.drain():
                     self.write(frame)
-                    self.emit('tx', frame)
+                    if self.timed_tx:
+                        # Stamp the successful write here, before the driver's
+                        # asynchronous queue and any contention with the solver.
+                        self.emit('tx_timed', (time.monotonic(), frame))
+                    else:
+                        self.emit('tx', frame)
+                    if checking_neutral and frame == b'STOP\n':
+                        status_sent = confirmed = False
+                    if checking_neutral and frame == b'STATUS\n':
+                        status_sent = True
                 while session.events:
                     kind, data = session.events.popleft()
                     if kind == 'reset':
                         with self.lock: self.target = ZERO
+                        if checking_neutral and data != '已请求停止回中':
+                            self.emit('neutral_reset_result', False)
+                            checking_neutral = False
                     self.emit(kind, data)
+                if checking_neutral and (confirmed or session.state == 'fault'):
+                    self.emit('neutral_reset_result', bool(confirmed))
+                    checking_neutral = False
                 if now-last_snapshot >= .08:
                     last_snapshot = now
                     self.emit('state', dict(state=session.state, reason=session.reason,

@@ -76,13 +76,14 @@ class HealthSampler:
         except (OSError, ValueError, subprocess.SubprocessError):
             return None
 
-    def sample(self, now, navigation_pid, vision_pid):
-        pids = {'navigation': navigation_pid, 'vision': vision_pid}
+    def sample(self, now, navigation_pid, vision_pid, planner_pid=None):
+        pids = {'navigation': navigation_pid, 'vision': vision_pid, 'planner': planner_pid}
         cpu = self._cpu()
         processes = {name: self._process(pid) for name, pid in pids.items()}
         row = {'sample_window_s': None, 'system_cpu_pct': None,
                'navigation_cpu_pct': None, 'vision_cpu_pct': None,
-               'navigation_pid': navigation_pid, 'vision_pid': vision_pid}
+               'navigation_pid': navigation_pid, 'vision_pid': vision_pid,
+               'planner_pid': planner_pid, 'planner_cpu_pct': None}
         if self.previous:
             last_at, last_cpu, last_processes, last_pids = self.previous
             window = now - last_at
@@ -125,6 +126,7 @@ class SystemHealthRecorder:
         self.path = self.run_directory / 'navigation/timing.jsonl'
         self.interval = interval
         self.vision_pid = None
+        self.planner = None
         self.sampler = sampler or HealthSampler()
         self.stopping = threading.Event()
         self.sample_done = threading.Event()
@@ -142,14 +144,15 @@ class SystemHealthRecorder:
         manifest = {}
         snapshot = self.run_directory / 'program_snapshot'
         files = list(self.source_root.glob('*.py'))
+        # Preserve the exact planning thresholds and fitted scoop model for
+        # offline replay alongside the program that produced each run.
+        files.extend([self.source_root/'config/navigation.yaml', self.source_root/'scoop_model.json'])
         for name in ('vision', 'localization', 'artic_nav', 'g431', 'config'):
             directory = self.source_root / name
             # vision includes a vendored training tree; it is not run by this
             # service. The runtime's direct modules and calibration are kept.
             files.extend(directory.glob('*.py') if name == 'vision' else directory.rglob('*.py'))
             files.extend(directory.glob('*.json'))
-            files.extend(directory.glob('*.yaml'))
-            files.extend(directory.glob('*.yml'))
         for path in files:
             try:
                 content = path.read_bytes()
@@ -178,12 +181,14 @@ class SystemHealthRecorder:
             while not self.stopping.is_set():
                 stamp, epoch = time.monotonic(), time.time()
                 try:
-                    row = self.sampler.sample(stamp, os.getpid(), self.vision_pid)
+                    args = () if self.planner is None else (self.planner.pid,)
+                    row = self.sampler.sample(stamp, os.getpid(), self.vision_pid, *args)
                 except Exception as exc:
                     row = {name: None for name in ('system_cpu_pct', 'navigation_cpu_pct',
                            'vision_cpu_pct', 'cpu_temp_c', 'arm_clock_hz', 'cpu_policy_freq_khz',
                            'throttled_flags', 'cpu_throttled', 'undervoltage', 'sample_window_s')}
                     row.update(navigation_pid=os.getpid(), vision_pid=self.vision_pid,
+                               planner_pid=getattr(self.planner, 'pid', None), planner_cpu_pct=None,
                                sampling_error=f'{type(exc).__name__}: {exc}')
                 row.update(event='system_health', timestamp_utc=epoch,
                            utc_iso=datetime.fromtimestamp(epoch, timezone.utc).isoformat(),

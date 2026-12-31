@@ -1,6 +1,6 @@
 """Manual-goal simulation and real loader navigation web test entry."""
 from __future__ import annotations
-import argparse,json,os,secrets,signal,threading,time
+import argparse,json,math,os,secrets,signal,threading,time
 from datetime import datetime,timezone
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -12,6 +12,40 @@ from vision_runtime import CameraVision
 from mission import MissionRuntime
 from web_runtime import Receipts, StatusCache, collect_for_plan
 ROOT=Path(__file__).resolve().parent
+
+def pulse_trace(body):
+    def millis(value):
+        return type(value) in (int, float) and 0 <= value < 1e15 and math.isfinite(value)
+    def seq(value):
+        return type(value) is int and 0 < value < 2**53
+    if not isinstance(body, dict):
+        return {}
+    page = body.get('page')
+    if not isinstance(page, str) or len(page) > 64 or not seq(body.get('seq')) or not millis(body.get('sent_ms')):
+        return {}
+    data = dict(page=page, seq=body['seq'], client_sent_ms=body['sent_ms'])
+    completed = body.get('completed')
+    if isinstance(completed, list):
+        data['completed'] = [
+            {k: item[k] for k in ('seq', 'sent_ms', 'end_ms', 'ok')}
+            for item in completed[-8:] if isinstance(item, dict)
+            and seq(item.get('seq')) and millis(item.get('sent_ms'))
+            and millis(item.get('end_ms')) and type(item.get('ok')) is bool]
+    return data
+
+class TimedHTTPServer(ThreadingHTTPServer):
+    def server_activate(self):
+        self.accept_times = {}
+        super().server_activate()
+
+    def get_request(self):
+        sock, address = super().get_request()
+        self.accept_times[sock] = time.monotonic()
+        return sock, address
+
+    def close_request(self, request):
+        self.accept_times.pop(request, None)
+        super().close_request(request)
 
 def main(argv=None):
     parser=argparse.ArgumentParser();parser.add_argument('--host',default='0.0.0.0');parser.add_argument('--port',type=int,default=8770)
@@ -27,6 +61,7 @@ def main(argv=None):
     vision=CameraVision(output,enabled=not args.no_camera)
     health_recorder.vision_pid=getattr(vision.process, "pid", None)
     engine=Engine(vision,None,settings,output/'navigation')
+    health_recorder.planner = engine.planner_process
     heading_reference=HeadingReferenceView(settings['imu_max_age_s'])
     mission=MissionRuntime(engine,json.loads((ROOT/'config/work_mission.json').read_text(encoding='utf-8')))
     token=secrets.token_urlsafe(24)
@@ -44,6 +79,17 @@ def main(argv=None):
         return {'navigation':engine.snapshot(),'vision':vision.health(),'imu':engine.imu.snapshot(),
                 'control_ports':ports,'mission':mission.snapshot(),'heading_reference':heading_reference.snapshot()}
     class Handler(BaseHTTPRequestHandler):
+        protocol_version = 'HTTP/1.1'
+
+        def setup(self):
+            self.accepted_s = self.server.accept_times.pop(self.request, None)
+            self.request_number = 0
+            super().setup()
+
+        def handle_one_request(self):
+            self.request_number += 1
+            self.read_start_s = time.monotonic()
+            super().handle_one_request()
         def auth(self):
             query=parse_qs(urlsplit(self.path).query)
             supplied=self.headers.get('X-Control-Key') or query.get('key',[''])[0]
@@ -75,7 +121,8 @@ def main(argv=None):
                 self.json(200,receipts.lookup(parse_qs(urlsplit(self.path).query).get('id',[''])[0]));return
             if path=='/stream':
                 raw=parse_qs(urlsplit(self.path).query).get('raw',['0'])[0]=='1'
-                self.send_response(200);self.send_header('Content-Type','multipart/x-mixed-replace; boundary=frame');self.send_header('Cache-Control','no-store');self.end_headers()
+                self.close_connection=True
+                self.send_response(200);self.send_header('Connection','close');self.send_header('Content-Type','multipart/x-mixed-replace; boundary=frame');self.send_header('Cache-Control','no-store');self.end_headers()
                 try:
                     last=None
                     delay=.35
@@ -90,32 +137,55 @@ def main(argv=None):
                 return
             self.json(404,{'error':'not found'})
         def do_POST(self):
-            if not self.auth():self.json(403,{'error':'unauthorized'});return
+            entered_s = time.monotonic()
+            if not self.auth():self.close_connection=True;self.json(403,{'error':'unauthorized'});return
             origin=self.headers.get('Origin')
-            if origin and urlsplit(origin).netloc!=self.headers.get('Host'):self.json(403,{'error':'origin rejected'});return
+            if origin and urlsplit(origin).netloc!=self.headers.get('Host'):self.close_connection=True;self.json(403,{'error':'origin rejected'});return
             try:
                 length=int(self.headers.get('Content-Length','0'))
                 if not 0<=length<=8192:raise ValueError('请求过大')
                 body=json.loads(self.rfile.read(length) or b'{}');action=urlsplit(self.path).path
-                if action in ('/api/goal','/api/stone-goal','/api/mission','/api/start'):
+                if action in ('/api/goal','/api/stone-goal','/api/mission','/api/start','/api/manual-stage'):
                     def dispatch():
                         with engine.lock:
                             if 'expected_epoch' in body and body['expected_epoch']!=engine.epoch:
                                 raise ValueError('任务已改变，请核对最新状态后再操作')
                             if action=='/api/start':mission.start()
-                            else:collect_for_plan(engine,mission,action.rsplit('/',1)[1],body)
+                            elif action=='/api/manual-stage':mission.select_stage(body.get('stage'))
+                            else:
+                                collect_for_plan(engine,mission,action.rsplit('/',1)[1],body)
+                                mission.reset_scene()
                     key=self.headers.get('X-Request-Id')
                     if key is None:dispatch()
                     else:
                         result=receipts.execute(key,action,body,dispatch)
                         self.json(400 if result['state']=='failed' else 200,result);return
-                elif action=='/api/pulse':engine.pulse()
+                elif action=='/api/pulse':
+                    engine.pulse()
+                    renewed_s = time.monotonic()
+                    trace = pulse_trace(body)
+                    # Pace the dedicated client without relying on a tab timer.
+                    # This request renews once; the next renewal needs a new request.
+                    pause_s = .18 if trace and body.get('paced') is True else 0.
+                    if pause_s:
+                        time.sleep(pause_s)
+                    pace_ms = round(1000*(time.monotonic()-renewed_s)) if pause_s else 0
+                    trace['pace_ms'] = pace_ms
+                    try:
+                        self.json(200, {'ok': True, 'seq': trace.get('seq'), 'pace_ms': pace_ms})
+                    except OSError:
+                        trace['write_failed'] = True
+                    finally:
+                        engine.timing.record('heartbeat_http', renewed_s, accepted_s=self.accepted_s,
+                                             read_start_s=self.read_start_s, request_number=self.request_number,
+                                             handler_s=entered_s, reply_end_s=time.monotonic(), **trace)
+                    return
                 elif action=='/api/mode':
                     with engine.lock:
                         if engine.phase=='collecting':
                             vision.collection_start.value=0.
                             engine.localization.cancel_acquisition()
-                        mission.cancel('mode changed');engine.select_mode(body['mode'])
+                        mission.cancel('mode changed');engine.select_mode(body['mode']);mission.reset_scene()
                 elif action=='/api/localization/reference':engine.localization.request_reference(body.get('stationary_confirmed'))
                 elif action=='/api/stop':
                     with engine.lock:
@@ -124,6 +194,9 @@ def main(argv=None):
                             engine.localization.cancel_acquisition()
                         mission.cancel('页面停车');engine.stop('页面停车')
                 elif action=='/api/record':vision.record(body['record'])
+                elif action=='/api/reset-controller':
+                    with engine.lock:
+                        engine.driver.request_neutral_reset(body['port'])
                 elif action=='/api/connect':
                     import serial.tools.list_ports
                     choices={p.device for p in serial.tools.list_ports.comports() if p.vid==0x0483 and p.pid==0x5740}
@@ -131,9 +204,9 @@ def main(argv=None):
                     engine.driver.connect(body['port'])
                 else:raise ValueError('未知动作')
                 self.json(200,{'ok':True})
-            except Exception as e:self.json(400,{'error':str(e)})
+            except Exception as e:self.close_connection=True;self.json(400,{'error':str(e)})
         def log_message(self,*args):pass
-    httpd=ThreadingHTTPServer((args.host,args.port),Handler)
+    httpd=TimedHTTPServer((args.host,args.port),Handler)
     address={'port':args.port,'key':token,'url':'http://127.0.0.1:'+str(args.port)+'/?key='+token,'pid':os.getpid()}
     private=ROOT/'runtime.json';private.write_text(json.dumps(address));private.chmod(0o600)
     print(json.dumps(address),flush=True)

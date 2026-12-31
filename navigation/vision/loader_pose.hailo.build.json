@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "task": "pose",
+  "source_sha256": "026293c701b6dcb0a6a963d430b89e5bc5b6f667ba32157e78beccad0dfbd52f",
+  "source_name": "loader_pose.onnx",
+  "network": "loader_pose.network.onnx",
+  "network_sha256": "a56ccaf495e4754ead3080d47c988199a8269efb62b5e7ec2f935c6807d0cd12",
+  "postprocess": "loader_pose.postprocess.onnx",
+  "postprocess_sha256": "25dd77bbe2f70d0b3895c8ee42c10bf6fc28b5732ab5992587ccf68275068424",
+  "end_nodes": [
+    "/model.23/cv2.0/cv2.0.2/Conv",
+    "/model.23/cv2.1/cv2.1.2/Conv",
+    "/model.23/cv2.2/cv2.2.2/Conv",
+    "/model.23/cv3.0/cv3.0.2/Conv",
+    "/model.23/cv3.1/cv3.1.2/Conv",
+    "/model.23/cv3.2/cv3.2.2/Conv",
+    "/model.23/cv4.0/cv4.0.2/Conv",
+    "/model.23/cv4.1/cv4.1.2/Conv",
+    "/model.23/cv4.2/cv4.2.2/Conv"
+  ],
+  "cut_shapes": {
+    "/model.23/cv2.0/cv2.0.2/Conv_output_0": [
+      1,
+      64,
+      80,
+      80
+    ],
+    "/model.23/cv2.1/cv2.1.2/Conv_output_0": [
+      1,
+      64,
+      40,
+      40
+    ],
+    "/model.23/cv2.2/cv2.2.2/Conv_output_0": [
+      1,
+      64,
+      20,
+      20
+    ],
+    "/model.23/cv3.0/cv3.0.2/Conv_output_0": [
+      1,
+      4,
+      80,
+      80
+    ],
+    "/model.23/cv3.1/cv3.1.2/Conv_output_0": [
+      1,
+      4,
+      40,
+      40
+    ],
+    "/model.23/cv3.2/cv3.2.2/Conv_output_0": [
+      1,
+      4,
+      20,
+      20
+    ],
+    "/model.23/cv4.0/cv4.0.2/Conv_output_0": [
+      1,
+      48,
+      80,
+      80
+    ],
+    "/model.23/cv4.1/cv4.1.2/Conv_output_0": [
+      1,
+      48,
+      40,
+      40
+    ],
+    "/model.23/cv4.2/cv4.2.2/Conv_output_0": [
+      1,
+      48,
+      20,
+      20
+    ]
+  },
+  "original_outputs": [
+    "output0"
+  ],
+  "input_domain": "RGB float32 [0,1], centered 640 letterbox fill=114",
+  "split_verification": {
+    "passed": true,
+    "max_abs_errors": [
+      0.0
+    ]
+  },
+  "architecture": "hailo8l",
+  "hef": "loader_pose.hef",
+  "hef_sha256": "36258ed08bc455672dae2c032c4f438e8a0312c45edc1331451d72e8d4d96ded",
+  "calibration_images": 573,
+  "resumed_quantized_sha256": "1dc98d6544c65e989bce6128373c7be07775e591ce978b456c68022a66ef8bc8"
+}

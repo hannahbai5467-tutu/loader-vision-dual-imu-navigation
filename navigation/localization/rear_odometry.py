@@ -16,7 +16,7 @@ def planar(yaw):
 
 
 class RearOdometry:
-    def set_geometry(self, tip_xy, marker_xy, obs, length, marker_offset):
+    def set_geometry(self, tip_xy, marker_xy, obs, length, marker_offset, *, use_imu_heading=False):
         # In the front frame, tip - marker = [arm, 0] - R(-alpha)[marker_offset, 0].
         # Its lateral component is known from the IMU articulation alone.
         alpha = wrap(obs.front_yaw_rad - obs.rear_yaw_rad)
@@ -25,14 +25,16 @@ class RearOdometry:
         lateral = marker_offset * math.sin(alpha)
         if not np.isfinite(distance) or distance <= abs(marker_offset):
             raise ValueError('等待车身标记与铲斗前缘能区分方向的 WORLD 坐标')
-        front = wrap(math.atan2(delta[1], delta[0]) - math.asin(lateral / distance))
-        rear = wrap(front - alpha)
+        if use_imu_heading:
+            front, rear = obs.front_yaw_rad, obs.rear_yaw_rad
+        else:
+            front = wrap(math.atan2(delta[1], delta[0]) - math.asin(lateral / distance))
+            rear = wrap(front - alpha)
         arm = math.sqrt(distance**2 - lateral**2) + marker_offset * math.cos(alpha)
-        if not 0 < arm < length:
-            raise ValueError('视觉铰接轴到铲斗前缘的距离与实测车长不符，等待下一帧')
         pivot = marker_xy - planar(rear) @ np.array([marker_offset, 0.])
         self.pivot_to_tip = np.array([arm, 0.])
-        self.rear_to_pivot = np.array([length, 0.]) - self.pivot_to_tip
+        # A long visual bucket projection cannot locate the rear IMU ahead of the pivot.
+        self.rear_to_pivot = np.array([max(0., length - arm), 0.])
         self.start = pivot - planar(rear) @ self.rear_to_pivot
         return replace(obs, pivot_world_m=(*pivot, 0.), front_yaw_rad=front, rear_yaw_rad=rear)
 
@@ -111,7 +113,7 @@ class RearOdometry:
                 return sample
             right_t, right = left_t, left
 
-    def update_planar(self, t, rear, pivot_xy, stationary, *, visual_std=None, detail=None):
+    def update_planar(self, t, rear, pivot_xy, stationary):
         if self.fixed_pivot is not None or t <= self.filter_time:
             return False
         dt = t - self.filter_time
@@ -119,15 +121,10 @@ class RearOdometry:
         process = self.accel_density**2 * np.array([[dt**3/3, dt**2/2], [dt**2/2, dt]])
         cov = transition @ self.pv_cov @ transition.T + process
         residual = pivot_xy - (rear[2:4] + planar(rear[0]) @ self.rear_to_pivot)
-        # A less reliable fix gets a smaller gain, never a wider outlier gate.
-        if residual @ residual > 16 * (cov[0,0] + self.visual_std**2):
+        variance = cov[0,0] + self.visual_std**2
+        if residual @ residual > 16 * variance:
             return False
-        if visual_std is None:
-            visual_std = self.visual_std
-        variance = cov[0,0] + visual_std**2
         gain = cov[:,0] / variance
-        if detail is not None:
-            detail['position_gain'] = float(gain[0])
         delta = np.outer(gain, residual)
         cov = cov - np.outer(gain, cov[0])
         if stationary:

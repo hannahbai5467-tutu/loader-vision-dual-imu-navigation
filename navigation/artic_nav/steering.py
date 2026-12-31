@@ -1,5 +1,6 @@
 """Sensor-only articulation-rate feedback; no plant configuration or truth IO."""
 from collections import deque
+import math
 import numpy as np
 
 
@@ -38,15 +39,22 @@ class SteeringFeedback:
         self.previous_target = 0.
         self.last_control_time = None
         self.target_angle=None;self.angle_error=None;self.angle_settled=False
+        self.tracking_deadband_rad = 0.
         self.max_rate=np.deg2rad(cfg['navigation']['max_steer_rate_deg'])
+
+    def within_tracking_deadband(self, target, alpha):
+        error = abs(math.remainder(target - alpha, math.tau))
+        return self.tracking_deadband_rad > 0. and error <= self.tracking_deadband_rad + 1e-12
 
     def angle_reached(self,alpha):
         if self.target_angle is None:return False
+        if self.tracking_deadband_rad:
+            return self.within_tracking_deadband(self.target_angle, alpha)
         tolerance=self.n['angle_restart_deg'] if self.angle_settled else self.n['angle_tolerance_deg']
         return abs(self.target_angle-alpha)<=np.deg2rad(tolerance)
 
-    def control_angle(self,target,now,alpha):
-        """Absolute path-reference angle outer loop; IMU rate inner loop."""
+    def control_angle(self,target,now,alpha,*,rate_request=None):
+        """Track a path angle or the first MPC rate with an absolute cutoff."""
         if not np.isfinite([target,now,alpha]).all():raise ValueError('转向角目标或反馈非有限值')
         self.target_angle=float(np.clip(target,-self.limit,self.limit))
         self.angle_error=self.target_angle-alpha
@@ -55,7 +63,10 @@ class SteeringFeedback:
             self.last_control_time=now;self.commands.append((now,0.))
             return 0.
         self.angle_settled=False
-        rate=float(np.clip(self.n['angle_gain']*self.angle_error,-self.max_rate,self.max_rate))
+        rate = self.n['angle_gain']*self.angle_error if rate_request is None else rate_request
+        if not math.isfinite(rate) or rate*self.angle_error < 0:
+            raise ValueError('转向角速度无效或与目标方向不一致')
+        rate=float(np.clip(rate,-self.max_rate,self.max_rate))
         return self.control(rate,now,alpha)
 
     def observe(self, packets, biases):
@@ -127,6 +138,7 @@ class SteeringFeedback:
 
     def diagnostics(self):
         return {"target_angle_deg":None if self.target_angle is None else float(np.rad2deg(self.target_angle)),
+                "tracking_deadband_deg":math.degrees(self.tracking_deadband_rad),
                 "angle_error_deg":None if self.angle_error is None else float(np.rad2deg(self.angle_error)),
                 "angle_settled":self.angle_settled,
                 "rate_estimate": None if self.rate is None else float(self.rate),

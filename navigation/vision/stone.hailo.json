@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "task": "detect",
+  "source_sha256": "b93819fcd8e9c0f76c54b79876107615747434f400566b14f8027b566fa20dae",
+  "architecture": "hailo8l",
+  "hef": "stone.hef",
+  "hef_sha256": "cbe070e39edc910f92f465059303eb4d6b569bf4832b21b71bca5cf318aaf88f",
+  "postprocess": "stone.postprocess.onnx",
+  "postprocess_sha256": "8da1bc720e93b37fd4135cde2a9024f6f1da3f65019ede06557ec222b9abfe17",
+  "original_outputs": [
+    "output0"
+  ],
+  "outputs": {
+    "/model.24/m.0/Conv_output_0": {
+      "hailo_name": "stone/conv47",
+      "layout": "NHWC_to_NCHW"
+    },
+    "/model.24/m.1/Conv_output_0": {
+      "hailo_name": "stone/conv54",
+      "layout": "NHWC_to_NCHW"
+    },
+    "/model.24/m.2/Conv_output_0": {
+      "hailo_name": "stone/conv60",
+      "layout": "NHWC_to_NCHW"
+    }
+  }
+}

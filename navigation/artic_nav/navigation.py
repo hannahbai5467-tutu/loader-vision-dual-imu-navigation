@@ -108,7 +108,8 @@ class Navigation:
                         self.settle_start = None
                 else:
                     self.settle_start = None
-                    command = self.controller.control(state, self.goal, e.x[4], pos_sigma, now)
+                    command = self.controller.control(state, self.goal, e.x[4], pos_sigma, now,
+                                                      simulate_drive=True)
                     if age > n["vision_slow_age"]:
                         command *= .35
                 if self.mode == "running":

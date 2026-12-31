@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "task": "pose",
+  "source_sha256": "026293c701b6dcb0a6a963d430b89e5bc5b6f667ba32157e78beccad0dfbd52f",
+  "architecture": "hailo8l",
+  "hef": "loader_pose.hef",
+  "hef_sha256": "36258ed08bc455672dae2c032c4f438e8a0312c45edc1331451d72e8d4d96ded",
+  "postprocess": "loader_pose.postprocess.onnx",
+  "postprocess_sha256": "25dd77bbe2f70d0b3895c8ee42c10bf6fc28b5732ab5992587ccf68275068424",
+  "original_outputs": [
+    "output0"
+  ],
+  "outputs": {
+    "/model.23/cv2.0/cv2.0.2/Conv_output_0": {
+      "hailo_name": "loader_pose/conv53",
+      "layout": "NHWC_to_NCHW"
+    },
+    "/model.23/cv2.1/cv2.1.2/Conv_output_0": {
+      "hailo_name": "loader_pose/conv67",
+      "layout": "NHWC_to_NCHW"
+    },
+    "/model.23/cv2.2/cv2.2.2/Conv_output_0": {
+      "hailo_name": "loader_pose/conv85",
+      "layout": "NHWC_to_NCHW"
+    },
+    "/model.23/cv3.0/cv3.0.2/Conv_output_0": {
+      "hailo_name": "loader_pose/conv57",
+      "layout": "NHWC_to_NCHW"
+    },
+    "/model.23/cv3.1/cv3.1.2/Conv_output_0": {
+      "hailo_name": "loader_pose/conv71",
+      "layout": "NHWC_to_NCHW"
+    },
+    "/model.23/cv3.2/cv3.2.2/Conv_output_0": {
+      "hailo_name": "loader_pose/conv89",
+      "layout": "NHWC_to_NCHW"
+    },
+    "/model.23/cv4.0/cv4.0.2/Conv_output_0": {
+      "hailo_name": "loader_pose/conv54",
+      "layout": "NHWC_to_NCHW"
+    },
+    "/model.23/cv4.1/cv4.1.2/Conv_output_0": {
+      "hailo_name": "loader_pose/conv68",
+      "layout": "NHWC_to_NCHW"
+    },
+    "/model.23/cv4.2/cv4.2.2/Conv_output_0": {
+      "hailo_name": "loader_pose/conv86",
+      "layout": "NHWC_to_NCHW"
+    }
+  }
+}
