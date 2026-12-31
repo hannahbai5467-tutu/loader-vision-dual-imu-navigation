@@ -146,7 +146,7 @@ class MissionRuntime(ManualStages):
             if not self.authorized:return
             if self.waiting_plan:
                 now = time.monotonic()
-                if now-e.lease>.8:raise ValueError('页面心跳中断')
+                if e.page_heartbeat_expired():raise ValueError('页面心跳中断')
                 ready = self.plan_stop_ready(now)
                 if e.phase=='planned':
                     if not ready:

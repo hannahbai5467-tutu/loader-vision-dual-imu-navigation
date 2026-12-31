@@ -65,6 +65,14 @@ navigation:
   max_position_sigma: 0.05
   max_speed: 0.24744897959183673
   max_steer_rate_deg: 30.0
+  # 页面心跳只用于状态显示；false 时心跳超时不会触发停车或取消任务。
+  # 如需“网页/电脑失联即停车”的保护，把 heartbeat_stop 改为 true。
+  heartbeat_stop: false
+  heartbeat_timeout_s: 0.8
+  # 进入 45-53 cm 停车带后：先倒车 0.2 s；倒车结束后重新做可铲判断，
+  # 不可铲则重新规划路径，可铲才继续落铲。
+  band_scoop_override: true
+  band_backoff_s: 0.2
   left_turn_coast_s: 0.30  # Initial estimate, pending measurement on the vehicle.
   nominal_drive_speed: 0.24744897959183673
   planner_alpha_deg: 10.0

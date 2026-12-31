@@ -97,7 +97,7 @@ class ManualStages:
     def tick_manual(self):
         e = self.engine
         now = time.monotonic()
-        if now - e.lease > .8:
+        if e.page_heartbeat_expired():
             raise ValueError('手动任务心跳中断')
         if e.driver.first_fault or e.driver.state.get('state') in ('fault', 'disconnected'):
             raise ValueError('手动任务期间控制器故障或断开')

@@ -219,6 +219,11 @@ class HybridAStar:
         rows = [[*start, 0., 0.]]
         for seg in reversed(segments):
             rows.extend(seg)
+        if len(rows) == 1:
+            # Start already satisfies the endpoint. Consumers expect at least
+            # two path rows; duplicate the start rather than returning a
+            # single-point path that the process wrapper rejects as invalid.
+            rows.append(list(rows[0]))
         return np.asarray(rows)
 
 

@@ -39,8 +39,11 @@ class ReplanGuard:
     heading_wait = None
 
     def page_heartbeat_expired(self):
+        navigation=self.cfg.get('navigation',{})
+        if not navigation.get('heartbeat_stop',True):
+            return False
         last_heartbeat=self.lease
-        return monotonic()-last_heartbeat>.8
+        return monotonic()-last_heartbeat>navigation.get('heartbeat_timeout_s',.8)
 
     def clear_plan_checks(self):
         self.pending_path = None

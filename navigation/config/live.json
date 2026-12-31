@@ -43,6 +43,8 @@
 
   "vision_max_age_s": 2.0,
 
+  "allow_visual_outside_field": true,
+
   "imu_max_age_s": 2.5,
 
   "path_replan_threshold_m": 0.10,

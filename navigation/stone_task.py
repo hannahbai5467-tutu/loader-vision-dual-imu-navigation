@@ -94,6 +94,10 @@ class TimedWorkJob:
         self.backoff_end = None
         self.backoff_heading_tolerance = None
         self.backoff_seconds = 0.
+        self.band_backoff = False
+        self.band_reverse_done = False
+        self.scoop_reference_state = None
+        self.scoop_reference_stamp = None
         self.trigger = None
         self.alignment_plans = 0
         self.alignment_retry_at = 0.
@@ -365,6 +369,8 @@ class StoneTaskMixin:
         if self.stone_job.work_step == 'backoff':
             self.stone_job.work_step = 'alignment_retry' if self.stone_job.uses_scoop_model() else 'check_stopped_heading'
             self.stone_job.backoff_end = None
+            self.stone_job.band_backoff = False
+            self.stone_job.band_reverse_done = False
         if reason == '车辆视觉坐标超出场地' and self.stone_job.work_step == 'check_stopped_heading':
             self.stone_job.work_step = 'alignment_retry'
         self.stop('作业暂停：'+reason+'；有效数据恢复后继续', phase='work_wait', preserve_task=True)
@@ -398,7 +404,10 @@ class StoneTaskMixin:
         else:
             # Manual stage 2 already stopped the old task and verified the neutral interval.
             self.phase, self.reason = 'work_wait', '任务2回中完成，准备下降卸载'
-        job=self.stone_job;job.work_signal_elapsed=0.;job.work_signal_tick=None;job.work_step=step;job.action=None;job.work_anchor=state.copy()
+        job=self.stone_job
+        if step != 'backoff':
+            job.band_backoff = False
+        job.work_signal_elapsed=0.;job.work_signal_tick=None;job.work_step=step;job.action=None;job.work_anchor=state.copy()
         job.reset_observation(now,capture)
         if neutral_since is not None:
             job.wait_since = neutral_since
@@ -416,15 +425,10 @@ class StoneTaskMixin:
         if position_stamp is None or position_stamp <= job.stop_confirmed_at:
             self.reason = '停车复查：等待回中后拍摄的第一帧定位'
             return False
-        if job.stop_fix is None or np.linalg.norm(state[:2] - job.stop_fix[1]) > .02:
+        if job.stop_fix is None:
+            # Use the first recognized frame after the stop. Do not wait for a
+            # second confirmation frame or a stability window here.
             job.stop_fix = (position_stamp, state[:2].copy())
-            self.reason = '停车复查：已取得新坐标，等待下一帧确认位置稳定'
-            return False
-        if position_stamp - job.stop_fix[0] < job.cfg['stop_stable_s']:
-            self.reason = '停车复查：位置稳定 %.2f / %.2f 秒' % (
-                position_stamp - job.stop_fix[0], job.cfg['stop_stable_s'])
-            return False
-        job.stop_fix = None
         return True
 
     def resume_stone_approach(self, state, now):
@@ -509,6 +513,21 @@ class StoneTaskMixin:
             return
         distance = decision['distance_m']
         position_ok = checks['in_stop_ring']
+        if (job.uses_scoop_model() and position_ok
+                and not getattr(job, 'band_reverse_done', False)
+                and self.cfg['navigation'].get('band_scoop_override', False)):
+            # Entered the 45-53 cm stop band: reverse for a fixed short pulse.
+            # The scoop decision is made again after the reverse, before lowering.
+            job.scoop_pose_rejected = False
+            job.rejected_scoop_pose = None
+            job.backoff_seconds = float(self.cfg['navigation'].get('band_backoff_s', .2))
+            job.band_backoff = True
+            self.stone_event('band_backoff_start', override='in_stop_band',
+                             backoff_seconds=job.backoff_seconds, **decision)
+            self.stone_step('backoff', state, now, capture)
+            self.reason = '已在停车带 %.1f cm，自动倒车 %.1f 秒后重新判定可铲' % (
+                distance * 100, job.backoff_seconds)
+            return
         if not job.uses_scoop_model():
             self.stone_event('stone_stopped_radius', monotonic_s=now,
                              neutral_confirmed_monotonic_s=job.stop_confirmed_at,
@@ -571,19 +590,32 @@ class StoneTaskMixin:
         if job.backoff_end is not None and now >= job.backoff_end:
             if job.uses_scoop_model():
                 job.backoff_end = None
-                self.decide_stone_work(state, now, capture, position_stamp)
+                if getattr(job, 'band_backoff', False):
+                    job.band_backoff = False
+                    # Freeze the first recognized coordinate after the reverse;
+                    # the post-reverse scoop check and the pre-lowering check use it.
+                    job.scoop_reference_state = state.copy()
+                    job.scoop_reference_stamp = position_stamp
+                    job.band_reverse_done = True
+                    try:
+                        self.decide_stone_work(state, now, capture, position_stamp)
+                    finally:
+                        job.band_reverse_done = False
+                else:
+                    self.decide_stone_work(state, now, capture, position_stamp)
             else:
                 self.stone_step('low_unload', state, now, capture)
             return
         if not within_boundary(state, self.cfg) or not job.region.inside(state):
             self.retry_stone_alignment('倒车时铰接轴超出场地边界', state, now, capture)
             return
+        band_backoff = bool(getattr(job, 'band_backoff', False))
         tolerance = (job.region.approach_heading_tolerance(state) if job.backoff_end is None
                      else job.backoff_heading_tolerance)
-        if abs(job.region.heading_error(state)) > tolerance + 1e-9:
+        if not band_backoff and abs(job.region.heading_error(state)) > tolerance + 1e-9:
             self.retry_stone_alignment('倒车时车头偏离石堆中心', state, now, capture)
             return
-        if job.backoff_end is None:
+        if not band_backoff and job.backoff_end is None:
             predicted = state.copy()
             distance = math.dist(state[:2], job.region.center)
             speed = self.cfg['navigation']['nominal_drive_speed']
@@ -658,6 +690,9 @@ class StoneTaskMixin:
     def retry_stone_alignment(self, reason, state, now, capture, *, verified=False):
         job = self.stone_job
         job.backoff_end = None
+        job.band_reverse_done = False
+        job.scoop_reference_state = None
+        job.scoop_reference_stamp = None
         job.alignment_retry_at = now
         self.stone_step('alignment_retry', state, now, capture)
         job.alignment_verified = verified
@@ -836,10 +871,16 @@ class StoneTaskMixin:
         if (getattr(job, 'region', None) is not None and self.phase == 'work_arming'
                 and self.driver.state.get('state') == 'armed'
                 and job.work_step == 'low_unload' and job.work_signal_elapsed == 0.):
-            decision = self.assess_scoop(state, now, 'before_lowering', stamp)
+            reference = getattr(job, 'scoop_reference_state', None)
+            check_state = reference if reference is not None else state
+            check_stamp = (getattr(job, 'scoop_reference_stamp', None)
+                           if reference is not None else stamp)
+            decision = self.assess_scoop(check_state, now, 'before_lowering', check_stamp)
             if not decision['accepted']:
-                self.reject_scoop(decision, state, now, capture)
+                self.reject_scoop(decision, check_state, now, capture)
                 return
+            job.scoop_reference_state = None
+            job.scoop_reference_stamp = None
         if job.work_step=='forward':
             # Preserve the position/field interlock independently of scoop fit.
             if (job.forward_elapsed == 0. and getattr(job, 'region', None) is not None

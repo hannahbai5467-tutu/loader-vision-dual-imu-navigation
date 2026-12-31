@@ -77,7 +77,11 @@ class ProcessSearch:
         self.cfg = {key: cfg[key] for key in ('geometry', 'navigation')}
 
     def plan(self, start, goal, margin=None, accept_endpoint=None, region=None, **options):
-        args = (np.asarray(start, float), np.asarray(goal, float), margin, _endpoint(accept_endpoint), region)
+        # Keep a private copy: the control loop may replace its live pose array
+        # while the planner process is running, and the returned path is checked
+        # against the exact start that was sent.
+        args = (np.array(start, float, copy=True), np.array(goal, float, copy=True),
+                margin, _endpoint(accept_endpoint), region)
         return self.worker.search(self.cfg, args, options, self.cancelled)
 
 
@@ -177,10 +181,14 @@ class PlannerProcess:
                 raise PlanningError(result)
             if kind == 'failed':
                 raise PlannerUnavailable(result)
-            if (not isinstance(result, np.ndarray) or result.ndim != 2 or result.shape[1] != 6
-                    or len(result) < 2 or not np.isfinite(result).all()
-                    or not np.allclose(result[0, :4], args[0], rtol=0., atol=1e-8)):
-                raise PlannerUnavailable('独立规划进程返回的路径无效')
+            if not isinstance(result, np.ndarray) or result.ndim != 2 or result.shape[1] != 6:
+                raise PlannerUnavailable(f'独立规划进程返回的路径格式无效：{type(result).__name__} {getattr(result, "shape", None)}')
+            if len(result) < 2:
+                raise PlannerUnavailable(f'独立规划进程返回的路径点数不足：{len(result)}')
+            if not np.isfinite(result).all():
+                raise PlannerUnavailable('独立规划进程返回的路径包含 NaN/Inf')
+            if not np.allclose(result[0, :4], args[0], rtol=0., atol=1e-8):
+                raise PlannerUnavailable('独立规划进程返回的路径起点与请求起点不一致')
             return result
 
     def close(self):

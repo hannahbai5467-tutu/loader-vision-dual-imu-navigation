@@ -482,6 +482,8 @@ class SpiNavigation(LocalizationRuntime):
         ) and abs(self.latest['front'].time_host_s-self.latest['rear'].time_host_s) <= limit
 
     def pivot_in_field(self, pivot):
+        if self.settings.get('allow_visual_outside_field', False):
+            return True
         polygon = self.settings.get('field_polygon_m')
         if polygon is None:
             return True

@@ -102,7 +102,7 @@ function heartbeatWorker(){
         const response=await fetch(endpoint,{
           method:'POST',cache:'no-store',priority:'high',
           headers:{'Content-Type':'application/json','X-Control-Key':key},
-          signal:AbortSignal.timeout(650),
+          signal:AbortSignal.timeout(2000),
           body:JSON.stringify({page,seq:current,sent_ms:sent,completed,paced:true})
         });
         const receipt=await response.json();
@@ -147,7 +147,7 @@ function startHeartbeats(){
 async function post(action,body={},id){
   const headers={'Content-Type':'application/json','X-Control-Key':key};
   if(id)headers['X-Request-Id']=id;
-  const r=await fetch('/api/'+action,{method:'POST',priority:action==='pulse'?'high':'auto',signal:AbortSignal.timeout(action==='pulse'?650:5000),headers,body:JSON.stringify(body)});
+  const r=await fetch('/api/'+action,{method:'POST',priority:action==='pulse'?'high':'auto',signal:AbortSignal.timeout(action==='pulse'?2000:5000),headers,body:JSON.stringify(body)});
   const d=await r.json();if(!r.ok)throw Object.assign(Error(d.error),{confirmed:true});return d;
 }
 function newOperationId(){
