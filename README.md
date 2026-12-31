@@ -157,7 +157,17 @@ python -m pip install -r requirements/navigation.txt
 
 树莓派视频输入需要系统 FFmpeg，SPI 模式需要 `spidev`、`lgpio` 和对应设备权限。模型未默认启用 NPU；`archives/npu_stage/` 是后续适配快照，其依赖与产物需独立核验。部署步骤和已有服务模板限制见[部署说明](docs/DEPLOYMENT.md)。
 
-## 8. 每轮运行必须留什么
+## 8. 运行流程
+```bash
+
+# 航向标定，车辆正方向朝向+X方向
+cd /home/admin/projects/loader-live-navigation-pi-20261121 && /home/admin/stone_env/bin/python -m localization.heading_reference --confirm-y-plus
+
+# 复制生成的链接至浏览器打开
+bash ~/projects/loader-vision-xy-single-frame/open-pi-18871.sh
+```
+
+## 9. 每轮运行必须留什么
 
 ```text
 navigation/runs/<run_id>/
@@ -170,7 +180,7 @@ navigation/runs/<run_id>/
 
 每次台架或实车验证都要确认当轮日志存在该事件，并保留原始日志与程序版本。仓库忽略运行目录以免误上传录像或访问状态，但这不表示可以删除现场原始记录。日志检查示例见[部署说明](docs/DEPLOYMENT.md)。
 
-## 9. 验证与版本边界
+## 10. 验证与版本边界
 
 本次整理只进行离线检查，不启动相机、串口、GPIO 或车辆。实际结果见[整理验证记录](docs/VALIDATION.md)。仿真、历史测试报告和软件测试不等同于本次实车验收。
 
